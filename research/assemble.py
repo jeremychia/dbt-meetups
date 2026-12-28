@@ -291,6 +291,7 @@ def add_chapter_speakers(companies, past, chapter_name, city):
     """Every past chapter speaker becomes a person, so the cockpit can show who has spoken before."""
     index = {norm(p["name"]): p for c in companies for p in c["people"]}
     by_name = {norm(c["name"]): c for c in companies}
+    by_id = {c["id"]: c for c in companies}
     # a talk already credited to someone (for example a record merged under another spelling) adds nobody new
     credited = {
         (t["date"], t["talk_title"])
@@ -320,7 +321,8 @@ def add_chapter_speakers(companies, past, chapter_name, city):
                     )
                 ]
                 employer = parts[-1] if parts else "Independent / no company"
-                c = by_name.get(norm(employer))
+                # "Synq" must land on the existing "SYNQ (acquired by Coalesce)" record, whose id is synq
+                c = by_name.get(norm(employer)) or by_id.get(slug(employer))
                 if c is None:
                     c = company(
                         {
@@ -336,6 +338,7 @@ def add_chapter_speakers(companies, past, chapter_name, city):
                         c["id"], c["type"] = "independent", "independent"
                     companies.append(c)
                     by_name[norm(employer)] = c
+                    by_id[c["id"]] = c
                     touched.add(id(c))
                 p = person(
                     {
