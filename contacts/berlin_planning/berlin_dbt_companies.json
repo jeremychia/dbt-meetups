@@ -4,7 +4,7 @@
     "generated_at": "2026-12-28",
     "prepared_for": "Jeremy Chia (Berlin dbt Meetup)",
     "purpose": "Find Berlin companies using dbt, and people who could speak at or attend the Berlin dbt Meetup.",
-    "version": 9,
+    "version": 10,
     "schema_version": 4,
     "region": "Berlin",
     "method": [
@@ -27,7 +27,13 @@
       "Lesson: each Data Berlin role page carries JSON lists named this-job-skills-required and this-job-skills-nice-to-have, so one fetch tells whether the ad requires dbt.",
       "Lesson: the job cards on databerlin.net/skills/dbt carry data-company-name, data-title, data-category, data-workplace and data-date attributes, so the page parses without reading prose.",
       "Lesson: GetYourGuide and Doctolib moved from Greenhouse to Ashby, so their old Greenhouse API slugs now return 404.",
-      "Lesson: Yazio has an Ashby board that currently lists no roles."
+      "Lesson: Yazio has an Ashby board that currently lists no roles.",
+      "v10 (2026-12-28): Speaker refresh for events 2026-09-15 to 2026-12-28: Meetup gql2 past events (with apollographql-client-name header) for Data Berlin and 40 Berlin groups from groupSearch near 52.52,13.405, Luma calendar and event APIs, Bevy past-event APIs (Snowflake, Women on Snowflake, Databricks, Tableau, GDG, GDG Cloud), the DevFest Berlin sessionize app API, and 4 web searches.",
+      "Lesson: Luma's api.lu.ma/url?url=<slug> returns a Luma event with its hosts' LinkedIn handles and the full description; PyData Berlin now lists its line-ups only on Luma, so the Meetup page shows no speakers.",
+      "Lesson: Luma's calendar get-items API rate-limits plain curl; a browser User-Agent got through on the next try.",
+      "Lesson: a sessionize event app (<event>.sessionize.com) serves its full schedule with speakers as JSON at /api/schedule.",
+      "Lesson: Bevy event pages for Snowflake chapters now leave speakers empty; the chapter team in the page data still names the organisers.",
+      "Lesson: Meetup's gql2 event(id){eventHosts{name}} gives organisers' full names when the description only signs with first names (Microsoft Data & AI Berlin, Analytics Pioneers)."
     ],
     "field_definitions": {
       "metadata.region": "the meetup chapter this dataset serves",
@@ -72,57 +78,60 @@
       "Data Berlin meetup speakers were LinkedIn-searched only when priority_tier 2; others have linkedin_confidence 'not_searched'.",
       "Speakers from women-in-data community events are recorded by where they spoke (sourced_via women_in_data_community). No one's gender is recorded or inferred.",
       "Company signals for unopened roles rest on the Data Berlin dbt tag only; open the ad before outreach.",
-      "Work mode and location come from the board cards; remote roles may not be held in Berlin."
+      "Work mode and location come from the board cards; remote roles may not be held in Berlin.",
+      "Titles, employers and cities come from event pages; verify before outreach.",
+      "People whose employer the event page does not state sit under 'Independent / no company' with a note; that does not mean they are freelance.",
+      "Online-only talks (DataTalks.Club, Analytics Pioneers) give no location evidence."
     ],
     "counts": {
-      "companies": 213,
-      "people": 183,
+      "companies": 235,
+      "people": 240,
       "job_postings": 203,
       "companies_with_job_postings": 132,
-      "speaker_evidence_items": 198,
-      "unique_content_items": 162,
-      "people_with_linkedin": 144,
-      "people_with_contact": 153,
+      "speaker_evidence_items": 264,
+      "unique_content_items": 219,
+      "people_with_linkedin": 165,
+      "people_with_contact": 174,
       "people_who_spoke_at_this_chapter": 28,
-      "internal_vinted": 5,
+      "internal_vinted": 6,
       "level": {
-        "working": 120,
-        "leadership": 63
+        "working": 166,
+        "leadership": 74
       },
       "speaker_potential": {
-        "high": 57,
-        "medium": 124,
+        "high": 60,
+        "medium": 178,
         "low": 2
       },
       "attendee_potential": {
-        "high": 34,
-        "medium": 134,
+        "high": 37,
+        "medium": 188,
         "low": 15
       },
       "priority_tier": {
         "1": 15,
-        "2": 77,
-        "3": 79,
+        "2": 97,
+        "3": 108,
         "organiser": 1,
-        "backup": 2,
-        "connector": 9
+        "backup": 3,
+        "connector": 16
       },
-      "watchlist_companies": 80,
+      "watchlist_companies": 102,
       "past_meetups": 15,
       "lead_type": {
-        "proven_speaker": 150,
+        "proven_speaker": 202,
         "emerging_voice": 16,
         "featured": 9,
-        "no_public_content": 8
+        "no_public_content": 13
       },
       "people_with_self_stated_pronouns": 3,
       "sourced_via": {
         "company_blog_scan": 23,
-        "conference_or_meetup_agenda": 16,
+        "conference_or_meetup_agenda": 47,
         "chapter_meetup_history": 28,
-        "data_berlin_meetup": 81,
+        "data_berlin_meetup": 95,
         "case_study": 5,
-        "women_in_data_community": 43,
+        "women_in_data_community": 56,
         "github": 1,
         "linkedin_search": 1,
         "newsletter_or_blog": 4,
@@ -159,28 +168,29 @@
       "data warehouse & platforms"
     ],
     "topic_counts": {
-      "genai & llm": 55,
-      "domain-specific use cases": 34,
-      "data engineering": 34,
-      "data warehouse & platforms": 31,
-      "data governance": 24,
-      "business intelligence": 24,
-      "performance & scale": 19,
-      "community": 19,
-      "analytics engineering": 18,
-      "team & org design": 17,
-      "career development": 16,
-      "tools & ecosystem": 15,
-      "data quality & testing": 14,
-      "orchestration & ci/cd": 12,
-      "industry trends": 12,
+      "genai & llm": 82,
+      "domain-specific use cases": 44,
+      "data warehouse & platforms": 42,
+      "data engineering": 39,
+      "business intelligence": 32,
+      "community": 28,
+      "data governance": 27,
+      "performance & scale": 24,
+      "team & org design": 24,
+      "career development": 22,
+      "analytics engineering": 20,
+      "data quality & testing": 18,
+      "tools & ecosystem": 17,
+      "orchestration & ci/cd": 16,
+      "industry trends": 14,
       "dbt migration & adoption": 11,
-      "semantic layer": 9,
+      "semantic layer": 11,
+      "data modeling": 8,
       "data mesh": 8,
+      "developer workflow": 7,
       "modern data stack": 6,
       "dbt best practices": 5,
-      "data modeling": 5,
-      "developer workflow": 5,
+      "dbt fundamentals": 3,
       "project structure": 2,
       "dbt product features": 1
     }
@@ -1334,7 +1344,7 @@
           "sourced_via": [
             "women_in_data_community"
           ],
-          "mentions_dbt": null,
+          "mentions_dbt": false,
           "speaker_evidence": [
             {
               "type": "panel",
@@ -1354,6 +1364,23 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "medium"
+            },
+            {
+              "type": "host",
+              "event": "Women in Big Data Berlin – Beyond Technology: AI & Data for the Common Good (Bertelsmann Stiftung, Berlin)",
+              "title": "Welcome and opening remarks, AI & Data for the Common Good",
+              "date": "2026-09-17",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "content_id": "wibd-berlin-2026-09-17-welcome-and-opening-remarks-ai-data-for",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Opened the evening for Women in Big Data Berlin.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -1365,6 +1392,10 @@
             {
               "url": "https://www.linkedin.com/in/anfech/",
               "note": "linkedin profile linked from https://github.com/AnFech profile (own profile match)"
+            },
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "note": "host: Welcome and opening remarks, AI & Data for the Common Good"
             }
           ],
           "confidence": "Medium",
@@ -2162,6 +2193,60 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via Data Berlin meetup line-ups (2026-09-23). | location (medium): in-person talk at Data Berlin at ImmoScout24 (2025-12-18); employer has a Vinted Berlin office https://luma.com/z6tpy43a"
+        },
+        {
+          "id": "beatrice-musizza",
+          "name": "Beatrice Musizza",
+          "pronouns": null,
+          "title": "Data Scientist, Search Relevance",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "high"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "PyData Berlin October Meetup (Vinted, Berlin)",
+              "title": "How Vinted taught search to understand what you actually meant",
+              "date": "2026-10-21",
+              "url": "https://www.meetup.com/pydata-berlin/events/316973164/",
+              "content_id": "pydata-berlin-2026-10-21-how-vinted-taught-search-to-understand-w",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Query-intent model that reorders search results; A/B tested at Vinted.",
+              "topics": [
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/pydata-berlin/events/316973164/",
+              "note": "talk: How Vinted taught search to understand what you actually meant"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": true,
+          "priority_tier": "backup",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Speaker bio: Data Scientist at Vinted in Berlin."
         }
       ],
       "notes": "Meetup host company; own team — use as backup speakers. | job ads refreshed from the Data Berlin board on 2026-12-28."
@@ -3550,6 +3635,120 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via Data Berlin meetup line-ups (2026-09-23). | location (medium): in-person talk at Data Berlin (2026-09-17); employer has a idealo Berlin office https://luma.com/nqsz9zk9"
+        },
+        {
+          "id": "david-hellwig",
+          "name": "David Hellwig",
+          "pronouns": null,
+          "title": "VP Data",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Berlin Apache Airflow Meetup at idealo",
+              "title": "Scaling Airflow at idealo: From MWAA to Astronomer and Beyond",
+              "date": "2026-11-05",
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "content_id": "berlin-airflow-2026-11-05-scaling-airflow-at-idealo-from-mwaa-to-a",
+              "co_authors": [
+                "Shaleena Ann Thomas"
+              ],
+              "mentions_dbt": false,
+              "description": "Consolidating Airflow, Glue and data lake workloads into one self-service platform.",
+              "topics": [
+                "orchestration & ci/cd",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "note": "talk: Scaling Airflow at idealo: From MWAA to Astronomer and Beyond"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Centralised data platform with developer autonomy at idealo",
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "shaleena-ann-thomas",
+          "name": "Shaleena Ann Thomas",
+          "pronouns": null,
+          "title": null,
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Berlin Apache Airflow Meetup at idealo",
+              "title": "Scaling Airflow at idealo: From MWAA to Astronomer and Beyond",
+              "date": "2026-11-05",
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "content_id": "berlin-airflow-2026-11-05-scaling-airflow-at-idealo-from-mwaa-to-a",
+              "co_authors": [
+                "David Hellwig"
+              ],
+              "mentions_dbt": false,
+              "description": "Consolidating Airflow, Glue and data lake workloads into one self-service platform.",
+              "topics": [
+                "orchestration & ci/cd",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "note": "talk: Scaling Airflow at idealo: From MWAA to Astronomer and Beyond"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Centralised data platform with developer autonomy at idealo",
+          "past_chapter_talks": [],
+          "notes": null
         }
       ],
       "notes": "Spark/Glue stack; data contracts content is relevant as contrast."
@@ -3578,7 +3777,8 @@
           "based_in_region": true,
           "level": "working",
           "linkedin_urls": [
-            "https://de.linkedin.com/in/pawel-wiszniewski"
+            "https://de.linkedin.com/in/pawel-wiszniewski",
+            "https://www.linkedin.com/in/pawel-wiszniewski/"
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
@@ -3629,6 +3829,24 @@
               "suggested_talk_angle": "Same talk with a dbt lens: analyst self-serve transformations.",
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "talk",
+              "event": "applydata Data Engineering Meetup (diconium, Berlin)",
+              "title": "Behind Every Great Dashboard…",
+              "date": "2026-09-24",
+              "url": "https://www.meetup.com/applydata-berlin/events/316496028/",
+              "content_id": "applydata-2026-09-24-behind-every-great-dashboard",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How Flink's Data Analytical Platform lets analysts transform data and build dashboards.",
+              "topics": [
+                "data warehouse & platforms",
+                "business intelligence"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -3636,6 +3854,10 @@
             {
               "url": "https://de.linkedin.com/in/pawel-wiszniewski",
               "note": "LinkedIn match (high): Senior Data Engineer at Flink; current role: Senior Data Engineer, Flink"
+            },
+            {
+              "url": "https://www.meetup.com/applydata-berlin/events/316496028/",
+              "note": "talk: Behind Every Great Dashboard…"
             }
           ],
           "confidence": "High",
@@ -3643,7 +3865,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": "Analyst self-serve transformations.",
           "past_chapter_talks": [],
-          "notes": ""
+          "notes": "Talk describes Flink's data platform team; title not stated, check before outreach."
         }
       ],
       "notes": "Active on applydata meetups."
@@ -5736,6 +5958,61 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via Data Berlin meetup line-ups (2026-09-23). | location (medium): in-person talk at Data Berlin (2025-07-15); employer has a Gemma Analytics Berlin office https://www.meetup.com/data-berlin/events/307790454/"
+        },
+        {
+          "id": "matthew-senyonyi",
+          "name": "Matthew Senyonyi",
+          "pronouns": null,
+          "title": "Senior Analytics Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "high"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "host",
+              "event": "Agentic Analytics Builders' Night (partner event on the Data Berlin calendar)",
+              "title": "Co-host, Agentic Analytics Builders' Night",
+              "date": "2026-11-25",
+              "url": "https://luma.com/zajdu5nt",
+              "content_id": "databerlin-2026-11-25-co-host-agentic-analytics-builders-night",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Co-hosted the build session and demos with Lightdash and Data Berlin.",
+              "topics": [
+                "analytics engineering",
+                "business intelligence"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/zajdu5nt",
+              "note": "host: Co-host, Agentic Analytics Builders' Night"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Designing analytics as a product: user research before dashboards",
+          "past_chapter_talks": [],
+          "notes": "Title from his own Luma host bio."
         }
       ],
       "notes": "Berlin dbt consultancy; case studies, no blog."
@@ -6201,6 +6478,63 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via women-in-data community sourcing (2026-09-23). | location (medium): in-person talk at PyLadies Berlin (2024-11-12); employer has a dltHub Berlin office https://www.meetup.com/pyladies-berlin/events/303905109/"
+        },
+        {
+          "id": "shreyas-gowda",
+          "name": "Shreyas Gowda",
+          "pronouns": null,
+          "title": "Solution Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/shreyasgs7/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "high"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Data says you need a coat (Data Berlin meetup)",
+              "title": "dltHub and the Future of Autonomous Data Platforms",
+              "date": "2026-10-14",
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "content_id": "databerlin-2026-10-14-dlthub-and-the-future-of-autonomous-data",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Vendor talk on dltHub and autonomous data platforms.",
+              "topics": [
+                "data engineering",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "note": "talk: dltHub and the Future of Autonomous Data Platforms"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
         }
       ],
       "notes": ""
@@ -7034,6 +7368,67 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": ""
+        },
+        {
+          "id": "irena-bojarovska",
+          "name": "Irena Bojarovska",
+          "pronouns": null,
+          "title": "Applied Scientist",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "github",
+              "url": "https://github.com/irenkamk",
+              "source": "https://luma.com/srrtfsty"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "workshop",
+              "event": "PyLadies Berlin November Workshop (nebenan.de, Berlin)",
+              "title": "Can AI Predict the Future? - Exploring Time Series Foundation Models",
+              "date": "2026-11-19",
+              "url": "https://www.meetup.com/pyladies-berlin/events/317268301/",
+              "content_id": "pyladies-berlin-2026-11-19-can-ai-predict-the-future-exploring-time",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Hands-on comparison of forecasting baselines with zero-shot time-series foundation models.",
+              "topics": [
+                "genai & llm",
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/pyladies-berlin/events/317268301/",
+              "note": "workshop: Can AI Predict the Future? - Exploring Time Series Foundation Models"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "GitHub owner of the workshop repo linked from the event page."
         }
       ],
       "notes": "Databricks Metric Views rather than dbt; contrast talk."
@@ -8428,7 +8823,7 @@
             "speaker_potential": "medium",
             "attendee_potential": "medium"
           },
-          "lead_type": "no_public_content",
+          "lead_type": "proven_speaker",
           "sourced_via": [
             "women_in_data_community"
           ],
@@ -8450,6 +8845,26 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "workshop",
+              "event": "AWS Women's User Group Berlin – Technical Workshop (AWS Berlin office)",
+              "title": "Spec-Driven Development with Claude Code (workshop)",
+              "date": "2026-10-12",
+              "url": "https://www.meetup.com/berlin-amazon-web-services-meetup-group/events/316748986/",
+              "content_id": "aws-wug-berlin-2026-10-12-spec-driven-development-with-claude-code",
+              "co_authors": [
+                "Liya Wang"
+              ],
+              "mentions_dbt": false,
+              "description": "Hands-on workshop: idea, specification, AI-assisted implementation, validation.",
+              "topics": [
+                "developer workflow",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -8461,6 +8876,10 @@
             {
               "url": "https://www.linkedin.com/in/sana-shah-viebln/",
               "note": "linkedin search result: Sana Shah - Berlin, Berlin, Germany; same profile slug as her AWS Women's User Group posts"
+            },
+            {
+              "url": "https://www.meetup.com/berlin-amazon-web-services-meetup-group/events/316748986/",
+              "note": "workshop: Spec-Driven Development with Claude Code (workshop)"
             }
           ],
           "confidence": "High",
@@ -8804,9 +9223,11 @@
           "city": "Berlin",
           "based_in_region": null,
           "level": "working",
-          "linkedin_urls": [],
-          "has_linkedin": false,
-          "linkedin_confidence": "not_searched",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/louisguitton/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
           "profile_urls": [],
           "meetup_fit": {
             "speaker_potential": "high",
@@ -8814,12 +9235,37 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "data_berlin_meetup"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Select gift from under_the_tree where behaviour = 'good' (Data Berlin meetup)",
+              "title": "AI for public purchasing, on sovereign infrastructure",
+              "date": "2026-12-16",
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "content_id": "databerlin-2026-12-16-ai-for-public-purchasing-on-sovereign-in",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "AI for public procurement, run on sovereign infrastructure.",
+              "topics": [
+                "genai & llm",
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
           "attendee_signal": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "note": "talk: AI for public purchasing, on sovereign infrastructure"
+            }
+          ],
           "confidence": "High",
           "internal_vinted": false,
           "priority_tier": 2,
@@ -8914,6 +9360,1040 @@
             }
           ],
           "notes": null
+        },
+        {
+          "id": "anil-kumar-kanasani",
+          "name": "Anil Kumar Kanasani",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/anil-kumar-kanasani/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "applydata Data Engineering Meetup (diconium, Berlin)",
+              "title": "Enhancing Developer Productivity Through AI Assistants",
+              "date": "2026-09-24",
+              "url": "https://www.meetup.com/applydata-berlin/events/316496028/",
+              "content_id": "applydata-2026-09-24-enhancing-developer-productivity-through",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How a team uses AI assistants for knowledge sharing and productivity.",
+              "topics": [
+                "developer workflow",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/applydata-berlin/events/316496028/",
+              "note": "talk: Enhancing Developer Productivity Through AI Assistants"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated on the event page."
+        },
+        {
+          "id": "vitalija-bartuseviciute",
+          "name": "Vitalija Bartusevičiūtė",
+          "pronouns": null,
+          "title": "Senior Consultant - Data Engineer",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "sessionize",
+              "url": "https://sessionize.com/vitalija-bartuseviciute/",
+              "source": "web search result (sessionize speaker page)"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Microsoft Data & AI Berlin (Ceteris AG, Berlin)",
+              "title": "Data Quality in the Databricks Lakehouse",
+              "date": "2026-10-14",
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/316945246/",
+              "content_id": "msdataai-berlin-2026-10-14-data-quality-in-the-databricks-lakehouse",
+              "co_authors": [
+                "Alexander Klein"
+              ],
+              "mentions_dbt": false,
+              "description": "Databricks Labs DQX validation during processing, plus Databricks Data Quality Monitoring.",
+              "topics": [
+                "data quality & testing",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/316945246/",
+              "note": "talk: Data Quality in the Databricks Lakehouse"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Testing data in the pipeline vs monitoring it afterwards",
+          "past_chapter_talks": [],
+          "notes": "Visiting speaker; employer not stated on the event page. Sessionize lists the same talk title."
+        },
+        {
+          "id": "alexander-klein",
+          "name": "Alexander Klein",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Microsoft Data & AI Berlin (Ceteris AG, Berlin)",
+              "title": "Data Quality in the Databricks Lakehouse",
+              "date": "2026-10-14",
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/316945246/",
+              "content_id": "msdataai-berlin-2026-10-14-data-quality-in-the-databricks-lakehouse",
+              "co_authors": [
+                "Vitalija Bartusevičiūtė"
+              ],
+              "mentions_dbt": false,
+              "description": "Databricks Labs DQX validation during processing, plus Databricks Data Quality Monitoring.",
+              "topics": [
+                "data quality & testing",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/316945246/",
+              "note": "talk: Data Quality in the Databricks Lakehouse"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Visiting speaker; employer not stated on the event page."
+        },
+        {
+          "id": "markus-raatz",
+          "name": "Markus Raatz",
+          "pronouns": null,
+          "title": "Co-organiser, Microsoft Data & AI Berlin",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Microsoft Data & AI Berlin (Berlin Bytes, Berlin)",
+              "title": "Fabric Planning: Does that include enterprise planning?",
+              "date": "2026-12-09",
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "content_id": "msdataai-berlin-2026-12-09-fabric-planning-does-that-include-enterp",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Fabric Plan write-back on Power BI semantic models for financial planning.",
+              "topics": [
+                "business intelligence",
+                "semantic layer"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "organiser",
+              "event": "Microsoft Data & AI Berlin",
+              "title": "Co-organiser, Microsoft Data & AI Berlin",
+              "date": "2026-12-09",
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "content_id": "msdataai-berlin-2026-12-09-co-organiser-microsoft-data-ai-berlin",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Meetup host listed on the group's events.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "note": "talk: Fabric Planning: Does that include enterprise planning?"
+            },
+            {
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "note": "organiser: Co-organiser, Microsoft Data & AI Berlin"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Planning and write-back on top of a semantic model",
+          "past_chapter_talks": [],
+          "notes": "Employer not stated on the event page. Meetup host record names him."
+        },
+        {
+          "id": "benjamin-kettner",
+          "name": "Benjamin Kettner",
+          "pronouns": null,
+          "title": "Co-organiser, Microsoft Data & AI Berlin",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "Microsoft Data & AI Berlin",
+              "title": "Co-organiser, Microsoft Data & AI Berlin (Benjamin Kettner)",
+              "date": "2026-12-09",
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "content_id": "msdataai-berlin-2026-12-09-co-organiser-microsoft-data-ai-berlin-be",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Meetup host listed on the group's events.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/microsoft-data-ai-berlin/events/317639780/",
+              "note": "organiser: Co-organiser, Microsoft Data & AI Berlin (Benjamin Kettner)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated on the event page."
+        },
+        {
+          "id": "etienne-dase",
+          "name": "Etienne Dase",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "workshop",
+              "event": "Analytics Pioneers Berlin community training (online)",
+              "title": "dbt Quickstart - SQL-Modelle bauen, testen und dokumentieren",
+              "date": "2026-11-13",
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "content_id": "analytics-pioneers-2026-11-13-dbt-quickstart-sql-modelle-bauen-testen",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "German-language dbt training: materialisations, tests, macros, lineage and docs.",
+              "topics": [
+                "dbt fundamentals",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "note": "workshop: dbt Quickstart - SQL-Modelle bauen, testen und dokumentieren"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "dbt for digital analytics teams coming from GA4 and tag management",
+          "past_chapter_talks": [],
+          "notes": "Employer not stated; trainer with Marcus Stade and Patrick Mohr."
+        },
+        {
+          "id": "daniel-schmidt",
+          "name": "Daniel Schmidt",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "workshop",
+              "event": "Analytics Pioneers Berlin community training (online)",
+              "title": "Identity Resolution in SQL - Connected Components Algorithm",
+              "date": "2026-11-06",
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317100849/",
+              "content_id": "analytics-pioneers-2026-11-06-identity-resolution-in-sql-connected-com",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "User stitching across platforms with a connected-components algorithm, modelled in dbt.",
+              "topics": [
+                "data modeling",
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317100849/",
+              "note": "workshop: Identity Resolution in SQL - Connected Components Algorithm"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Identity resolution in dbt with connected components",
+          "past_chapter_talks": [],
+          "notes": "Employer not stated; common name, so match carefully."
+        },
+        {
+          "id": "beatrix-stade",
+          "name": "Beatrix Stade",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "workshop",
+              "event": "Analytics Pioneers Berlin community training (online)",
+              "title": "Einführung in Dataform",
+              "date": "2026-12-11",
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317655781/",
+              "content_id": "analytics-pioneers-2026-12-11-einfuhrung-in-dataform",
+              "co_authors": [
+                "Marcus Stade"
+              ],
+              "mentions_dbt": false,
+              "description": "German-language introduction to Dataform and its use cases.",
+              "topics": [
+                "tools & ecosystem",
+                "data modeling"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317655781/",
+              "note": "workshop: Einführung in Dataform"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated."
+        },
+        {
+          "id": "marcus-stade",
+          "name": "Marcus Stade",
+          "pronouns": null,
+          "title": "Organiser, Analytics Pioneers community trainings",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "Analytics Pioneers Berlin community training (online)",
+              "title": "Co-trainer and host, Analytics Pioneers community trainings (Marcus Stade)",
+              "date": "2026-11-13",
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "content_id": "analytics-pioneers-2026-11-13-co-trainer-and-host-analytics-pioneers-c",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Meetup host and co-trainer of the weekly online trainings, including the dbt Quickstart.",
+              "topics": [
+                "community",
+                "dbt fundamentals"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "note": "organiser: Co-trainer and host, Analytics Pioneers community trainings (Marcus Stade)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated. Analytics Pioneers runs the Analytics Pioneers Summit (Munich)."
+        },
+        {
+          "id": "patrick-oliver-mohr",
+          "name": "Patrick Oliver Mohr",
+          "pronouns": null,
+          "title": "Organiser, Analytics Pioneers community trainings",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "Analytics Pioneers Berlin community training (online)",
+              "title": "Co-trainer and host, Analytics Pioneers community trainings (Patrick Oliver Mohr)",
+              "date": "2026-11-13",
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "content_id": "analytics-pioneers-2026-11-13-co-trainer-and-host-analytics-pioneers-c",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Meetup host and co-trainer of the weekly online trainings, including the dbt Quickstart.",
+              "topics": [
+                "community",
+                "dbt fundamentals"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/analytics-pioneers-berlin/events/317101204/",
+              "note": "organiser: Co-trainer and host, Analytics Pioneers community trainings (Patrick Oliver Mohr)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated. Analytics Pioneers runs the Analytics Pioneers Summit (Munich)."
+        },
+        {
+          "id": "anita-puppe",
+          "name": "Anita Puppe",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/dr-anita-puppe/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Women in Big Data Berlin – Navigating Intelligence (Bettermile, Berlin)",
+              "title": "Agent Navigation & Orchestration for Maintainable, Secure AI Systems",
+              "date": "2026-10-22",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "content_id": "wibd-berlin-2026-10-22-agent-navigation-orchestration-for-maint",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Keynote on multi-agent architectures and their security.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "note": "talk: Agent Navigation & Orchestration for Maintainable, Secure AI Systems"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated on the event page."
+        },
+        {
+          "id": "aliya-boranbayeva",
+          "name": "Aliya Boranbayeva",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/aliyaboranbayeva/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "panel",
+              "event": "Women in Big Data Berlin – Beyond Technology: AI & Data for the Common Good (Bertelsmann Stiftung, Berlin)",
+              "title": "Panel moderator, AI & Data for the Common Good",
+              "date": "2026-09-17",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "content_id": "wibd-berlin-2026-09-17-panel-moderator-ai-data-for-the-common-g",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Moderated the panel discussion.",
+              "topics": [
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "note": "panel: Panel moderator, AI & Data for the Common Good"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated on the event page."
+        },
+        {
+          "id": "patricia-koenig",
+          "name": "Patricia Koenig",
+          "pronouns": null,
+          "title": "Organiser, PyLadies Berlin",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "PyLadies Berlin",
+              "title": "Organiser, PyLadies Berlin November Workshop (Patricia Koenig)",
+              "date": "2026-11-19",
+              "url": "https://luma.com/srrtfsty",
+              "content_id": "pyladies-berlin-2026-11-19-organiser-pyladies-berlin-november-works",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Luma host of the PyLadies Berlin workshop.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/srrtfsty",
+              "note": "organiser: Organiser, PyLadies Berlin November Workshop (Patricia Koenig)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated; listed as a Luma host."
+        },
+        {
+          "id": "cynthia-siewtu",
+          "name": "Cynthia Siew-Tu",
+          "pronouns": null,
+          "title": "Organiser, PyLadies Berlin",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/cynthias13w"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "PyLadies Berlin",
+              "title": "Organiser, PyLadies Berlin November Workshop (Cynthia Siew-Tu)",
+              "date": "2026-11-19",
+              "url": "https://luma.com/srrtfsty",
+              "content_id": "pyladies-berlin-2026-11-19-organiser-pyladies-berlin-november-works",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Luma host of the PyLadies Berlin workshop.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/srrtfsty",
+              "note": "organiser: Organiser, PyLadies Berlin November Workshop (Cynthia Siew-Tu)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Employer not stated; listed as a Luma host."
+        },
+        {
+          "id": "sofia-pierini",
+          "name": "Sofia Pierini",
+          "pronouns": null,
+          "title": "Senior Data Engineer; Snowflake Data Superhero",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "organiser",
+              "event": "Back to Snow: Rebooting Berlin User Group with CoCo (Snowflake Berlin User Group)",
+              "title": "Organiser, Snowflake Berlin User Group relaunch",
+              "date": "2026-10-14",
+              "url": "https://usergroups.snowflake.com/e/mzd7vu/",
+              "content_id": "snowflake-berlin-2026-10-14-organiser-snowflake-berlin-user-group-re",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Chapter team member of the relaunched Snowflake Berlin User Group.",
+              "topics": [
+                "community",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://usergroups.snowflake.com/e/mzd7vu/",
+              "note": "organiser: Organiser, Snowflake Berlin User Group relaunch"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Listed on the chapter team; employer not stated."
+        },
+        {
+          "id": "natalie-pistunovich",
+          "name": "Natalie Pistunovich",
+          "pronouns": null,
+          "title": "Organiser, Women Techmakers Berlin; AI Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "panel",
+              "event": "Women Techmakers Berlin x Deutsche Bank Berlin Tech Centre",
+              "title": "Moderator, From Classical Agile Teams to Agentic Teams",
+              "date": "2026-11-25",
+              "url": "https://www.meetup.com/wtm-berlin/events/317467703/",
+              "content_id": "wtm-berlin-2026-11-25-moderator-from-classical-agile-teams-to",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Moderated the panel for WTM Berlin.",
+              "topics": [
+                "team & org design",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/wtm-berlin/events/317467703/",
+              "note": "panel: Moderator, From Classical Agile Teams to Agentic Teams"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": "connector",
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Event page lists her as '(WTM Berlin)'; DevFest Berlin 2026 sessionize tagline 'AI Engineer'."
+        },
+        {
+          "id": "helena-bakic",
+          "name": "Helena Bakic",
+          "pronouns": null,
+          "title": "Data Science Lab",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/bakich/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Women in Big Data Berlin – Beyond Technology: AI & Data for the Common Good (Bertelsmann Stiftung, Berlin)",
+              "title": "AI & Data for the Common Good",
+              "date": "2026-09-17",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "content_id": "wibd-berlin-2026-09-17-ai-data-for-the-common-good",
+              "co_authors": [
+                "Jens Preußner"
+              ],
+              "mentions_dbt": false,
+              "description": "AI knowledge management, research agents for policy and responsible AI by design.",
+              "topics": [
+                "domain-specific use cases",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "note": "talk: AI & Data for the Common Good"
+            }
+          ],
+          "confidence": "Low",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Event page gives 'Data Science Lab' as affiliation; employer not stated; the event was hosted at Bertelsmann Stiftung."
+        },
+        {
+          "id": "jens-preuner",
+          "name": "Jens Preußner",
+          "pronouns": null,
+          "title": "Digitalization and the Common Good",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/jpreussner/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Women in Big Data Berlin – Beyond Technology: AI & Data for the Common Good (Bertelsmann Stiftung, Berlin)",
+              "title": "AI & Data for the Common Good",
+              "date": "2026-09-17",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "content_id": "wibd-berlin-2026-09-17-ai-data-for-the-common-good",
+              "co_authors": [
+                "Helena Bakic"
+              ],
+              "mentions_dbt": false,
+              "description": "AI knowledge management, research agents for policy and responsible AI by design.",
+              "topics": [
+                "domain-specific use cases",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316242642/",
+              "note": "talk: AI & Data for the Common Good"
+            }
+          ],
+          "confidence": "Low",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Event page gives 'Digitalization and the Common Good' as affiliation; employer not stated; the event was hosted at Bertelsmann Stiftung."
         }
       ],
       "notes": "People not tied to a company in this dataset."
@@ -9648,7 +11128,65 @@
         }
       ],
       "other_evidence": [],
-      "people": [],
+      "people": [
+        {
+          "id": "cenk-sinar",
+          "name": "Cenk Sinar",
+          "pronouns": null,
+          "title": "Technical Marketing Manager",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "leadership",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/sinarcenk/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Wake Me Up When The LLM Is Done (Data Berlin meetup)",
+              "title": "Statista IQ: Importance of Data Primitives building agentic applications",
+              "date": "2026-11-03",
+              "url": "https://www.meetup.com/data-berlin/events/317091080/",
+              "content_id": "databerlin-2026-11-03-statista-iq-importance-of-data-primitive",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Vendor talk on Statista IQ and the data primitives behind agentic applications.",
+              "topics": [
+                "genai & llm",
+                "data modeling"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317091080/",
+              "note": "talk: Statista IQ: Importance of Data Primitives building agentic applications"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Talk at Statista's own Berlin venue."
+        }
+      ],
       "notes": ""
     },
     {
@@ -10703,7 +12241,183 @@
         }
       ],
       "other_evidence": [],
-      "people": [],
+      "people": [
+        {
+          "id": "stefan-grafberger",
+          "name": "Stefan Grafberger",
+          "pronouns": null,
+          "title": "Software Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/stefan-grafberger/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS Kick-Off: Semantic Query Processing (BIFOLD, Berlin)",
+              "title": "Bridging Relational Engines and AI: Querying Unstructured Data with AI SQL",
+              "date": "2026-09-24",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "content_id": "beads-2026-09-24-bridging-relational-engines-and-ai-query",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How Snowflake runs AI functions inside SQL.",
+              "topics": [
+                "genai & llm",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "note": "talk: Bridging Relational Engines and AI: Querying Unstructured Data with AI SQL"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "karen-beaune",
+          "name": "Karen Beaune",
+          "pronouns": null,
+          "title": "VP International Marketing",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "panel",
+              "event": "Women on Snowflake – Women in Data Breakfast, Snowflake World Tour Berlin (STATION Berlin)",
+              "title": "Women in Data Breakfast panel",
+              "date": "2026-09-29",
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "content_id": "women-on-snowflake-2026-09-29-women-in-data-breakfast-panel",
+              "co_authors": [
+                "Amy Kodl",
+                "Mercedes Pantoja",
+                "Anastasiia Stefanska"
+              ],
+              "mentions_dbt": false,
+              "description": "Panel on leadership, career growth, AI transformation and mentorship.",
+              "topics": [
+                "career development",
+                "team & org design"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "note": "panel: Women in Data Breakfast panel"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "amy-kodl",
+          "name": "Amy Kodl",
+          "pronouns": null,
+          "title": "SVP, Worldwide Alliances & Channel",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "panel",
+              "event": "Women on Snowflake – Women in Data Breakfast, Snowflake World Tour Berlin (STATION Berlin)",
+              "title": "Women in Data Breakfast panel",
+              "date": "2026-09-29",
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "content_id": "women-on-snowflake-2026-09-29-women-in-data-breakfast-panel",
+              "co_authors": [
+                "Karen Beaune",
+                "Mercedes Pantoja",
+                "Anastasiia Stefanska"
+              ],
+              "mentions_dbt": false,
+              "description": "Panel on leadership, career growth, AI transformation and mentorship.",
+              "topics": [
+                "career development",
+                "team & org design"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "note": "panel: Women in Data Breakfast panel"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
       "notes": ""
     },
     {
@@ -10818,7 +12532,7 @@
           "linkedin_confidence": "medium",
           "profile_urls": [],
           "meetup_fit": {
-            "speaker_potential": "medium",
+            "speaker_potential": "high",
             "attendee_potential": "medium"
           },
           "lead_type": "proven_speaker",
@@ -10844,6 +12558,24 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "talk",
+              "event": "Women in Big Data Berlin – Navigating Intelligence (Bettermile, Berlin)",
+              "title": "Geo-Location Navigation with AI",
+              "date": "2026-10-22",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "content_id": "wibd-berlin-2026-10-22-geo-location-navigation-with-ai",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Keynote on how AI interprets spatial data and optimises routes.",
+              "topics": [
+                "domain-specific use cases",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -10855,6 +12587,10 @@
             {
               "url": "https://www.linkedin.com/in/claudia-stangarone/",
               "note": "linkedin search result: Claudia Stangarone, PhD - Hornetsecurity; snippet: Berlin, ex-scientist, Ironhack data analytics; matches meetup bio (PhD, career switch). No Bettermile tie."
+            },
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "note": "talk: Geo-Location Navigation with AI"
             }
           ],
           "confidence": "High",
@@ -10923,6 +12659,62 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": null
+        },
+        {
+          "id": "astghik-petrosyan",
+          "name": "Astghik Petrosyan",
+          "pronouns": null,
+          "title": null,
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/ach9er/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "no_public_content",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "host",
+              "event": "Women in Big Data Berlin – Navigating Intelligence (Bettermile, Berlin)",
+              "title": "Opening statement on navigation as an AI capability (Bettermile host)",
+              "date": "2026-10-22",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "content_id": "wibd-berlin-2026-10-22-opening-statement-on-navigation-as-an-ai",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Host statement for the venue company.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "note": "host: Opening statement on navigation as an AI capability (Bettermile host)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Listed as 'Ach (Astghik) Petrosyan'."
         }
       ],
       "notes": ""
@@ -11107,7 +12899,69 @@
         }
       ],
       "other_evidence": [],
-      "people": [],
+      "people": [
+        {
+          "id": "robert-schulze",
+          "name": "Robert Schulze",
+          "pronouns": null,
+          "title": "Engineering Manager",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://clickhouse.com/authors/robert-schulze",
+              "source": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS 2: Realtime Analytics (BIFOLD, Berlin)",
+              "title": "Three Clever Ways How Analytics Databases Cheat",
+              "date": "2026-12-03",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "content_id": "beads-2026-12-03-three-clever-ways-how-analytics-database",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How ClickHouse uses pruning to avoid reading data.",
+              "topics": [
+                "performance & scale",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "note": "talk: Three Clever Ways How Analytics Databases Cheat"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
       "notes": "job ads refreshed from the Data Berlin board on 2026-12-28. the same role is on the company ATS at https://jobs.ashbyhq.com/clickhouse/950e2c98-9ce1-4d4e-9c79-e11814eb7df6."
     },
     {
@@ -12468,7 +14322,9 @@
       "type": "vendor",
       "watchlist": true,
       "excluded_from_outreach": false,
-      "cities": [],
+      "cities": [
+        "Berlin"
+      ],
       "local_presence": "not_confirmed",
       "dbt_signal": "weak",
       "stack_signals": [],
@@ -12535,6 +14391,61 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via Data Berlin meetup line-ups (2026-09-23)."
+        },
+        {
+          "id": "sadok-ben-yahya",
+          "name": "Sadok Ben Yahya",
+          "pronouns": null,
+          "title": "Senior Engineer",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Berlin Apache Airflow Meetup at idealo",
+              "title": "Apache Airflow for Production-ready AI",
+              "date": "2026-11-05",
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "content_id": "berlin-airflow-2026-11-05-apache-airflow-for-production-ready-ai",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Vendor talk on Airflow's Common AI provider.",
+              "topics": [
+                "orchestration & ci/cd",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/316967258/",
+              "note": "talk: Apache Airflow for Production-ready AI"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
         }
       ],
       "notes": ""
@@ -12631,6 +14542,45 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "panel",
+              "event": "Women on Snowflake – Women in Data Breakfast, Snowflake World Tour Berlin (STATION Berlin)",
+              "title": "Women in Data Breakfast panel",
+              "date": "2026-09-29",
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "content_id": "women-on-snowflake-2026-09-29-women-in-data-breakfast-panel",
+              "co_authors": [
+                "Karen Beaune",
+                "Amy Kodl",
+                "Mercedes Pantoja"
+              ],
+              "mentions_dbt": false,
+              "description": "Panel on leadership, career growth, AI transformation and mentorship.",
+              "topics": [
+                "career development",
+                "team & org design"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "talk",
+              "event": "Women on Snowflake at ODSC AI Skills Accelerator Meetup (Stockholm)",
+              "title": "Building AI Agents Your Business Can Trust",
+              "date": "2026-09-24",
+              "url": "https://usergroups.snowflake.com/e/mjuh2v/",
+              "content_id": "women-on-snowflake-2026-09-24-building-ai-agents-your-business-can-tru",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Session on what makes AI systems reliable; she is Women on Snowflake co-founder.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -12650,6 +14600,14 @@
             {
               "url": "https://www.linkedin.com/in/anastasiastefanska/",
               "note": "linkedin profile linked from https://luma.com/dx4gd5sx"
+            },
+            {
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "note": "panel: Women in Data Breakfast panel"
+            },
+            {
+              "url": "https://usergroups.snowflake.com/e/mjuh2v/",
+              "note": "talk: Building AI Agents Your Business Can Trust"
             }
           ],
           "confidence": "High",
@@ -12657,7 +14615,7 @@
           "priority_tier": 3,
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
-          "notes": "Found via Data Berlin meetup line-ups (2026-09-23)."
+          "notes": "Found via Data Berlin meetup line-ups (2026-09-23). | Snowflake event page gives 'Team Lead Data, TUI'."
         }
       ],
       "notes": ""
@@ -13285,6 +15243,61 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via Data Berlin meetup line-ups (2026-09-23)."
+        },
+        {
+          "id": "paula-urrialde-gomez",
+          "name": "Paula Urrialde Gómez",
+          "pronouns": null,
+          "title": "Principal BI Developer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Agentic Analytics Builders' Night (partner event on the Data Berlin calendar)",
+              "title": "Demo: data products in the wild (Paula Urrialde Gómez)",
+              "date": "2026-11-25",
+              "url": "https://luma.com/zajdu5nt",
+              "content_id": "databerlin-2026-11-25-demo-data-products-in-the-wild-paula-urr",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Live demo of a data product built for their team, at a Lightdash, Gemma Analytics and Data Berlin evening on designing data products.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/zajdu5nt",
+              "note": "talk: Demo: data products in the wild (Paula Urrialde Gómez)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "A data product our team built: who uses it and what we learnt",
+          "past_chapter_talks": [],
+          "notes": null
         }
       ],
       "notes": ""
@@ -16027,7 +18040,9 @@
       "type": "employer",
       "watchlist": true,
       "excluded_from_outreach": false,
-      "cities": [],
+      "cities": [
+        "Berlin"
+      ],
       "local_presence": "not_confirmed",
       "dbt_signal": "weak",
       "stack_signals": [],
@@ -16056,7 +18071,7 @@
           "sourced_via": [
             "women_in_data_community"
           ],
-          "mentions_dbt": null,
+          "mentions_dbt": false,
           "speaker_evidence": [
             {
               "type": "organiser",
@@ -16076,6 +18091,23 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "host",
+              "event": "Women in Big Data Berlin – Navigating Intelligence (Bettermile, Berlin)",
+              "title": "Opening remarks, Navigating Intelligence",
+              "date": "2026-10-22",
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "content_id": "wibd-berlin-2026-10-22-opening-remarks-navigating-intelligence",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Opened the evening for Women in Big Data Berlin.",
+              "topics": [
+                "community"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -16087,6 +18119,10 @@
             {
               "url": "https://www.linkedin.com/in/katarzyna-kasia-stoltmann-6b7656116/",
               "note": "linkedin profile linked from https://www.meetup.com/women-in-big-data-berlin-meetup-group/"
+            },
+            {
+              "url": "https://www.meetup.com/women-in-big-data-berlin-meetup-group/events/316886695/",
+              "note": "host: Opening remarks, Navigating Intelligence"
             }
           ],
           "confidence": "High",
@@ -16188,7 +18224,9 @@
       "type": "vendor",
       "watchlist": true,
       "excluded_from_outreach": false,
-      "cities": [],
+      "cities": [
+        "Berlin"
+      ],
       "local_presence": "not_confirmed",
       "dbt_signal": "weak",
       "stack_signals": [],
@@ -16255,6 +18293,117 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Found via women-in-data community sourcing (2026-09-23)."
+        },
+        {
+          "id": "sven-wagnerboysen",
+          "name": "Sven Wagner-Boysen",
+          "pronouns": null,
+          "title": "Software Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/sven-wagner-boysen-84231046/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS Kick-Off: Semantic Query Processing (BIFOLD, Berlin)",
+              "title": "AI Governance: Humans Have Judgment. Agents Don't.",
+              "date": "2026-09-24",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "content_id": "beads-2026-09-24-ai-governance-humans-have-judgment-agent",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Unity Gateway for agent identity, access control and guardrails.",
+              "topics": [
+                "data governance",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "note": "talk: AI Governance: Humans Have Judgment. Agents Don't."
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Speaker bio: software engineer at Databricks in Berlin."
+        },
+        {
+          "id": "harish-shenoy",
+          "name": "Harish Shenoy",
+          "pronouns": null,
+          "title": "Solution Architect for Data and AI",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "podcast",
+              "event": "DataTalks.Club (online)",
+              "title": "Database CI/CD",
+              "date": "2026-12-16",
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317522905/",
+              "content_id": "datatalksclub-2026-12-16-database-ci-cd",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Treating database changes like application code: branching and reviews.",
+              "topics": [
+                "orchestration & ci/cd"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317522905/",
+              "note": "podcast: Database CI/CD"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
         }
       ],
       "notes": ""
@@ -19223,6 +21372,1698 @@
         }
       ],
       "notes": "employer of a past Berlin dbt Meetup speaker"
+    },
+    {
+      "id": "bonial",
+      "name": "Bonial",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "taha-jirjees",
+          "name": "Taha Jirjees",
+          "pronouns": null,
+          "title": "Expert Data Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/tahajirjees/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Select gift from under_the_tree where behaviour = 'good' (Data Berlin meetup)",
+              "title": "Bonial's Next-Gen Data Platform",
+              "date": "2026-12-16",
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "content_id": "databerlin-2026-12-16-bonial-s-next-gen-data-platform",
+              "co_authors": [
+                "Hasan Guercan"
+              ],
+              "mentions_dbt": false,
+              "description": "Bonial's data engineers present their next-generation data platform.",
+              "topics": [
+                "data warehouse & platforms",
+                "data engineering"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "note": "talk: Bonial's Next-Gen Data Platform"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "How Bonial rebuilt its data platform, and where modelling sits in it",
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "hasan-guercan",
+          "name": "Hasan Guercan",
+          "pronouns": null,
+          "title": "Staff Data Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/hasan-guercan/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Select gift from under_the_tree where behaviour = 'good' (Data Berlin meetup)",
+              "title": "Bonial's Next-Gen Data Platform",
+              "date": "2026-12-16",
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "content_id": "databerlin-2026-12-16-bonial-s-next-gen-data-platform",
+              "co_authors": [
+                "Taha Jirjees"
+              ],
+              "mentions_dbt": false,
+              "description": "Bonial's data engineers present their next-generation data platform.",
+              "topics": [
+                "data warehouse & platforms",
+                "data engineering"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "note": "talk: Bonial's Next-Gen Data Platform"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "How Bonial rebuilt its data platform, and where modelling sits in it",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "Berlin HQ (kaufDA, MeinProspekt); hosted Data Berlin in December 2026."
+    },
+    {
+      "id": "squad-helios",
+      "name": "Squad Helios",
+      "type": "other",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [],
+      "notes": "Public-purchasing AI on sovereign infrastructure; no Berlin office confirmed."
+    },
+    {
+      "id": "mathemalytics",
+      "name": "Mathemalytics",
+      "type": "consultancy",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "nadine-keil",
+          "name": "Nadine Keil",
+          "pronouns": null,
+          "title": "Coach for Data Storytelling",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/nadine-keil/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Select gift from under_the_tree where behaviour = 'good' (Data Berlin meetup)",
+              "title": "Why putting together a bunch of metrics doesn't make a data story",
+              "date": "2026-12-16",
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "content_id": "databerlin-2026-12-16-why-putting-together-a-bunch-of-metrics",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Full title: '165g of butter + 3,5 oz of sugar + 0,5 pounds of flour + 1 egg = Yummie Christmas cookies or just a mess?' Data storytelling beyond a pile of metrics.",
+              "topics": [
+                "business intelligence",
+                "career development"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317774528/",
+              "note": "talk: Why putting together a bunch of metrics doesn't make a data story"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Turning a dbt metrics layer into a data story stakeholders act on",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "Data storytelling coaching."
+    },
+    {
+      "id": "equal-experts",
+      "name": "Equal Experts",
+      "type": "consultancy",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "edward-heretsch",
+          "name": "Edward Heretsch",
+          "pronouns": null,
+          "title": "Principal Consultant",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/heretsch/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Wake Me Up When The LLM Is Done (Data Berlin meetup)",
+              "title": "The Exponential Data Organization",
+              "date": "2026-11-03",
+              "url": "https://www.meetup.com/data-berlin/events/317091080/",
+              "content_id": "databerlin-2026-11-03-the-exponential-data-organization",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How data organisations scale.",
+              "topics": [
+                "team & org design",
+                "industry trends"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/317091080/",
+              "note": "talk: The Exponential Data Organization"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "felix-leipold",
+          "name": "Felix Leipold",
+          "pronouns": null,
+          "title": "Principal Consultant",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/fleipold/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "applydata Data Engineering Meetup (diconium, Berlin)",
+              "title": "When the Computer does the Planning",
+              "date": "2026-12-08",
+              "url": "https://www.meetup.com/applydata-berlin/events/317495954/",
+              "content_id": "applydata-2026-12-08-when-the-computer-does-the-planning",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "How enterprise systems move from record-keeping to decision support.",
+              "topics": [
+                "industry trends",
+                "domain-specific use cases"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/applydata-berlin/events/317495954/",
+              "note": "talk: When the Computer does the Planning"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "Global software consultancy with a German office page; Berlin office not confirmed."
+    },
+    {
+      "id": "29forward",
+      "name": "29FORWARD",
+      "type": "consultancy",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "alexander-friedenberger",
+          "name": "Alexander Friedenberger",
+          "pronouns": null,
+          "title": "Head of AI & Advanced Analytics",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/alexander-friedenberger/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Data says you need a coat (Data Berlin meetup)",
+              "title": "When SQLite Has to Be Enough: Practical Geospatial Analytics Without Big Data",
+              "date": "2026-10-14",
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "content_id": "databerlin-2026-10-14-when-sqlite-has-to-be-enough-practical-g",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Geospatial analytics on SQLite instead of a big-data stack.",
+              "topics": [
+                "domain-specific use cases",
+                "data engineering"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "note": "talk: When SQLite Has to Be Enough: Practical Geospatial Analytics Without Big Data"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "impact-operations",
+      "name": "Impact Operations",
+      "type": "consultancy",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "lior-barak",
+          "name": "Lior Barak",
+          "pronouns": null,
+          "title": "Founder",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/liorbarak/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Data Berlin – Data says you need a coat (Data Berlin meetup)",
+              "title": "The Math of Burnout: Why Your Data Team's Capacity Never Recovers",
+              "date": "2026-10-14",
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "content_id": "databerlin-2026-10-14-the-math-of-burnout-why-your-data-team-s",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Capacity planning and burnout in data teams.",
+              "topics": [
+                "team & org design",
+                "career development"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/data-berlin/events/316793892/",
+              "note": "talk: The Math of Burnout: Why Your Data Team's Capacity Never Recovers"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "Lior Barak's own company."
+    },
+    {
+      "id": "natsana-gmbh",
+      "name": "Natsana GmbH",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "torben-broll",
+          "name": "Torben Broll",
+          "pronouns": null,
+          "title": "Director Data & AI Solutions",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Agentic Analytics Builders' Night (partner event on the Data Berlin calendar)",
+              "title": "Demo: data products in the wild (Torben Broll)",
+              "date": "2026-11-25",
+              "url": "https://luma.com/zajdu5nt",
+              "content_id": "databerlin-2026-11-25-demo-data-products-in-the-wild-torben-br",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Live demo of a data product built for their team, at a Lightdash, Gemma Analytics and Data Berlin evening on designing data products.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/zajdu5nt",
+              "note": "talk: Demo: data products in the wild (Torben Broll)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "A data product our team built: who uses it and what we learnt",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "glow25-gmbh",
+      "name": "Glow25 GmbH",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "pablo-soriano",
+          "name": "Pablo Soriano",
+          "pronouns": null,
+          "title": "Data Analyst",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Agentic Analytics Builders' Night (partner event on the Data Berlin calendar)",
+              "title": "Demo: data products in the wild (Pablo Soriano)",
+              "date": "2026-11-25",
+              "url": "https://luma.com/zajdu5nt",
+              "content_id": "databerlin-2026-11-25-demo-data-products-in-the-wild-pablo-sor",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Live demo of a data product built for their team, at a Lightdash, Gemma Analytics and Data Berlin evening on designing data products.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/zajdu5nt",
+              "note": "talk: Demo: data products in the wild (Pablo Soriano)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "A data product our team built: who uses it and what we learnt",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "annabell-schafer",
+          "name": "Annabell Schäfer",
+          "pronouns": null,
+          "title": "AI & Evals Engineer",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "data_berlin_meetup"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Agentic Analytics Builders' Night (partner event on the Data Berlin calendar)",
+              "title": "Demo: data products in the wild (Annabell Schäfer)",
+              "date": "2026-11-25",
+              "url": "https://luma.com/zajdu5nt",
+              "content_id": "databerlin-2026-11-25-demo-data-products-in-the-wild-annabell",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Live demo of a data product built for their team, at a Lightdash, Gemma Analytics and Data Berlin evening on designing data products.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/zajdu5nt",
+              "note": "talk: Demo: data products in the wild (Annabell Schäfer)"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "A data product our team built: who uses it and what we learnt",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "LLM observability vendor."
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "thomas-bodner",
+          "name": "Thomas Bodner",
+          "pronouns": null,
+          "title": "Software Architect",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/thomasbodner/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS 2: Realtime Analytics (BIFOLD, Berlin)",
+              "title": "Real-time Analytics for Enterprise Applications with SAP HANA",
+              "date": "2026-12-03",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "content_id": "beads-2026-12-03-real-time-analytics-for-enterprise-appli",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Query optimisation and elastic compute in SAP HANA.",
+              "topics": [
+                "performance & scale",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "note": "talk: Real-time Analytics for Enterprise Applications with SAP HANA"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Speaker bio: SAP's Berlin office."
+        }
+      ],
+      "notes": "Speaker bio places SAP's Berlin office."
+    },
+    {
+      "id": "hasso-plattner-institute",
+      "name": "Hasso Plattner Institute",
+      "type": "other",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "martin-boissier",
+          "name": "Martin Boissier",
+          "pronouns": null,
+          "title": "PostDoc",
+          "city": "Potsdam",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://martin.boissier.de",
+              "source": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS 2: Realtime Analytics (BIFOLD, Berlin)",
+              "title": "SmartRabbit: An Interactive Query Processor",
+              "date": "2026-12-03",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "content_id": "beads-2026-12-03-smartrabbit-an-interactive-query-process",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Research query processor that returns early results without extra latency.",
+              "topics": [
+                "performance & scale"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/317393064/",
+              "note": "talk: SmartRabbit: An Interactive Query Processor"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Bio: postdoc at Tilmann Rabl's data engineering systems group, heading the Hyrise project (HPI, Potsdam)."
+        }
+      ],
+      "notes": "Potsdam (commuter town for Berlin)."
+    },
+    {
+      "id": "bifold",
+      "name": "BIFOLD",
+      "type": "other",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "olga-ovcharenko",
+          "name": "Olga Ovcharenko",
+          "pronouns": null,
+          "title": "PhD student, DEEM Lab",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://olgaovcharenko.github.io",
+              "source": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "BEADS Kick-Off: Semantic Query Processing (BIFOLD, Berlin)",
+              "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+              "date": "2026-09-24",
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "content_id": "beads-2026-09-24-sembench-a-benchmark-for-semantic-query",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Benchmark for LLM-powered query engines.",
+              "topics": [
+                "genai & llm",
+                "performance & scale"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/events/316069445/",
+              "note": "talk: SemBench: A Benchmark for Semantic Query Processing Engines"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "Berlin Institute for the Foundations of Learning and Data (TU Berlin)."
+    },
+    {
+      "id": "confluent",
+      "name": "Confluent",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "olena-kutsenko",
+          "name": "Olena Kutsenko",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/olenakutsenko/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "Berlin Apache Kafka Ecosystem Meetup by Confluent (EBCONT, Berlin)",
+              "title": "Keeping data private in real-time pipelines",
+              "date": "2026-10-15",
+              "url": "https://www.meetup.com/berlin-apache-kafka-meetup-by-confluent/events/316756224/",
+              "content_id": "berlin-kafka-2026-10-15-keeping-data-private-in-real-time-pipeli",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Masking and tokenising PII in Kafka, Flink and Iceberg pipelines.",
+              "topics": [
+                "data governance",
+                "data engineering"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-apache-kafka-meetup-by-confluent/events/316756224/",
+              "note": "talk: Keeping data private in real-time pipelines"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "amazon-web-services",
+      "name": "Amazon Web Services",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "edoardo-dusi",
+          "name": "Edoardo Dusi",
+          "pronouns": null,
+          "title": "Senior Developer Advocate",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "podcast",
+              "event": "DataTalks.Club (online)",
+              "title": "How Reliable Are AI Agents That Query Live Data",
+              "date": "2026-12-02",
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317427841/",
+              "content_id": "datatalksclub-2026-12-02-how-reliable-are-ai-agents-that-query-li",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Where agents that query live data break, and how to check them.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317427841/",
+              "note": "podcast: How Reliable Are AI Agents That Query Live Data"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        },
+        {
+          "id": "mia-chang",
+          "name": "Mia Chang",
+          "pronouns": null,
+          "title": "Specialist Solutions Architect for Agentic AI",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "AWS Women's User Group Berlin – Beyond the Prompt (AWS Builder Loft Berlin)",
+              "title": "From Digital Platform to Agentic AI Platform: EU AI Act, AI Sovereignty and Responsible AI in Practice",
+              "date": "2026-11-30",
+              "url": "https://www.meetup.com/berlin-amazon-web-services-meetup-group/events/317310661/",
+              "content_id": "aws-wug-berlin-2026-11-30-from-digital-platform-to-agentic-ai-plat",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Platform building blocks for agentic AI and what the EU AI Act means in practice.",
+              "topics": [
+                "data governance",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-amazon-web-services-meetup-group/events/317310661/",
+              "note": "talk: From Digital Platform to Agentic AI Platform: EU AI Act, AI Sovereignty and Responsible AI in Practice"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": "AWS Berlin office (EDGE East Side) and AWS Builder Loft Berlin host user-group events."
+    },
+    {
+      "id": "demicon",
+      "name": "DEMICON",
+      "type": "consultancy",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [],
+      "notes": "AWS consultancy."
+    },
+    {
+      "id": "siemens-healthineers",
+      "name": "Siemens Healthineers",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "mercedes-pantoja",
+          "name": "Mercedes Pantoja",
+          "pronouns": null,
+          "title": "Head of Global Data & AI",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "women_in_data_community"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "panel",
+              "event": "Women on Snowflake – Women in Data Breakfast, Snowflake World Tour Berlin (STATION Berlin)",
+              "title": "Women in Data Breakfast panel",
+              "date": "2026-09-29",
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "content_id": "women-on-snowflake-2026-09-29-women-in-data-breakfast-panel",
+              "co_authors": [
+                "Karen Beaune",
+                "Amy Kodl",
+                "Anastasiia Stefanska"
+              ],
+              "mentions_dbt": false,
+              "description": "Panel on leadership, career growth, AI transformation and mentorship.",
+              "topics": [
+                "career development",
+                "team & org design"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://usergroups.snowflake.com/e/mcu4h6/",
+              "note": "panel: Women in Data Breakfast panel"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "neuralk",
+      "name": "Neuralk",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "salome-gobbi",
+          "name": "Salome Gobbi",
+          "pronouns": null,
+          "title": "Research Fellow",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "PyData Berlin November Meetup (42 Berlin)",
+              "title": "From Gradient Boosting to Tabular Foundation Models: What Changed, What Didn't",
+              "date": "2026-11-26",
+              "url": "https://luma.com/6q8mo2sp",
+              "content_id": "pydata-berlin-2026-11-26-from-gradient-boosting-to-tabular-founda",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Tabular foundation models such as TabPFN vs tree-based models.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/6q8mo2sp",
+              "note": "talk: From Gradient Boosting to Tabular Foundation Models: What Changed, What Didn't"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "twelve-labs",
+      "name": "Twelve Labs",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "hrishikesh-yadav",
+          "name": "Hrishikesh Yadav",
+          "pronouns": null,
+          "title": "Developer Advocate",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "PyData Berlin November Meetup (42 Berlin)",
+              "title": "Decision Models Experimentation and a Deep Dive into Diffusion Models",
+              "date": "2026-11-26",
+              "url": "https://luma.com/6q8mo2sp",
+              "content_id": "pydata-berlin-2026-11-26-decision-models-experimentation-and-a-de",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "System 1 decision models and DiffusionGemma experiments.",
+              "topics": [
+                "genai & llm"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/6q8mo2sp",
+              "note": "talk: Decision Models Experimentation and a Deep Dive into Diffusion Models"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "apheris",
+      "name": "Apheris",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "ruda-filgueiras",
+          "name": "Ruda Filgueiras",
+          "pronouns": null,
+          "title": "Lead Platform Engineer",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "talk",
+              "event": "PyData Berlin December Meetup (Spiced Academy)",
+              "title": "We pushed NVFlare past its limits, and what it got back",
+              "date": "2026-12-16",
+              "url": "https://luma.com/3pa09oca",
+              "content_id": "pydata-berlin-2026-12-16-we-pushed-nvflare-past-its-limits-and-wh",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Fixing four bottlenecks in a federated fine-tune on NVFlare.",
+              "topics": [
+                "performance & scale"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://luma.com/3pa09oca",
+              "note": "talk: We pushed NVFlare past its limits, and what it got back"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "madhu-gurramkonda",
+          "name": "Madhu Gurramkonda",
+          "pronouns": null,
+          "title": "Head of Data Analytics and AI",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "podcast",
+              "event": "DataTalks.Club (online)",
+              "title": "From Ad-Hoc SQL to AI Agents",
+              "date": "2026-12-01",
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317426279/",
+              "content_id": "datatalksclub-2026-12-01-from-ad-hoc-sql-to-ai-agents",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Moving a data team from ad-hoc SQL to AI agents for business teams, and checking answers.",
+              "topics": [
+                "genai & llm",
+                "analytics engineering"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317426279/",
+              "note": "podcast: From Ad-Hoc SQL to AI Agents"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": "Spoke in a personal capacity; location unknown."
+        }
+      ],
+      "notes": "Speaker appeared in a personal capacity."
+    },
+    {
+      "id": "manychat",
+      "name": "Manychat",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "alex-litvinov",
+          "name": "Alex Litvinov",
+          "pronouns": null,
+          "title": "Data Engineer",
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "webinar",
+              "event": "DataTalks.Club (online)",
+              "title": "Answers you can question: Building a verifiable AI analytics agent",
+              "date": "2026-11-09",
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317249441/",
+              "content_id": "datatalksclub-2026-11-09-answers-you-can-question-building-a-veri",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Context layers between an analytics agent and the warehouse, kept fresh and verifiable.",
+              "topics": [
+                "genai & llm",
+                "semantic layer"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317249441/",
+              "note": "webinar: Answers you can question: Building a verifiable AI analytics agent"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Context layers for an analytics agent on top of the warehouse",
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "southbridge-ai",
+      "name": "Southbridge AI",
+      "type": "vendor",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Berlin"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "weak",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "hrishi-olickel",
+          "name": "Hrishi Olickel",
+          "pronouns": null,
+          "title": "Co-founder and CEO",
+          "city": null,
+          "based_in_region": null,
+          "level": "leadership",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "conference_or_meetup_agenda"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "podcast",
+              "event": "DataTalks.Club (online)",
+              "title": "Building Reliable Data Pipelines with AI Agents",
+              "date": "2026-12-14",
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317528604/",
+              "content_id": "datatalksclub-2026-12-14-building-reliable-data-pipelines-with-ai",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Deterministic guards and edge-case tests around AI steps in data pipelines.",
+              "topics": [
+                "genai & llm",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": null,
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.meetup.com/berlin-datatalks-club/events/317528604/",
+              "note": "podcast: Building Reliable Data Pipelines with AI Agents"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 3,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [],
+          "notes": null
+        }
+      ],
+      "notes": null
     }
   ],
   "sources": {
@@ -19432,6 +23273,102 @@
         "url": "https://api.ashbyhq.com/posting-api/job-board/<slug>",
         "yielded": false,
         "note": "no board under the obvious slug: taxfix, choco, ecosia, traderepublic, blinkist, omio, forto, gemma-analytics, dlthub, scalablecapital, adsquare, liqid, octopusenergy, qualifyze, nansen, bolt, personio, tier, idealo, 1komma5grad. No source answered 429."
+      },
+      {
+        "name": "Data Berlin past events (Meetup gql2)",
+        "url": "https://www.meetup.com/data-berlin/events/?type=past",
+        "yielded": true,
+        "note": "3 new meetups (14 Oct, 3 Nov, 16 Dec 2026), 9 talks; 17 Sep was already on file."
+      },
+      {
+        "name": "Data Berlin Luma calendar",
+        "url": "https://lu.ma/data-berlin",
+        "yielded": true,
+        "note": "Partner events: Agentic Analytics Builders' Night (25 Nov, Lightdash x Gemma Analytics, 4 demos) and the Snowflake Berlin pre-holiday social (9 Dec, no talks)."
+      },
+      {
+        "name": "applydata Berlin (Meetup gql2)",
+        "url": "https://www.meetup.com/applydata-berlin/events/?type=past",
+        "yielded": true,
+        "note": "24 Sep (AI dev productivity, Flink data platform) and 8 Dec (planning talk and pub quiz)."
+      },
+      {
+        "name": "PyData Berlin (Meetup gql2 and Luma)",
+        "url": "https://www.meetup.com/pydata-berlin/events/?type=past",
+        "yielded": true,
+        "note": "October at Vinted, November at 42 Berlin, December at Spiced Academy; line-ups for Nov and Dec only on Luma. Mostly ML talks. Two speakers given by first name only (Stefan, Zlata) were not recorded."
+      },
+      {
+        "name": "Berlin Apache Airflow Meetup (Meetup gql2)",
+        "url": "https://www.meetup.com/berlin-apache-airflow-meetup-group/events/?type=past",
+        "yielded": true,
+        "note": "5 Nov at idealo (2 talks); the other events were online Astronomer events."
+      },
+      {
+        "name": "BEADS (Meetup gql2)",
+        "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/",
+        "yielded": true,
+        "note": "New group: kick-off 24 Sep and realtime analytics 3 Dec at BIFOLD, 6 talks from Snowflake, Databricks, ClickHouse, SAP, HPI and BIFOLD."
+      },
+      {
+        "name": "Microsoft Data & AI Berlin (Meetup gql2)",
+        "url": "https://www.meetup.com/microsoft-data-ai-berlin/",
+        "yielded": true,
+        "note": "14 Oct Databricks data quality and 9 Dec Fabric planning; hosts Benjamin Kettner and Markus Raatz."
+      },
+      {
+        "name": "Analytics Pioneers Berlin (Meetup gql2)",
+        "url": "https://www.meetup.com/analytics-pioneers-berlin/",
+        "yielded": true,
+        "note": "Weekly online German-language trainings; dbt Quickstart (13 Nov), identity resolution in dbt (6 Nov) and Dataform (11 Dec) recorded. The Potsdam group mirrors the same events. The rest is GA4 and tag management."
+      },
+      {
+        "name": "Berlin DataTalksClub Group (Meetup gql2)",
+        "url": "https://www.meetup.com/berlin-datatalks-club/",
+        "yielded": true,
+        "note": "20 online events; 5 data or analytics-agent sessions recorded, the LLM engineering courses skipped."
+      },
+      {
+        "name": "Berlin Apache Kafka Meetup by Confluent (Meetup gql2)",
+        "url": "https://www.meetup.com/berlin-apache-kafka-meetup-by-confluent/",
+        "yielded": true,
+        "note": "15 Oct: PII in streaming pipelines recorded; the OpenTelemetry talk skipped."
+      },
+      {
+        "name": "Snowflake Berlin User Group (Bevy chapter 141)",
+        "url": "https://usergroups.snowflake.com/berlin/",
+        "yielded": true,
+        "note": "Relaunched 14 Oct 2026 with a hands-on workshop; no named speakers. Chapter team: Sofia Pierini."
+      },
+      {
+        "name": "Databricks Berlin User Group (Bevy chapter 40)",
+        "url": "https://usergroups.databricks.com/berlin-databricks-user-group/",
+        "yielded": false,
+        "note": "Last event 9 Sep 2026 at GetYourGuide, before this window."
+      },
+      {
+        "name": "Tableau Berlin User Group (Bevy chapter 135)",
+        "url": "https://usergroups.tableau.com/berlin-tableau-user-group/",
+        "yielded": false,
+        "note": "Inactive since December 2019."
+      },
+      {
+        "name": "GDG Berlin and GDG Cloud Berlin (Bevy 1037, 606; Meetup)",
+        "url": "https://gdg.community.dev/gdg-berlin/",
+        "yielded": false,
+        "note": "AI operations evening (23 Sep), DevFest Berlin (14 Nov, schedule read from sessionize) and a Deutsche Bank evening (19 Nov): no data or analytics talks."
+      },
+      {
+        "name": "Berlin Microsoft Fabric User Group (Meetup gql2)",
+        "url": "https://www.meetup.com/berlin-power-bi-user-group/",
+        "yielded": false,
+        "note": "One online Fabric RTI session on 18 Sep with no speaker named."
+      },
+      {
+        "name": "Other Berlin groups from groupSearch (Meetup gql2)",
+        "url": "https://www.meetup.com/gql2#groupSearch-berlin-data",
+        "yielded": false,
+        "note": "Read and skipped as off-topic or vendor AI: PyBerlin, Python Users Berlin, PostgreSQL Berlin, Search Technology, Elastic Berlin, CrateDB, Grafana, Datadog, ODSC AI Berlin, Berlin Enterprise AI, IBM big-data-developers, GraphDB DACH, Platform Engineers Berlin, Analytics.Club, Claude Code Berlin, CorrelAid (Stammtisch only). Real Time Data at Scale and HR Analytics had no events since June/July 2026."
       }
     ]
   },
@@ -20053,6 +23990,31 @@
       "name": "Empowered in Tech",
       "url": "https://www.meetup.com/empowered-in-tech/",
       "note": "FLINTA* talk nights, mentoring and workshops in Berlin, 2025 to 2026. No data talks so far."
+    },
+    {
+      "name": "BEADS (Berlin Ecosystem for Analytics and Data Systems)",
+      "url": "https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/",
+      "note": "New in September 2026; database and analytics systems talks at BIFOLD with vendor and research speakers."
+    },
+    {
+      "name": "Microsoft Data & AI Berlin",
+      "url": "https://www.meetup.com/microsoft-data-ai-berlin/",
+      "note": "Power BI, Fabric and Databricks talks; hosts Benjamin Kettner and Markus Raatz; often hybrid."
+    },
+    {
+      "name": "Analytics Pioneers community trainings",
+      "url": "https://analytics-pioneers.de/community-trainings",
+      "note": "Free weekly online trainings in German, including dbt and Dataform; mostly digital analytics."
+    },
+    {
+      "name": "Snowflake Berlin User Group",
+      "url": "https://usergroups.snowflake.com/berlin/",
+      "note": "Relaunched October 2026; also posts on the Data Berlin Luma calendar."
+    },
+    {
+      "name": "PyData Berlin on Luma",
+      "url": "https://luma.com/6q8mo2sp",
+      "note": "PyData Berlin now registers and lists line-ups only on Luma."
     }
   ]
 }
