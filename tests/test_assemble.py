@@ -36,6 +36,31 @@ class AddChapterSpeakersTests(unittest.TestCase):
         self.assertEqual(len(companies), 1)
         self.assertEqual([p["name"] for p in existing["people"]], ["Mikkel Dengsoe"])
 
+    def test_a_panel_is_not_a_person_and_a_freelancer_is_independent(self):
+        companies = []
+        past = [
+            {
+                "date": "2024-09-25",
+                "talks": [
+                    {
+                        "speaker": "Various Analytics Engineers",
+                        "company": "Panel",
+                        "title": "cost",
+                    },
+                    {
+                        "speaker": "Louis Guitton",
+                        "company": "Freelance Data Engineer",
+                        "title": "alternatives",
+                    },
+                ],
+            }
+        ]
+        assemble.add_chapter_speakers(companies, past, "Berlin dbt Meetup", "Berlin")
+        self.assertEqual(
+            [(c["name"], [p["name"] for p in c["people"]]) for c in companies],
+            [("Independent / no company", ["Louis Guitton"])],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

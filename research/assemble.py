@@ -304,11 +304,11 @@ def add_chapter_speakers(companies, past, chapter_name, city):
             if (m["date"], t["title"]) in credited:
                 continue
             for name in re.split(r"\s*(?:&|,| and )\s*", t["speaker"] or ""):
-                # a team listed as the speaker ("RVU team") is not a person
+                # a team or a panel listed as the speaker ("RVU team", "Various Analytics Engineers") is not a person
                 if (
                     len(norm(name).split()) < 2
                     or norm(name) in index
-                    or re.search(r"\bteams?\b", name, re.I)
+                    or re.search(r"\b(teams?|various)\b", name, re.I)
                 ):
                     continue
                 parts = [x.strip() for x in re.split(r",|@|\bat\b", t["company"] or "")]
@@ -320,7 +320,12 @@ def add_chapter_speakers(companies, past, chapter_name, city):
                         r"(inc|ltd|llc|gmbh|se|ag|plc|corp)\.?", x, re.I
                     )
                 ]
-                employer = parts[-1] if parts else "Independent / no company"
+                employer = (
+                    parts[-1]
+                    if parts
+                    and not re.match(r"(freelance|independent)\b", parts[-1], re.I)
+                    else "Independent / no company"
+                )
                 # "Synq" must land on the existing "SYNQ (acquired by Coalesce)" record, whose id is synq
                 c = by_name.get(norm(employer)) or by_id.get(slug(employer))
                 if c is None:
