@@ -53,7 +53,11 @@ def get_past_events(page, slug: str) -> list[dict]:
             """async (payload) => {
                 const res = await fetch('/gql2', {
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
+                    // meetup rejects gql2 calls without the web client's name with an empty 403
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apollographql-client-name': 'nextjs-web',
+                    },
                     body: JSON.stringify(payload),
                 });
                 return await res.json();
