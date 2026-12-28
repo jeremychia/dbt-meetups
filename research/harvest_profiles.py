@@ -36,6 +36,7 @@ import urllib.request
 from collections import Counter
 from validate import reachable
 from rejected import load_rejected, is_rejected
+from meetup_gql import gql_data
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 SKIP = ("linkedin.com", "medium.com")  # medium answers 429 to scripted fetches
@@ -179,20 +180,16 @@ def page_text(url, cache):
         m = re.search(r"meetup\.com/[^/]+/events/(\d+)", url)
         # meetup pages render client-side; the gql2 api returns the event description
         if m:
-            body = json.dumps(
-                {
-                    "query": "query($id:ID!){event(id:$id){description}}",
-                    "variables": {"id": m.group(1)},
-                }
-            ).encode()
-            req = urllib.request.Request(
-                "https://www.meetup.com/gql2",
-                body,
-                {"content-type": "application/json", "user-agent": UA},
-            )
             text = (
-                json.load(urllib.request.urlopen(req, timeout=20)).get("data") or {}
-            ).get("event", {}).get("description") or ""
+                gql_data(
+                    "query($id:ID!){event(id:$id){description}}",
+                    {"id": m.group(1)},
+                    timeout=20,
+                )
+                .get("event", {})
+                .get("description")
+                or ""
+            )
         else:
             req = urllib.request.Request(
                 url, headers={"user-agent": UA, "accept-language": "en"}

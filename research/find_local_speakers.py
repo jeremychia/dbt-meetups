@@ -21,7 +21,7 @@ import re
 import subprocess
 import sys
 import unicodedata
-import urllib.request
+from meetup_gql import gql_data
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 DATA_GROUP = re.compile(
@@ -80,14 +80,8 @@ def norm(s):
 
 
 def post(query, variables):
-    body = json.dumps({"query": query, "variables": variables}).encode()
-    req = urllib.request.Request(
-        "https://www.meetup.com/gql2",
-        body,
-        {"content-type": "application/json", "user-agent": UA},
-    )
     try:
-        return json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
+        return gql_data(query, variables)
     except Exception:
         return {}
 

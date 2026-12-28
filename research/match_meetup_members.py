@@ -19,10 +19,9 @@ import re
 import sys
 import time
 import unicodedata
-import urllib.request
 from validate import reachable
+from meetup_gql import gql_data
 
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 EVENT = re.compile(r"meetup\.com/[^/]+/events/(\d+)")
 QUERY = "query($id:ID!,$after:String){event(id:$id){eventHosts{member{id name}} rsvps(first:500,after:$after){pageInfo{hasNextPage endCursor} edges{node{member{id name}}}}}}"
 
@@ -41,18 +40,8 @@ def norm(s):
 def members(event_id):
     found, after = {}, None
     for _ in range(10):
-        body = json.dumps(
-            {"query": QUERY, "variables": {"id": event_id, "after": after}}
-        ).encode()
-        req = urllib.request.Request(
-            "https://www.meetup.com/gql2",
-            body,
-            {"content-type": "application/json", "user-agent": UA},
-        )
         try:
-            ev = (
-                json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
-            ).get("event") or {}
+            ev = gql_data(QUERY, {"id": event_id, "after": after}).get("event") or {}
         except Exception:
             break
         for h in ev.get("eventHosts") or []:
@@ -151,19 +140,9 @@ GROUP_EVENTS = "query($u:String!,$a:String){groupByUrlname(urlname:$u){events(st
 def past_events(urlname):
     found, after = [], None
     for _ in range(10):
-        body = json.dumps(
-            {"query": GROUP_EVENTS, "variables": {"u": urlname, "a": after}}
-        ).encode()
-        req = urllib.request.Request(
-            "https://www.meetup.com/gql2",
-            body,
-            {"content-type": "application/json", "user-agent": UA},
-        )
         try:
             ev = (
-                (
-                    json.load(urllib.request.urlopen(req, timeout=30)).get("data") or {}
-                ).get("groupByUrlname")
+                gql_data(GROUP_EVENTS, {"u": urlname, "a": after}).get("groupByUrlname")
                 or {}
             ).get("events") or {}
         except Exception:
