@@ -7,22 +7,22 @@ This file holds what is specific to Amsterdam. The method, scoring rules, schema
 - **First built:** 2026-10-01
 
 <!-- at-a-glance:start -->
-**At a glance** (version 3, 2026-10-01)
+**At a glance** (version 7, 2026-12-29)
 
 | | Count |
 |---|---|
-| Companies | 67 |
-| People | 116 |
-| Tier 1 leads | 43 |
-| First-time speakers (publish, no talk yet) | 11 |
-| Proven speakers | 97 |
-| Spoke at this chapter before | 33 |
-| Based in the region | 80 |
-| Based elsewhere | 7 |
-| Location unknown | 29 |
-| With a LinkedIn profile | 81 |
+| Companies | 71 |
+| People | 128 |
+| Tier 1 leads | 54 |
+| First-time speakers (publish, no talk yet) | 21 |
+| Proven speakers | 100 |
+| Spoke at this chapter before | 36 |
+| Based in the region | 85 |
+| Based elsewhere | 10 |
+| Location unknown | 33 |
+| With a LinkedIn profile | 82 |
 | Job ads mentioning dbt | 12 |
-| Past chapter meetups | 16 |
+| Past chapter meetups | 17 |
 <!-- at-a-glance:end -->
 
 ## 1. Where to look in Amsterdam
@@ -38,7 +38,14 @@ This file holds what is specific to Amsterdam. The method, scoring rules, schema
 ### Company blogs
 
 - **[Xebia blog search feed](https://xebia.com/feed/?s=dbt):** `xebia.com/feed/?s=<term>&paged=N` returns the blog search as RSS with author names. A few fetches listed about 30 dbt posts and most Dutch dbt writers.
-- **[Picnic Engineering](https://medium.com/feed/picnic-engineering):** 1 post from 2026.
+- **[Picnic Engineering](https://medium.com/feed/picnic-engineering):** 1 post from 2026 in the first run, and Lorena Salamanca's post in the writing pass.
+- **Writing pass (2026-12):** the [Booking.com Engineering](https://medium.com/feed/booking-com-development) feed answered this time and gave 3 authors. The [i-spark blog](https://i-spark.nl/blog/feed) gave 2 authors who write about dbt in Dutch. The [DDBM blog](https://www.ddbm.com/en/blog) has about a dozen dbt posts by staff since 2023.
+
+### People's own writing
+
+- **Own channels (2026-12):** 10 of 87 tier 1, tier 2 and connector people write on a channel of their own. The strongest are Dumky de Wilde ([dumky.net](https://www.dumky.net)), Mikkel Dengsøe ([Inside Data](https://mikkeldengsoe.substack.com)), Daan Bakboord ([daanalytics.nl](https://www.daanalytics.nl)) and Dimitar Nedev ([dnedev.github.io](https://dnedev.github.io)). GitHub blog fields found most of them. The 15 Xebia consultants write only on the Xebia blog.
+- **LinkedIn posts:** 67 searches for the 55 people with a profile on file found 2 posts from 2024 onwards, by Dumky de Wilde and Mikkel Dengsøe.
+- **New writers:** 9 people from the Picnic, Booking.com, i-spark and DDBM blogs, Data Engineering Weekly, dev.to, GitHub and [The Amsterdam Data Letter](https://amsterdamdataletter.substack.com). The Analytics Engineering Roundup linked nothing Dutch.
 
 ### Women-in-data communities
 
@@ -85,6 +92,7 @@ This file holds what is specific to Amsterdam. The method, scoring rules, schema
 - **Job boards under the obvious name:** Picnic, bol, Coolblue, bunq, Booking.com, WeTransfer, Ohpen, Otrium and TicketSwap are not on Greenhouse, Lever, Ashby or Recruitee under that name. Adyen, Elastic, Catawiki and Miro have boards, but no Dutch ad mentions dbt.
 - **GitHub code search:** no public dbt projects for the City of Amsterdam or Picnic.
 - **dbt Labs case-study file:** it has no Dutch company.
+- **Writing pass (2026-12):** web searches by name and platform mostly returned strangers with the same name. The Xebia, Xomnia, TicketSwap and Coolblue blogs block automated reads. GitHub location search gave about 45 profiles, almost none with a blog.
 
 ## 3. Companies looked at
 
@@ -93,11 +101,11 @@ This file holds what is specific to Amsterdam. The method, scoring rules, schema
 - **Two placeholder employers.** "Independent / employer not stated" and "Independent / no company" hold people whose employer was not given. Titles are left empty where the source page did not state one.
 
 <!-- companies:start -->
-64 companies and communities were looked at. A company is local when it has people or roles in the region.
+68 companies and communities were looked at. A company is local when it has people or roles in the region.
 
-<details><summary><b>Strong dbt use</b> (37)</summary>
+<details><summary><b>Strong dbt use</b> (41)</summary>
 
-ANWB, Avo (local presence not confirmed), Curative (local presence not confirmed), Databao / JetBrains (local presence not confirmed), DataChef, Datafold (local presence not confirmed), dataroots (local presence not confirmed), dbt (local presence not confirmed), Eindhoven Data Community, Floryn, Greenpeace International, Holland Casino, i-spark (local presence not confirmed), ING, Instapro Group (local presence not confirmed), Kramp, Lightdash (local presence not confirmed), Miele X (local presence not confirmed), Mollie, MotherDuck, Nimbus Intelligence (local presence not confirmed), Omni (local presence not confirmed), Otrium (local presence not confirmed), Picnic, reconfigured (local presence not confirmed), Return, Schiphol (local presence not confirmed), Snowflake, Snowplow (local presence not confirmed), Studyportals, SYNQ (local presence not confirmed), Tasman Analytics (local presence not confirmed), Teradata (local presence not confirmed), The Future Group (local presence not confirmed), TicketSwap Data Engineering Team (local presence not confirmed), Xebia, Xomnia
+ANWB, Avo (local presence not confirmed), Curative (local presence not confirmed), Databao / JetBrains (local presence not confirmed), DataChef, Datafold (local presence not confirmed), dataroots (local presence not confirmed), dbt (local presence not confirmed), dbt Labs + Fivetran (local presence not confirmed), DDBM, Eindhoven Data Community, Eraneos (local presence not confirmed), Floryn, Greenpeace International, Holland Casino, i-spark (local presence not confirmed), ING, Instapro Group (local presence not confirmed), Kramp, Lightdash (local presence not confirmed), Miele X (local presence not confirmed), Mollie, MotherDuck, Nimbus Intelligence (local presence not confirmed), Omni (local presence not confirmed), Otrium (local presence not confirmed), Picnic, reconfigured (local presence not confirmed), Return, Schiphol (local presence not confirmed), Snowflake, Snowplow (local presence not confirmed), Studyportals, SYNQ (local presence not confirmed), Tasman Analytics (local presence not confirmed), Teradata (local presence not confirmed), The Future Group (local presence not confirmed), TicketSwap Data Engineering Team (local presence not confirmed), Vinted (local presence not confirmed), Xebia, Xomnia
 
 </details>
 
@@ -119,14 +127,15 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
 
 </details>
 
-<details><summary><b>Blogs and sites scanned</b> (2)</summary>
+<details><summary><b>Blogs and sites scanned</b> (3)</summary>
 
 - https://medium.com/feed/picnic-engineering
+- https://www.ddbm.com/en/blog
 - https://xebia.com/feed/?s=dbt
 
 </details>
 
-<details><summary><b>Other sources checked</b> (33)</summary>
+<details><summary><b>Other sources checked</b> (86)</summary>
 
 - [dbt Summit 2026 speakers](https://www.getdbt.com/dbt-summit/speakers)
 - [dbt World Tour](https://www.getdbt.com/events/roadshow/dbt-world-tour) (nothing useful)
@@ -161,6 +170,59 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
 - [GDG Amsterdam events API (Women Techmakers)](https://gdg.community.dev/api/event_slim/for_chapter/1358/?status=Completed&page_size=100) (nothing useful)
 - [WiDS Worldwide site search (Amsterdam, Netherlands)](https://www.widsworldwide.org/wp-json/wp/v2/search?search=Amsterdam) (nothing useful)
 - [She Loves Data events](https://www.shelovesdata.com/events) (nothing useful)
+- [web search restricted to linkedin.com (posts and pulse)](https://www.linkedin.com/posts/)
+- [github users api (blog field)](https://api.github.com/users/<login>)
+- [web search (name + medium/substack/blog/dev.to + employer)](https://www.bing.com/)
+- [personal site feeds](https://www.dumky.net/posts/index.xml)
+- [substack feed](https://mikkeldengsoe.substack.com/feed)
+- [medium author feed](https://medium.com/feed/@lassebenninga)
+- [github profile blog field](https://api.github.com/users/<login>)
+- [github full-name user search](https://api.github.com/search/users?q=fullname:"<name>")
+- web search (one per person): `n/a`
+- [datatalks.club speaker pages](https://datatalks.club/people/)
+- [sessionize speaker pages](https://sessionize.com/<name>)
+- [youtube channel rss](https://www.youtube.com/feeds/videos.xml?channel_id=<id>)
+- [dev.to articles api](https://dev.to/api/articles?username=<user>) (nothing useful)
+- [Data Engineering Weekly](https://www.dataengineeringweekly.com/feed)
+- [Analytics Engineering Roundup](https://roundup.getdbt.com/feed) (nothing useful)
+- [Booking.com data science (booking.ai)](https://medium.com/feed/booking-com-data-science) (nothing useful)
+- [i-spark blog](https://i-spark.nl/blog/feed)
+- [The Amsterdam Data Letter (substack)](https://amsterdamdataletter.substack.com/api/v1/archive?sort=new&limit=12)
+- [i-spark 'let's debrief: data & ai' monthly newsletter](https://i-spark.nl/blog/feed)
+- [dev.to tag api: dbt (pages 1-6), dataengineering (pages 1-3), analyticsengineering](https://dev.to/api/articles?tag=dbt&per_page=100)
+- [GitHub user search by Dutch location](https://api.github.com/search/users?q=location:Amsterdam+dbt) (nothing useful)
+- [medium tag feeds dbt and analytics-engineering](https://medium.com/feed/tag/dbt) (nothing useful)
+- [Vandebron tech blog](https://blog.vandebron.tech/feed) (nothing useful)
+- [bol techlab](https://techlab.bol.com/feed) (nothing useful)
+- [DataChef blog](https://datachef.co/blog/feed) (nothing useful)
+- [Nimbus Intelligence blog](https://www.nimbusintelligence.com/feed) (nothing useful)
+- [Mollie (medium: mollie-payments)](https://medium.com/feed/mollie-payments) (nothing useful)
+- [DDBM blog](https://www.ddbm.com/en/blog/rss.xml)
+- web search: Amsterdam analytics engineers and dutch dbt articles: `web search tool (no single url)`
+- [Albert Heijn, Ahold Delhaize, Schiphol, Otrium medium publications](https://medium.com/feed/albert-heijn-tech) (nothing useful)
+- [Datasense](https://www.datasense.nl/feed) (nothing useful)
+- [Booking.com blog](https://medium.com/feed/booking-com-data-science)
+- [i-spark blog](https://i-spark.nl/blog/feed)
+- [DDBM blog](https://www.ddbm.com/en/blog/rss.xml)
+- [ING blog](https://medium.com/feed/ing-blog)
+- [ABN AMRO blog](https://medium.com/feed/abn-amro-developer)
+- [Adyen blog](https://medium.com/feed/adyen)
+- [Miro blog](https://medium.com/feed/miro-engineering)
+- [Just Eat Takeaway blog](https://medium.com/feed/justeattakeaway-tech)
+- [Catawiki blog](https://medium.com/feed/catawiki-engineering)
+- [bol blog](https://techlab.bol.com/feed)
+- [Mollie blog](https://medium.com/feed/mollie-payments)
+- [Vandebron blog](https://blog.vandebron.tech/feed)
+- [DataChef blog](https://datachef.co/blog/feed)
+- [Nimbus Intelligence blog](https://www.nimbusintelligence.com/feed)
+- [Xebia blog](https://xebia.com/blog/feed/)
+- [Xomnia blog](https://www.xomnia.com/blog/)
+- [TicketSwap blog](https://www.ticketswap.com/blog)
+- [Coolblue blog](https://www.coolblue.nl/en/techblog)
+- [Albert Heijn / Ahold Delhaize blog](https://medium.com/feed/albert-heijn-tech)
+- [Rockfeather blog](https://www.rockfeather.com/feed)
+- [Dataworkz blog](https://www.dataworkz.nl/feed)
+- [TomTom blog](https://engineering.tomtom.com/feed.xml)
 
 </details>
 <!-- companies:end -->
@@ -173,6 +235,17 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
   - **Ramon Vermeulen (Xebia, Utrecht):** [monitoring dbt runs with Elementary](https://xebia.com/blog/monitoring-dbt-model-and-test-executions-using-elementary-data/).
   - **Fanny Kassapian (Xebia):** [Fundamentals of Analytics Engineering](https://xebia.com/books/fundamentals-of-analytics-engineering/), a book.
   - **Anahita Singla (Picnic):** [real-time analytics with Apache Iceberg](https://medium.com/picnic-engineering/leveraging-contextual-data-in-real-time-analytics-with-apache-iceberg-1873586e6730).
+- **First-time speakers from the writing pass (2026-12, tier 1):**
+  - **Lorena Salamanca (Picnic):** [keeping data contracts stable while the upstream platform changes](https://medium.com/picnic-engineering/flexibility-upstream-consistency-downstream-how-we-made-changing-data-platforms-a-localized-ed79ec1fc716), with dbt and Snowflake.
+  - **Tamara de Heij (i-spark):** [why dbt models give different numbers in different environments](https://i-spark.nl/blog/waarom-leveren-je-dbt-modellen-in-verschillende-omgevingen-uiteenlopende-cijfers-op/), in Dutch.
+  - **Dennis Abrazhevich and Koen van Berge Henegouwen (Booking.com):** [moving Europe's largest data lake off Hadoop](https://medium.com/booking-com-development/how-we-migrated-europes-largest-data-lake-on-time-and-without-turning-the-lights-off-61ee8a07db76).
+  - **Kostiantyn Okhrimenko (Booking.com):** [plain-English questions on Snowflake semantic views](https://medium.com/booking-com-development/beyond-the-dashboard-accelerating-real-time-intelligence-in-the-age-of-ai-6f1f0f9c123f).
+  - **Borys Generalov (independent, Amsterdam):** [SQLMesh for dbt users](https://dev.to/bgener/sqlmesh-for-dbt-users-the-migration-path-not-just-the-feature-list-1jn3).
+- **People's own writing (2026-12):**
+  - **Dumky de Wilde (MotherDuck):** [microbatch models in dbt-duckdb](https://www.dumky.net/posts/microbatch-how-to-supercharge-dbt-duckdb-with-the-right-incremental-model/), and [a custom dbt materialization for Streamlit apps](https://www.dumky.net/posts/beyond-tables-and-views-building-a-custom-dbt-materialization-to-deploy-streamlit-apps-on-snowflake/).
+  - **Mikkel Dengsøe (SYNQ):** [AI for data modelling in dbt](https://mikkeldengsoe.substack.com/p/using-ai-for-data-modeling-in-dbt), and [the state of data testing](https://mikkeldengsoe.substack.com/p/the-state-of-data-testing-in-2024).
+  - **Dimitar Nedev (Booking.com):** [working with AI agents](https://dnedev.github.io/agents.html), with measured failure rates. His site says he helped bring dbt to Booking.com.
+  - **Daan Bakboord (DaAnalytics):** [Snowflake's semantic layer before agents](https://www.daanalytics.nl/context-before-agents-what-snowflakes-semantic-layer-means-in-practice/).
 - **Anchor speakers:**
   - **Jarno Boeijink (ING):** [operationalising dbt across a global bank](https://www.getdbt.com/dbt-summit/speakers/jarno-boeijink), dbt Summit 2026.
   - **Koen Verburg (Greenpeace International):** [a dbt "logic mesh" across 25 organisations](https://www.getdbt.com/dbt-summit/speakers/koen-verburg), dbt Summit 2026.
@@ -187,7 +260,7 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
 ## 5. Before outreach
 
 - [ ] **Check most "in region" calls.** Only 27 of the 74 people marked in the Netherlands have a location note with evidence. The rest were placed from an event city or an employer's office during research.
-- [ ] **Check tier 1.** It holds 43 people, and 23 of them have no item recorded as mentioning dbt. Examples are Anahita Singla, Camila Birocchi and Yannick Bosch.
+- [ ] **Check tier 1.** It holds 54 people, and 26 of them have no item recorded as mentioning dbt. Examples are Anahita Singla, Camila Birocchi and Yannick Bosch.
 - [ ] **Confirm Xebia locations.** Przemyslaw Baran and Anna Wnuczko are tier 1 with no known location. Marcel Ploska is at Xebia Poland.
 - [ ] **Check people who have moved:**
   - Camila Birocchi now works at Rituals.
@@ -195,7 +268,13 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
   - Lucas Ortiz and Cor Zuurmond have not been re-checked since their 2023 and 2022 posts.
 - [ ] **dbt Labs staff are labelled.** Bart van Delft is tier 1 under a company named "dbt", which the cockpit does not label as dbt Labs. Bart van Delft can speak, but check the line-up has practitioners first.
 - [ ] **Check weak leads.** The Holland Casino speakers may be consultants on the project. Taís Laurindo Pereira now works as a product analyst, and the employer is not stated. Doortje de Wiljes is probably Rituals' head of data, but the event page does not say so directly.
-- [ ] **Check people listed elsewhere.** Sam Debruyn is in Belgium, Hamzah Chaudhary in San Francisco and Amir Peres (Yuki) in Israel.
+- [ ] **Check people listed elsewhere.** Sam Debruyn is in Belgium, Hamzah Chaudhary in San Francisco and Amir Peres (Yuki) in Israel. The writing pass placed Alex Litvinov (Manychat) in Barcelona, Valery Calderón Briz in Madrid and Sean McIntyre (dbt Labs) in Vienna.
+- [ ] **Confirm employer-only ties.** Six new writers state no city: Lorena Salamanca, Tamara de Heij, Elena Mateva and the three Booking.com authors. Booking.com has offices outside the Netherlands. Mikkel Dengsøe's location is also unknown.
+- [ ] **Darko Monzio Compagnoni now works at Vinted.** His DDBM posts are on file, but he is a backup speaker, not an outreach target.
+- [ ] **Look up LinkedIn posts while logged in.** Search results described recent work with no post link by Thomas in 't Veld (MCP and data meaning), Koen Verburg, Mike Droog (dbt inside Snowflake), Jessica Eggen, Assil Jwair and the Holland Casino speakers.
+- [ ] **Check profile slugs.** Anya Prosvetova posts as annaprosvetova and Femke Cornelissen as femkecornelissendebruin. Jarno Boeijink, Assil Jwair and Marlous Been have a second profile.
+- [ ] **Check connectors who may not be data people.** Femke Cornelissen, Carina de Vries, Justine Wolters, Edine Olijve and Akemi Micallef post mostly on Microsoft 365, security or coaching.
+- [ ] **Re-read the writing channels** in `profile_urls` (`medium`, `substack`, `website`, `devto`) before outreach.
 
 ## 6. Next run
 
@@ -203,10 +282,12 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
   - **Meetups:** new events from Eindhoven Data Community, PyData Amsterdam, Data & Drinks and PyLadies Amsterdam.
   - **Xebia posts:** `xebia.com/feed/?s=dbt&paged=N`.
   - **Conferences:** the Coalesce 2024 and 2025 agendas and Big Data Expo.
-  - **Company blogs:** retry the Booking, Adyen, bol and Mollie engineering blogs.
+  - **Company blogs:** retry the Adyen, bol and Mollie engineering blogs.
+  - **Writers left out for lack of a stated city:** Mats Stijlaart (Vandebron, dbt with Lightdash), Robin van Schaik (bol) and the other DDBM dbt authors (Atzmon Ben Binyamin, Jules van den Boogaard, Daan Verkerk).
+  - **Nimbus Intelligence:** its own site lists only Milan and Madrid offices, so check its Amsterdam city.
   - **Women-in-data groups:** new editions of Xebia Women in Data, and the Power BI or SQL sessions at Dutch Women in Tech and Rotterdam Women in Tech. Nothing was reachable for Women Techmakers, WiDS or She Loves Data in the Netherlands, so check again only if a chapter appears.
   - **PyData Amsterdam 2024:** retry the programme. The group is also moving to [Luma](https://luma.com/pydataamsterdam).
-- **People to locate:** 19 people have no known location. They include tier-1 leads Oliver Ramsay, Liam McCarty and Jon Su, and most chapter speakers from 2023 and 2024. The PyData, Data & Drinks and PyLadies event pages link most speakers' LinkedIn profiles, so find those people through search results.
+- **People to locate:** 33 people have no known location, 23 of them in tier 1, tier 2 or connector. They include tier-1 leads Oliver Ramsay, Liam McCarty and Jon Su, and most chapter speakers from 2023 and 2024. The PyData, Data & Drinks and PyLadies event pages link most speakers' LinkedIn profiles, so find those people through search results.
 - **Prompt:** use the [central replication prompt](../../research/README.md#9-replication-prompt) with `amsterdam/amsterdam_dbt_companies.json`, the Netherlands dbt Meetup, `../enriched/amsterdam-dbt-meetup.json` and the region the Netherlands.
 
 ## Change log
@@ -218,3 +299,7 @@ Cargill (local presence not confirmed), Data + Women Amsterdam, Ilionx, Odido (l
 | 2026-10-01 | 1 | LinkedIn pass from search results: 15 people searched, 6 placed in the Netherlands and 2 elsewhere. With the location pass, 23 people placed and 29 still unknown. |
 | 2026-10-01 | 2 | Women-in-data pass from Meetup data: Xebia Women in Data, PyLadies Amsterdam, Dutch Women in Tech and Rotterdam Women in Tech. 17 people added (9 speakers, 8 organisers as connectors) and 3 updated with new talks. SheSharp, Girl Code, WeCode, GDG Amsterdam, WiDS and She Loves Data had no data talks. |
 | 2026-10-01 | 3 | Company pass from fetches: company job boards, HN Who is hiring, the dbt Labs case-study file and GitHub code search. Companies went from 65 to 67, and job ads from 7 to 12. DataChef and Return are new with a strong dbt signal. Snowflake now has a confirmed Amsterdam office. |
+| 2026-12-29 | 4 | 3 speakers from the 2026-10-13 chapter meetup: Jasper Stoop, Stan Verwer and Sean McIntyre. |
+| 2026-12-29 | 5 | LinkedIn posts of the 55 people with a profile on file, matched by profile slug: 2 posts. |
+| 2026-12-29 | 6 | People's own writing: GitHub blog fields, personal sites, Medium, Substack and dev.to of 87 tier 1, tier 2 and connector people. 23 posts from 10 people. 4 people placed from their own pages. |
+| 2026-12-29 | 7 | New writers from company blogs, Data Engineering Weekly, dev.to, GitHub and The Amsterdam Data Letter: 9 people and DDBM. **Lesson:** GitHub blog fields find own channels; name searches mostly find strangers. |

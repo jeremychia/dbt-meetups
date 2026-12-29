@@ -116,7 +116,7 @@ Work through these sources in order. Each city's notes say which local sources m
 ### People's own writing
 
 - **Who to check:** everyone in tier 1, tier 2 and connector who is not known to live elsewhere, in tier order.
-- **Own channels first, by fetch:** the blog field of the person's GitHub profile (`gh api users/<login>`), their Medium feed (`medium.com/feed/@<user>`), Substack (`<pub>.substack.com/api/v1/archive?sort=new&limit=20`), dev.to (`dev.to/api/articles?username=<user>`) and the feed of a personal site. Search only for people with no channel on file.
+- **Own channels first, by fetch:** the blog field of the person's GitHub profile (`gh api users/<login>`), their Medium feed (`medium.com/feed/@<user>`), Substack (`<pub>.substack.com/api/v1/archive?sort=new&limit=12`), dev.to (`dev.to/api/articles?username=<user>`) and the feed of a personal site. With no GitHub profile on file, search GitHub users by full name (`gh api 'search/users?q=<first>+<last>+in:name'`) and read the blog field of a match that names the employer. Search the web only for people with no channel after that.
 - **A channel counts** when a profile already on file links it, or its author box or about page names the recorded employer or talk. Record it in `profile_urls` as `medium`, `substack`, `devto` or `website`.
 - **LinkedIn posts, from search results only:** search `"<name>" <employer>` on linkedin.com and look for `linkedin.com/posts/<slug>_...` results. Accept a post only when `<slug>` is the slug of the person's recorded profile. Record it as `linkedin_post` with confidence medium, since the post text can't be read. The number in a post's address encodes its date.
 - **New writers:** curated newsletters (Data Engineering Weekly, the Analytics Engineering Roundup and the city's own data newsletter) lead to company blogs and their authors. The dev.to API gives each author's stated location. GitHub user search by location finds people whose blog field points to a blog.
@@ -421,8 +421,8 @@ companies and dbt roles, people who have moved, and any topic trends.
 - **Substack:** plain fetches return empty pages. Read issues through the browser or Substack's JSON API.
 - **meetup.com past-events lists:** a plain fetch returns nothing useful. Use `gql2`, or read the `__NEXT_DATA__` block on each event page.
 - **LinkedIn post text** is not readable when logged out.
-- **LinkedIn posts by name:** 196 searches for 98 Berlin people found 3 posts from 2024 onwards. Results usually show the profile rather than the post, and most post links are from 2021–23.
-- **Own channels are rare:** 6 of 129 Berlin leads write on a channel of their own. Most write on their company's blog.
+- **LinkedIn posts by name:** 196 searches for 98 Berlin people found 3 posts from 2024 onwards, and 67 searches for 55 Amsterdam people found 2. Results usually show the profile rather than the post, and most post links are from 2021–23. The search tool ignores `site:`, so restrict the search to the linkedin.com domain instead.
+- **Own channels are rare:** 6 of 129 Berlin leads and 10 of 87 Amsterdam leads write on a channel of their own. Most write on their company's blog. GitHub blog fields found most of the Amsterdam channels; web searches by name mostly returned strangers with the same name.
 - **Medium tag feeds and profile pages** give no location, and profile pages answer 403. The dev.to users API throttles after a few hundred calls.
 - **iThome and Medium article pages** answer 403 or 429 to fetches, so their author links are out of reach. Taipei handles stay hard to match.
 - **dbt Slack local channels** can't be searched from outside Slack.
