@@ -304,11 +304,12 @@ def add_chapter_speakers(companies, past, chapter_name, city):
             if (m["date"], t["title"]) in credited:
                 continue
             for name in re.split(r"\s*(?:&|,| and )\s*", t["speaker"] or ""):
-                # a team or a panel listed as the speaker ("RVU team", "Various Analytics Engineers") is not a person
+                # a team or a panel ("RVU team", "Various Analytics Engineers") is not a person, and a name meetup cut short ("Anya Pr...") can't be found again
                 if (
                     len(norm(name).split()) < 2
                     or norm(name) in index
                     or re.search(r"\b(teams?|various)\b", name, re.I)
+                    or re.search(r"(\.\.\.|…)$", name)
                 ):
                     continue
                 parts = [x.strip() for x in re.split(r",|@|\bat\b", t["company"] or "")]

@@ -36,7 +36,9 @@ class AddChapterSpeakersTests(unittest.TestCase):
         self.assertEqual(len(companies), 1)
         self.assertEqual([p["name"] for p in existing["people"]], ["Mikkel Dengsoe"])
 
-    def test_a_panel_is_not_a_person_and_a_freelancer_is_independent(self):
+    def test_a_panel_or_a_cut_short_name_is_not_a_person_and_a_freelancer_is_independent(
+        self,
+    ):
         companies = []
         past = [
             {
@@ -46,6 +48,11 @@ class AddChapterSpeakersTests(unittest.TestCase):
                         "speaker": "Various Analytics Engineers",
                         "company": "Panel",
                         "title": "cost",
+                    },
+                    {
+                        "speaker": "Anya Pr...",
+                        "company": None,
+                        "title": "snapshots",
                     },
                     {
                         "speaker": "Louis Guitton",
