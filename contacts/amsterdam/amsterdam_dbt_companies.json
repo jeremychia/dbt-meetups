@@ -4,7 +4,7 @@
     "generated_at": "2026-12-29",
     "prepared_for": "Jeremy Chia (dbt meetups)",
     "purpose": "Find Amsterdam companies using dbt, and people who could speak at or attend the Netherlands dbt Meetup.",
-    "version": 4,
+    "version": 5,
     "schema_version": 4,
     "region": "Amsterdam (Netherlands dbt Meetup)",
     "method": [
@@ -21,7 +21,13 @@
       "Lesson: GDG Amsterdam runs no Women Techmakers events, and WiDS has had no Netherlands event since 2020.",
       "v3 (2026-10-01): company pass with fetches only: HN Who is hiring comments since 2023, Greenhouse, Lever, Ashby and Recruitee boards for about 90 Dutch employers, the dbt Labs case-study export and GitHub code search for dbt_project.yml in local organisations.",
       "v3 (2026-10-01): 23 LinkedIn profiles taken from pages already tied to each person (event, speaker and author pages, GitHub social accounts) with research/harvest_linkedin.py, without searching. Page links are medium confidence, GitHub links high.",
-      "v4 (2026-12-29): past chapter speakers from the 2026-10-13 meetup, added from the enriched file"
+      "v4 (2026-12-29): past chapter speakers from the 2026-10-13 meetup, added from the enriched file",
+      "v5 (2026-12-29): linkedin post search from result titles and snippets only (no linkedin fetch): 55 Netherlands people with a recorded linkedin profile, 67 web searches, accepting only linkedin.com/posts/<recorded slug>_ urls or pulse articles bylined with the person, dated 2024 or later.",
+      "Lesson: the site:linkedin.com/posts operator is ignored by this search tool, so restrict with allowed_domains linkedin.com instead and post urls start to appear.",
+      "Lesson: the search index holds mostly 2021-2023 linkedin posts; newer posts show up only as text on profile pages, without a post url, so they cannot be recorded.",
+      "Lesson: decoding the activity id is the only reliable date, because the relative ages in result metadata contradict each other.",
+      "Lesson: several people have a second linkedin profile or a different post slug (annaprosvetova, femkecornelissendebruin, jarno-boeijink-5193a619, assil-jwair-b70099138, marlous-been-ba2a4642), so a recorded profile may not be the one they post from.",
+      "Lesson: femke-cornelissen, carina-de-vries, justine-wolters, edine-olijve and akemi-micallef look like microsoft 365, security or coaching people rather than data practitioners, so their place on the list is worth a check."
     ],
     "field_definitions": {
       "metadata.region": "the meetup chapter this dataset serves",
@@ -64,15 +70,16 @@
       "The web search budget for the session ran out after ~20 searches, so Coalesce 2024/2025 agendas, Big Data Expo and company engineering blogs (Booking, Adyen, bol, Mollie) were not searched.",
       "Job titles are left empty where the source page did not state one.",
       "LinkedIn: 8 of 99 people have a profile url, taken word for word from search results. 91 were never searched (linkedin_confidence 'not_searched'); the 2026-10-01 pass searched the best-ranked leads with no known location first.",
-      "Speakers from women-in-data community events are recorded by where they spoke (sourced_via women_in_data_community). No one's gender is recorded or inferred."
+      "Speakers from women-in-data community events are recorded by where they spoke (sourced_via women_in_data_community). No one's gender is recorded or inferred.",
+      "Post text was not read: titles, dates and descriptions come from search result titles and snippets, so confidence is medium; read each post before outreach."
     ],
     "counts": {
       "companies": 69,
       "people": 119,
       "job_postings": 12,
       "companies_with_job_postings": 9,
-      "speaker_evidence_items": 106,
-      "unique_content_items": 91,
+      "speaker_evidence_items": 108,
+      "unique_content_items": 93,
       "people_with_linkedin": 82,
       "people_with_contact": 102,
       "people_who_spoke_at_this_chapter": 36,
@@ -108,7 +115,8 @@
         "conference_or_meetup_agenda": 54,
         "company_blog_scan": 19,
         "chapter_meetup_history": 31,
-        "women_in_data_community": 30
+        "women_in_data_community": 30,
+        "linkedin_search": 2
       }
     },
     "topic_vocabulary_source": "pipeline/enrich.py::TOPIC_VOCABULARY",
@@ -141,18 +149,18 @@
       "data warehouse & platforms"
     ],
     "topic_counts": {
+      "genai & llm": 19,
       "data warehouse & platforms": 19,
-      "genai & llm": 18,
       "community": 14,
       "business intelligence": 13,
       "analytics engineering": 12,
       "data modeling": 10,
       "career development": 9,
+      "data quality & testing": 9,
       "dbt migration & adoption": 8,
-      "data quality & testing": 8,
+      "tools & ecosystem": 8,
       "data mesh": 7,
       "orchestration & ci/cd": 7,
-      "tools & ecosystem": 7,
       "developer workflow": 7,
       "semantic layer": 6,
       "performance & scale": 6,
@@ -4646,7 +4654,8 @@
           "lead_type": "proven_speaker",
           "sourced_via": [
             "conference_or_meetup_agenda",
-            "company_blog_scan"
+            "company_blog_scan",
+            "linkedin_search"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -4685,6 +4694,24 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Jev from TypeSafe AI is a totally new type of AI model that changes the way you approach asking questions about a text",
+              "date": "2026-09-22",
+              "url": "https://www.linkedin.com/posts/dumkydewilde_jev-from-typesafe-ai-is-a-totally-new-type-activity-7508081070538440704-hgZ-",
+              "content_id": "dumky-de-wilde-jev-from-typesafe-ai-is-a-totally-new-ty",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "He shows a typed text model that classifies and extracts fields from free text, run with sql inside MotherDuck.",
+              "topics": [
+                "genai & llm",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": "classifying and extracting fields from free text inside the warehouse, next to dbt models",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -4700,6 +4727,10 @@
             {
               "url": "https://www.linkedin.com/in/dumkydewilde/",
               "note": "linkedin profile linked from https://xebia.com/blog/test-driven-development-tdd-with-dbt/ (name match)"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/dumkydewilde_jev-from-typesafe-ai-is-a-totally-new-type-activity-7508081070538440704-hgZ-",
+              "note": "linkedin_post: Jev from TypeSafe AI is a totally new type of AI model that changes the way you approach asking questions about a text"
             }
           ],
           "confidence": "High",
@@ -4716,7 +4747,7 @@
               ]
             }
           ],
-          "notes": "past chapter speaker (2026); wrote the TDD post while at Xebia"
+          "notes": "past chapter speaker (2026); wrote the TDD post while at Xebia | he works at motherduck, so many posts demo his employer's product; result summaries also credit him with the dbt-duckdb microbatch deep dive, but no post url for it came up."
         },
         {
           "id": "leonardo-vida",
@@ -8120,15 +8151,38 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "linkedin_search"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Measuring data quality: bringing theory into practice",
+              "date": "2024-01-17",
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "content_id": "mikkel-dengse-measuring-data-quality-bringing-theory-i",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "He argues that data teams should measure data quality with concrete metrics and dimensions, and links an article on how to act on them.",
+              "topics": [
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "turning dbt test results into a data quality score that stakeholders read",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
           "attendee_signal": null,
           "evidence": [
             {
               "url": "https://www.linkedin.com/in/mikkeldengsoe/",
               "note": "linkedin search result: same person as Mikkel Dengsøe (SYNQ) in copenhagen, whose record holds this profile"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "note": "linkedin_post: Measuring data quality: bringing theory into practice"
             }
           ],
           "confidence": "High",
@@ -8144,7 +8198,7 @@
               ]
             }
           ],
-          "notes": null
+          "notes": "most indexed posts are from 2021-2023; this is the only one from 2024 onwards."
         }
       ],
       "notes": "employer of a past Netherlands dbt Meetup speaker"
@@ -9340,6 +9394,12 @@
         "url": "https://www.shelovesdata.com/events",
         "yielded": false,
         "note": "No European events listed."
+      },
+      {
+        "name": "web search restricted to linkedin.com (posts and pulse)",
+        "url": "https://www.linkedin.com/posts/",
+        "yielded": true,
+        "note": "55 people searched, 2 with an accepted post; slug rule rejected 41 post urls"
       }
     ]
   },
