@@ -69,5 +69,30 @@ class AddChapterSpeakersTests(unittest.TestCase):
         )
 
 
+class MergeTests(unittest.TestCase):
+    def test_a_person_with_no_content_who_publishes_a_post_becomes_an_emerging_voice(
+        self,
+    ):
+        base = [
+            assemble.company(
+                {
+                    "name": "Wortell",
+                    "people": [
+                        {"name": "Femke Cornelissen", "lead_type": "no_public_content"}
+                    ],
+                }
+            )
+        ]
+        post = {"type": "blog", "title": "copilot costs", "url": "https://example.com/a"}
+        raw = [
+            {
+                "name": "Wortell",
+                "people": [{"name": "Femke Cornelissen", "speaker_evidence": [post]}],
+            }
+        ]
+        assemble.merge(base, raw)
+        self.assertEqual(base[0]["people"][0]["lead_type"], "emerging_voice")
+
+
 if __name__ == "__main__":
     unittest.main()

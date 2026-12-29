@@ -231,6 +231,12 @@ def merge(base, raw_companies):
                     existing["lead_type"] = (
                         "proven_speaker"  # a talk on record makes anyone a proven speaker
                     )
+                elif (
+                    existing["lead_type"] == "no_public_content"
+                    and p["speaker_evidence"]
+                ):
+                    # published writing with no talk is what makes a first-time speaker
+                    existing["lead_type"] = "emerging_voice"
                 existing["evidence"] = merge_lists(
                     existing["evidence"], p["evidence"], lambda e: e["url"]
                 )
