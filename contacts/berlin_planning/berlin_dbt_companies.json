@@ -4,7 +4,7 @@
     "generated_at": "2026-12-29",
     "prepared_for": "Jeremy Chia (Berlin dbt Meetup)",
     "purpose": "Find Berlin companies using dbt, and people who could speak at or attend the Berlin dbt Meetup.",
-    "version": 12,
+    "version": 13,
     "schema_version": 4,
     "region": "Berlin",
     "method": [
@@ -49,7 +49,14 @@
       "Lesson: GitHub blog fields were mostly empty or pointed at LinkedIn; only one of 11 led to a writing channel.",
       "Lesson: the name + platform + employer search rarely found own channels; it found 2 of the 6, and most results were same-name strangers.",
       "Lesson: personal sites were the richest source, because their about page names the employer and they carry the most opinionated writing.",
-      "Lesson: many Berlin data people publish only on company blogs (dltHub, Kestra, Langfuse, GetYourGuide, Taxfix) and not on a channel of their own."
+      "Lesson: many Berlin data people publish only on company blogs (dltHub, Kestra, Langfuse, GetYourGuide, Taxfix) and not on a channel of their own.",
+      "v13 (2026-12-29): linkedin post search from result titles and snippets only (no linkedin fetch): 98 people with a recorded linkedin profile, 196 web searches restricted to linkedin.com, accepting only linkedin.com/posts/<recorded slug>_ urls or pulse articles bylined with the person and employer, dated 2024 or later.",
+      "Lesson: logged-out search returns linkedin.com/posts/<slug>_ urls for only a minority of people, and for most of them the urls are from 2021-2023; posts from 2024 onwards were surfaced for 3 of 98 people.",
+      "Lesson: the search summariser often quotes recent posts (agentic analytics, semantic layers, context catalogs) but attaches only the profile url, so the post itself cannot be recorded under the identity rule.",
+      "Lesson: the most useful recent material came secondhand, from colleagues' and organisers' posts about Data Berlin and Agentic Analytics Builders' Night talks; a talk-recap search would recover more than a person-by-person post search.",
+      "Lesson: LinkedIn activity ids decode to a post date (id >> 22 is milliseconds since 1970), which dates posts whose snippet shows none.",
+      "Lesson: the search tool sometimes drops the quoted name for privacy (Aydan Rende, Shaleena Ann Thomas, Angela Jones, Taha Jirjees, Breno Costa); the second query recovered some of these.",
+      "Lesson: several people have a second profile slug in results (Anna Barnett, Jake Mongaya, Christian Hiroz, Annabell Schäfer, Alexander Friedenberger, Eva Schreyer); check which slug is current before outreach."
     ],
     "field_definitions": {
       "metadata.region": "the meetup chapter this dataset serves",
@@ -102,15 +109,18 @@
       "New first-time speakers have no stated city; based_in_region is null for them.",
       "Titles, employers and cities come from the Berlin dataset and the people's own pages; verify before outreach.",
       "Only posts from 2024-01-01 on data topics are recorded; channels with only older posts are kept as profile links with a note.",
-      "Data Berlin newsletter issues are mostly event and job roundups; one free issue is recorded as representative."
+      "Data Berlin newsletter issues are mostly event and job roundups; one free issue is recorded as representative.",
+      "Post text was not read: titles, dates and descriptions come from search result titles and snippets, so confidence is medium; read each post before outreach.",
+      "Dates come from the snippet or the post's activity id; verify before relying on them.",
+      "Profiles where results suggest a move or a non-Berlin base (from snippets, unverified): andre-wagner: snippet on another person's page says he built a claude plugin with snowflake semantic views and a business context layer; no post url under his slug; max-rieger: snippets say he left idealo for 7NXT Health Group as staff data engineer; data contracts series with david foerster; no post url; caro-boeri-dollberg: profile shows london location; francesco-mucio: only post url is an event promo (data berlin, feb 2024); views on data contracts and semantic layer seen only as summaries; profile now lists Untitled Data Company; sana-shah: one post url under her slug, an aws user group vienna event video (feb 2024), event promo so skipped; linda-mohamed: snippets place her in vienna; has a linkedin author page but no article url in results; sofia-pierini: post url uses slug sofia-pierini-b44787177, recorded slug is sofia-pierini; it was a user group event post; snippets place her in milan; michael-gabriel: snippets describe snowflake world tour berlin talk on cortex agents with semantic views version-controlled in dbt, 750+ users; seen on other people's pages, no post url under his slug; akash-ganguly: profile now lists Trade Republic; nuno-capeta: profile title now lists Kariisma; david-castro-gavino: profile now lists AstraZeneca; has a linkedin author page but no article url surfaced; marielle-dado: colleagues' posts credit her with agentic analytics on snowflake semantic views and cortex, secoda at 265 chats a week; no post url under her slug; timna-aversa: profile now lists A11; a post on an ai analyst and semantic layer seen only as summary; divya-bokaria: profile now lists Deutsche Telekom; 3 post urls under her slug, all 2022-2023; douglas-zickuhr: profile lists ireland; reposts only; christian-hiroz: results show slug christian-hiroz-8a8aa2106 (tiller, montpellier), recorded slug is christian-hiroz; no posts; tereza-iofciu: 2 post urls under her slug, 2020 and 2023; snippets suggest hamburg (pyladies hamburg organiser); isabella-renzetti: one post url under her slug, a 2023 snowflake data superhero announcement; snippets place her in italy; vitalija-bartuseviciute: post url uses slug vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b, recorded slug is vitalijabart; it was a 2023 job post; snippets place her in norway (capgemini invent, databricks mvp); alexander-klein: recorded profile describes a freiburg-based freelance bi consultant; posts compare databricks and microsoft fabric, seen only as summary; beatrix-stade: profile places her in the munich area at mohrstade; saman-arefi: one post url under his slug, a 2022 data days post; snippets say he is now director data & ai at A11; andras-zimmer: one post url under his slug (awesome-dbt, march 2023); snippets place him in hungary; newer posts on semantic layers for ai agents seen only as summaries"
     ],
     "counts": {
       "companies": 235,
       "people": 253,
       "job_postings": 203,
       "companies_with_job_postings": 132,
-      "speaker_evidence_items": 306,
-      "unique_content_items": 255,
+      "speaker_evidence_items": 309,
+      "unique_content_items": 258,
       "people_with_linkedin": 196,
       "people_with_contact": 212,
       "people_who_spoke_at_this_chapter": 28,
@@ -155,7 +165,7 @@
         "case_study": 5,
         "women_in_data_community": 56,
         "github": 1,
-        "linkedin_search": 1,
+        "linkedin_search": 4,
         "podcast": 1
       }
     },
@@ -190,7 +200,7 @@
     ],
     "topic_counts": {
       "genai & llm": 105,
-      "data engineering": 46,
+      "data engineering": 47,
       "domain-specific use cases": 45,
       "data warehouse & platforms": 44,
       "data governance": 35,
@@ -198,11 +208,11 @@
       "team & org design": 31,
       "performance & scale": 29,
       "community": 29,
+      "analytics engineering": 25,
+      "tools & ecosystem": 24,
       "career development": 24,
-      "analytics engineering": 24,
-      "tools & ecosystem": 22,
+      "data quality & testing": 22,
       "semantic layer": 21,
-      "data quality & testing": 21,
       "orchestration & ci/cd": 20,
       "industry trends": 20,
       "dbt migration & adoption": 12,
@@ -210,9 +220,9 @@
       "developer workflow": 9,
       "data mesh": 9,
       "dbt best practices": 8,
-      "modern data stack": 7,
+      "modern data stack": 8,
+      "dbt fundamentals": 4,
       "dbt product features": 3,
-      "dbt fundamentals": 3,
       "project structure": 2
     }
   },
@@ -6819,7 +6829,8 @@
           "lead_type": "proven_speaker",
           "sourced_via": [
             "company_blog_scan",
-            "data_berlin_meetup"
+            "data_berlin_meetup",
+            "linkedin_search"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -6955,6 +6966,24 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Are you enriching your events data? The URL Parser Enrichment helps is…",
+              "date": "2024-01-26",
+              "url": "https://www.linkedin.com/posts/data-team_are-you-enriching-your-events-data-the-activity-7156626400941064193-Wq91",
+              "content_id": "adrian-brudaru-li-url-parser-enrichment",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Brudaru promotes a dlt enrichment that parses urls in event data during loading. The snippet shows only the opening line.",
+              "topics": [
+                "data engineering",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": "enriching event data in the load step versus in dbt models",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -6978,6 +7007,10 @@
             {
               "url": "https://dlthub.com/blog/ai-in-data-engineering",
               "note": "article: What's in the Kool-Aid: field notes from data engineers already drinking it"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/data-team_are-you-enriching-your-events-data-the-activity-7156626400941064193-Wq91",
+              "note": "linkedin_post: Are you enriching your events data? The URL Parser Enrichment helps is…"
             }
           ],
           "confidence": "High",
@@ -7852,7 +7885,8 @@
           "lead_type": "proven_speaker",
           "sourced_via": [
             "chapter_meetup_history",
-            "newsletter_or_blog"
+            "newsletter_or_blog",
+            "linkedin_search"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -7873,6 +7907,25 @@
               "suggested_talk_angle": "Minimum viable documentation: how to make dbt docs a CI-enforced habit rather than an afterthought",
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Serverless, free-tier data stack with dlt + dbt core.",
+              "date": "2024-01-15",
+              "url": "https://www.linkedin.com/posts/victoriaperezmola_serverless-free-tier-data-stack-with-dlt-activity-7152623878236712960-kINO",
+              "content_id": "victoria-perez-mola-li-serverless-dlt-dbt-core",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Perez Mola shares a write-up of a serverless, free-tier data stack that pairs dlt for loading with dbt core for transformation. Only the title is visible.",
+              "topics": [
+                "modern data stack",
+                "tools & ecosystem",
+                "dbt fundamentals"
+              ],
+              "suggested_talk_angle": "running dbt core on a free-tier serverless stack with dlt",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -7888,6 +7941,10 @@
             {
               "url": "https://medium.com/@victoriapm/5-tips-to-start-documenting-your-dbt-projects-1f6ea6e55a54",
               "note": "blog: 5 tips to start documenting your dbt projects"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/victoriaperezmola_serverless-free-tier-data-stack-with-dlt-activity-7152623878236712960-kINO",
+              "note": "linkedin_post: Serverless, free-tier data stack with dlt + dbt core."
             }
           ],
           "confidence": "High",
@@ -9267,15 +9324,39 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "linkedin_search"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Measuring data quality: bringing theory into practice",
+              "date": "2024-01-17",
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "content_id": "mikkel-dengse-li-measuring-data-quality",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Dengsøe shares a piece on how to measure data quality in practice. The result shows only the title.",
+              "topics": [
+                "data quality & testing",
+                "analytics engineering"
+              ],
+              "suggested_talk_angle": "turning data quality theory into a score teams track",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
           "attendee_signal": null,
           "evidence": [
             {
               "url": "https://www.linkedin.com/in/mikkeldengsoe/",
               "note": "linkedin search result: same name and employer as the record in contacts/oslo"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "note": "linkedin_post: Measuring data quality: bringing theory into practice"
             }
           ],
           "confidence": "High",
@@ -25530,6 +25611,18 @@
         "url": "https://www.google.com/",
         "yielded": true,
         "note": "~100 searches, one at a time, for tier 1, connectors and Berlin-placed tier 2; found 2 new channels (wagand.github.io, jakemongaya.com) and 2 Medium/Substack authors; most returned same-name strangers"
+      },
+      {
+        "name": "web search restricted to linkedin.com (posts and pulse)",
+        "url": "https://www.linkedin.com/posts/",
+        "yielded": true,
+        "note": "98 people searched, 3 with an accepted post; slug rule rejected 3 post urls. slug rejects: katarzyna-stoltmann (https://www.linkedin.com/posts/katarzyna-stoltmann-6b7656116_senior-data-scientist-wmd-activity-6884488341711024128-WN-9); sofia-pierini (https://www.linkedin.com/posts/sofia-pierini-b44787177_milano-user-group-snowflake-user-groups-activity-7154075715817136129-GHdO); vitalija-bartuseviciute (https://www.linkedin.com/posts/vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b_on-the-lookout-for-junior-croux-execs-or-activity-7062036825388781568-Ge8B); none of the rejected posts was a plausible data post (job ad, event promo, job ad)."
+      },
+      {
+        "name": "per-person notes from the linkedin post search",
+        "url": "https://www.linkedin.com/",
+        "yielded": false,
+        "note": "{\"robert-bemmann\": \"profile activity shows reshares of gyg blog posts and hiring; no post url in results\", \"alexander-novikov\": \"snippet says the profile posts about data platforms, but no post url returned\", \"andre-wagner\": \"snippet on another person's page says he built a claude plugin with snowflake semantic views and a business context layer; no post url under his slug\", \"anna-barnett\": \"result profile slug anna-barnett-9ab28080 differs from recorded anna-barnett\", \"max-rieger\": \"snippets say he left idealo for 7NXT Health Group as staff data engineer; data contracts series with david foerster; no post url\", \"matthaus-krzykowski\": \"6 post urls under his slug, all activity ids from 2023 (pre-2024); 2024+ content (agents, dltHub Pro) seen only as summaries without urls\", \"elisabeth-reitmayr\": \"one post url under her slug (Building the ResearchGate Platform), activity id from 2021\", \"martinpierre-roset\": \"2 post urls under his slug, both 2023; snippet hints at a move to Smile\", \"caro-boeri-dollberg\": \"profile shows london location\", \"francesco-mucio\": \"only post url is an event promo (data berlin, feb 2024); views on data contracts and semantic layer seen only as summaries; profile now lists Untitled Data Company\", \"sana-shah\": \"one post url under her slug, an aws user group vienna event video (feb 2024), event promo so skipped\", \"linda-mohamed\": \"snippets place her in vienna; has a linkedin author page but no article url in results\", \"katarzyna-stoltmann\": \"post urls use slug katarzyna-stoltmann-6b7656116, recorded slug is katarzyna-kasia-stoltmann-6b7656116; posts were a job ad and a news reshare\", \"sofia-pierini\": \"post url uses slug sofia-pierini-b44787177, recorded slug is sofia-pierini; it was a user group event post; snippets place her in milan\", \"breno-costa\": \"snippets describe co-authored article on delivery hero global ml platform and a hiring post; no post url\", \"michael-gabriel\": \"snippets describe snowflake world tour berlin talk on cortex agents with semantic views version-controlled in dbt, 750+ users; seen on other people's pages, no post url under his slug\", \"anita-fechner\": \"profile shows dbt fundamentals cert sep 2024; no posts\", \"akash-ganguly\": \"profile now lists Trade Republic\", \"nuno-capeta\": \"profile title now lists Kariisma\", \"david-castro-gavino\": \"profile now lists AstraZeneca; has a linkedin author page but no article url surfaced\", \"aydan-rende\": \"search tool dropped the name on the first query; no results naming her\", \"fabian-marino\": \"snippets on other people's pages describe a data berlin talk with felix pitterling on llm data agents (7-dimension evaluation, aws bedrock agent core, athena); no post url under his slug\", \"felix-pitterling\": \"same data berlin talk on llm data agents seen only on other pages\", \"shaleena-ann-thomas\": \"search tool dropped the name on the first query\", \"pawel-wiszniewski\": \"search tool dropped the name on the second query; talks seen only via other people's posts\", \"artur-yatsenko\": \"5 post urls under his slug, all 2022-2023 (job ad, pr question, google maps, career framework, vds visit); none 2024+\", \"marina-ariamnova\": \"summary quotes her own post saying the hard part of agentic analytics is data quality, the semantic layer and who owns context, but no post url was returned\", \"tadej-stajner\": \"only reshared job posts\", \"jake-robert-mongaya\": \"results show profile slug jakemongaya, recorded slug is jakerobertmongaya; no posts\", \"ekaterina-khrushch\": \"one post url under her slug, a berlin dbt meetup promo from april 2023; a duckdb + dbt demo stack post seen only as summary\", \"marielle-dado\": \"colleagues' posts credit her with agentic analytics on snowflake semantic views and cortex, secoda at 265 chats a week; no post url under her slug\", \"eva-schreyer\": \"a second profile (eva-schreyer-a814b127, auxmoney) may be her; not her recorded slug\", \"ceren-saritoprak-gundogdu\": \"snippets mention her post on an 'analytics beyond dashboards' blog series and dbt semantic layer work; no post url\", \"bijan-soltani\": \"quoted in others' posts on ai tooling at gemma; no post url under his slug\", \"adrian-brudaru\": \"date from activity id; a 2024-01-31 dbdiagram.io link share skipped as it showed no commentary\", \"alena-astrakhantseva\": \"one post url under her slug, a dlt demo video share from sept 2023\", \"amy-raygada\": \"one post url under her slug, a data mesh round table event promo (march 2024), skipped; another profile amy-raygada-a8240b4b (SMG Swiss Marketplace Group) may be her\", \"jimmy-pang\": \"summaries describe posts on saas as rented leverage and dbt ai features, without urls\", \"victoria-perez-mola\": \"a data engineering zoomcamp github link post (jan 2024) skipped as a course promo\", \"timna-aversa\": \"profile now lists A11; a post on an ai analyst and semantic layer seen only as summary\", \"adedeji-rodemade\": \"name appears only as a tag on a colleague's adsquare job post\", \"andrey-pushvintsev\": \"others' posts describe his custom looker mcp (70 people outside analytics building dashboards); no post url under his slug\", \"ali-izhar-ahmed\": \"summary quotes his own post from a classifieds conference on ai-first strategy, without a url\", \"angelita-frozza-sanches\": \"summaries describe her context catalog on collate and an ai virtuous cycle; titled head of data in recent posts; no post url\", \"kiran-paduvalli-gourish\": \"others' posts describe his mcp integration giving scout24 conversational access to starburst; no post url\", \"aleksandr-zolotukhin\": \"has a linkedin author page but no article url surfaced; talk on moving from manual reporting to an agentic insights layer\", \"paula-urrialde\": \"summary quotes what looks like her own post on speaking at an agentic analytics builders' night at justwatch, without a url\", \"manil-manohar\": \"one post url under his slug, a berlin analytics leaders event promo (feb 2024), skipped\", \"divya-bokaria\": \"profile now lists Deutsche Telekom; 3 post urls under her slug, all 2022-2023\", \"michal-gancarski\": \"one post url under his slug from jan 2023 (chatgpt); posts on iceberg training repo and dbt core seen only as summaries\", \"boyan-angelov\": \"6 post urls under his slug, all 2022-2023 (data strategy, llms, data makers fest)\", \"angela-jones\": \"search tool dropped the name on the first query; no match tied to metro\", \"alena-matsiushova\": \"summary describes her posts on iceberg lakehouse maintenance pitfalls (small files, snapshots, orphaned files), without a url\", \"taha-jirjees\": \"search tool dropped the name on the first query; one post url under his slug, a 2022 dbt fundamentals badge\", \"annabell-schafer\": \"results show a second slug annabell-schaefer for the same langfuse person; recorded slug is annabell-sch%C3%A4fer-3a0304154; summaries describe her llm-as-judge blog and compliance evals guide, no post urls\", \"douglas-zickuhr\": \"profile lists ireland; reposts only\", \"christian-hiroz\": \"results show slug christian-hiroz-8a8aa2106 (tiller, montpellier), recorded slug is christian-hiroz; no posts\", \"tereza-iofciu\": \"2 post urls under her slug, 2020 and 2023; snippets suggest hamburg (pyladies hamburg organiser)\", \"isabella-renzetti\": \"one post url under her slug, a 2023 snowflake data superhero announcement; snippets place her in italy\", \"vitalija-bartuseviciute\": \"post url uses slug vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b, recorded slug is vitalijabart; it was a 2023 job post; snippets place her in norway (capgemini invent, databricks mvp)\", \"alexander-klein\": \"recorded profile describes a freiburg-based freelance bi consultant; posts compare databricks and microsoft fabric, seen only as summary\", \"beatrix-stade\": \"profile places her in the munich area at mohrstade\", \"saman-arefi\": \"one post url under his slug, a 2022 data days post; snippets say he is now director data & ai at A11\", \"andras-zimmer\": \"one post url under his slug (awesome-dbt, march 2023); snippets place him in hungary; newer posts on semantic layers for ai agents seen only as summaries\", \"sarah-levy\": \"3 post urls under her slug: a dec 2023 post (pre-2024), the feb 2024 euno seed round announcement (company news, skipped), and a feb 2024 post whose result title shows only '#dbt' (skipped, text not visible)\", \"nadine-keil\": \"profile mentions a past role at HelloFresh; post on dashboards without defined metrics seen only as summary\", \"alexander-friedenberger\": \"results also show slug alexander-friedenberger-ba8768156 for the same person; posts on data as the lasting ai edge seen only as summaries\", \"madhu-gurramkonda\": \"datatalks.club podcast on moving from ad-hoc sql to ai agents at amazon fuse, seen via others' posts\"}"
       }
     ]
   },
