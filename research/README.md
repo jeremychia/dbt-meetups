@@ -113,6 +113,17 @@ Work through these sources in order. Each city's notes say which local sources m
 - **Record every post** with title, URL, date, authors, whether dbt is mentioned, a 1–2 sentence neutral summary and a suggested talk angle. Prefer posts from the last 2 years, and keep notable older dbt posts.
 - **Author boxes** on company blogs were the best source of first-time speakers.
 
+### People's own writing
+
+- **Who to check:** everyone in tier 1, tier 2 and connector who is not known to live elsewhere, in tier order.
+- **Own channels first, by fetch:** the blog field of the person's GitHub profile (`gh api users/<login>`), their Medium feed (`medium.com/feed/@<user>`), Substack (`<pub>.substack.com/api/v1/archive?sort=new&limit=20`), dev.to (`dev.to/api/articles?username=<user>`) and the feed of a personal site. Search only for people with no channel on file.
+- **A channel counts** when a profile already on file links it, or its author box or about page names the recorded employer or talk. Record it in `profile_urls` as `medium`, `substack`, `devto` or `website`.
+- **LinkedIn posts, from search results only:** search `"<name>" <employer>` on linkedin.com and look for `linkedin.com/posts/<slug>_...` results. Accept a post only when `<slug>` is the slug of the person's recorded profile. Record it as `linkedin_post` with confidence medium, since the post text can't be read. The number in a post's address encodes its date.
+- **New writers:** curated newsletters (Data Engineering Weekly, the Analytics Engineering Roundup and the city's own data newsletter) lead to company blogs and their authors. The dev.to API gives each author's stated location. GitHub user search by location finds people whose blog field points to a blog.
+- **A new writer needs a tie to the region:** a stated city on their own page, or a local employer already in the file with nothing placing them elsewhere. A name or a country is not a tie.
+- **Record substance only:** posts from 2024 onwards where the person shows their own work or argues a view. Skip announcements, job posts, event promos and reshares.
+- **Credit only the author.** An editor, or someone thanked in a post, is not its author.
+
 ### Women-in-data communities
 
 - **Purpose:** make sure women are well represented among speaker candidates. It works by looking in the right places, **not by labelling or guessing anyone's gender.**
@@ -343,6 +354,8 @@ Tasks, in priority order:
      speakers on dbt, analytics engineering, data modelling, testing, governance, semantic
      layers, orchestration or AI + analytics.
    - Check women-in-data communities through their own events.
+   - Check people's own writing (central method section 2): their own channels, LinkedIn
+     posts matched by profile slug, and newsletters that lead to new local writers.
 
 3. PEOPLE
    - Find a public profile for everyone without one: run the scripts in central method
@@ -398,6 +411,8 @@ companies and dbt roles, people who have moved, and any topic trends.
 - **Local job boards with a dbt skill page** give every open role with company, title, date, job family and work mode. They need no LinkedIn scraping.
 - **Zenn and Qiita APIs** (Tokyo) and **velog** (Seoul) list dbt authors with their employers. A Zenn or Qiita user's own profile data also lists the X or LinkedIn account they chose to show, which is how most Tokyo authors can be messaged.
 - **The getdbt.com sitemap** lists every dbt Summit speaker page.
+- **Curated newsletters** led to company blogs not yet scanned post by post, such as Zalando's engineering blog in Berlin.
+- **The blog field of a GitHub profile** led to most of the personal sites and Medium accounts found in Berlin.
 
 ### Sources that didn't
 
@@ -406,6 +421,9 @@ companies and dbt roles, people who have moved, and any topic trends.
 - **Substack:** plain fetches return empty pages. Read issues through the browser or Substack's JSON API.
 - **meetup.com past-events lists:** a plain fetch returns nothing useful. Use `gql2`, or read the `__NEXT_DATA__` block on each event page.
 - **LinkedIn post text** is not readable when logged out.
+- **LinkedIn posts by name:** 196 searches for 98 Berlin people found 3 posts from 2024 onwards. Results usually show the profile rather than the post, and most post links are from 2021–23.
+- **Own channels are rare:** 6 of 129 Berlin leads write on a channel of their own. Most write on their company's blog.
+- **Medium tag feeds and profile pages** give no location, and profile pages answer 403. The dev.to users API throttles after a few hundred calls.
 - **iThome and Medium article pages** answer 403 or 429 to fetches, so their author links are out of reach. Taipei handles stay hard to match.
 - **dbt Slack local channels** can't be searched from outside Slack.
 - **Old talks:** most chapter talks before late 2024 give no location evidence.
