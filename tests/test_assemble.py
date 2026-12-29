@@ -36,7 +36,9 @@ class AddChapterSpeakersTests(unittest.TestCase):
         self.assertEqual(len(companies), 1)
         self.assertEqual([p["name"] for p in existing["people"]], ["Mikkel Dengsoe"])
 
-    def test_a_panel_is_not_a_person_and_a_freelancer_is_independent(self):
+    def test_a_panel_or_a_cut_short_name_is_not_a_person_and_a_freelancer_is_independent(
+        self,
+    ):
         companies = []
         past = [
             {
@@ -46,6 +48,11 @@ class AddChapterSpeakersTests(unittest.TestCase):
                         "speaker": "Various Analytics Engineers",
                         "company": "Panel",
                         "title": "cost",
+                    },
+                    {
+                        "speaker": "Anya Pr...",
+                        "company": None,
+                        "title": "snapshots",
                     },
                     {
                         "speaker": "Louis Guitton",
@@ -60,6 +67,31 @@ class AddChapterSpeakersTests(unittest.TestCase):
             [(c["name"], [p["name"] for p in c["people"]]) for c in companies],
             [("Independent / no company", ["Louis Guitton"])],
         )
+
+
+class MergeTests(unittest.TestCase):
+    def test_a_person_with_no_content_who_publishes_a_post_becomes_an_emerging_voice(
+        self,
+    ):
+        base = [
+            assemble.company(
+                {
+                    "name": "Wortell",
+                    "people": [
+                        {"name": "Femke Cornelissen", "lead_type": "no_public_content"}
+                    ],
+                }
+            )
+        ]
+        post = {"type": "blog", "title": "copilot costs", "url": "https://example.com/a"}
+        raw = [
+            {
+                "name": "Wortell",
+                "people": [{"name": "Femke Cornelissen", "speaker_evidence": [post]}],
+            }
+        ]
+        assemble.merge(base, raw)
+        self.assertEqual(base[0]["people"][0]["lead_type"], "emerging_voice")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Amsterdam dbt companies and people for the Netherlands dbt Meetup",
-    "generated_at": "2026-10-01",
+    "generated_at": "2026-12-29",
     "prepared_for": "Jeremy Chia (dbt meetups)",
     "purpose": "Find Amsterdam companies using dbt, and people who could speak at or attend the Netherlands dbt Meetup.",
-    "version": 3,
+    "version": 7,
     "schema_version": 4,
     "region": "Amsterdam (Netherlands dbt Meetup)",
     "method": [
@@ -20,7 +20,30 @@
       "Lesson: Dutch Women in Tech and Rotterdam Women in Tech are mostly career events but run occasional Power BI and SQL sessions; scan their titles each run.",
       "Lesson: GDG Amsterdam runs no Women Techmakers events, and WiDS has had no Netherlands event since 2020.",
       "v3 (2026-10-01): company pass with fetches only: HN Who is hiring comments since 2023, Greenhouse, Lever, Ashby and Recruitee boards for about 90 Dutch employers, the dbt Labs case-study export and GitHub code search for dbt_project.yml in local organisations.",
-      "v3 (2026-10-01): 23 LinkedIn profiles taken from pages already tied to each person (event, speaker and author pages, GitHub social accounts) with research/harvest_linkedin.py, without searching. Page links are medium confidence, GitHub links high."
+      "v3 (2026-10-01): 23 LinkedIn profiles taken from pages already tied to each person (event, speaker and author pages, GitHub social accounts) with research/harvest_linkedin.py, without searching. Page links are medium confidence, GitHub links high.",
+      "v4 (2026-12-29): past chapter speakers from the 2026-10-13 meetup, added from the enriched file",
+      "v5 (2026-12-29): linkedin post search from result titles and snippets only (no linkedin fetch): 55 Netherlands people with a recorded linkedin profile, 67 web searches, accepting only linkedin.com/posts/<recorded slug>_ urls or pulse articles bylined with the person, dated 2024 or later.",
+      "Lesson: the site:linkedin.com/posts operator is ignored by this search tool, so restrict with allowed_domains linkedin.com instead and post urls start to appear.",
+      "Lesson: the search index holds mostly 2021-2023 linkedin posts; newer posts show up only as text on profile pages, without a post url, so they cannot be recorded.",
+      "Lesson: decoding the activity id is the only reliable date, because the relative ages in result metadata contradict each other.",
+      "Lesson: several people have a second linkedin profile or a different post slug (annaprosvetova, femkecornelissendebruin, jarno-boeijink-5193a619, assil-jwair-b70099138, marlous-been-ba2a4642), so a recorded profile may not be the one they post from.",
+      "Lesson: femke-cornelissen, carina-de-vries, justine-wolters, edine-olijve and akemi-micallef look like microsoft 365, security or coaching people rather than data practitioners, so their place on the list is worth a check.",
+      "v6 (2026-12-29): own-channel sweep of 87 Netherlands tier 1, tier 2 and connector people, 2026-12-29: gh api blog fields, Medium, Substack, dev.to and personal-site feeds, and 85 single web searches (name + medium/substack/blog/dev.to + employer); LinkedIn not searched",
+      "Lesson: the github blog field was the best source, giving 4 of the 5 channels found, including two people whose login was not on file but matched their name and employer.",
+      "Lesson: web search with OR operators mostly returned same-first-name strangers; it found only one channel in 43 searches, for someone who already has a well-known newsletter.",
+      "Lesson: Xebia consultants publish on the Xebia blog rather than their own channels, so a personal-channel scan of them mostly misses.",
+      "Lesson: a github full-name search followed by the blog field found a channel the web search missed, so run it before the web search for people with no github on file.",
+      "Lesson: the web search engine returned unrelated ghost, dev.to and substack directory pages for almost every exact-name query, so a miss from it means little.",
+      "Lesson: wordpress author descriptions in the page json name community roles that the visible about page does not, so grep the raw html when checking identity.",
+      "Lesson: most of this list are community organisers or company-blog authors (xebia, teradata, tasman), so a personal-channel pass yields few people here.",
+      "v7 (2026-12-29): read 2026 issues of Data Engineering Weekly and the Analytics Engineering Roundup by feed; 24 Dutch company and consultancy blogs by feed, sitemap or wordpress author pages; dev.to tag api (dbt, dataengineering, analyticsengineering, ~700 articles) and 245 author profiles; github user search over 6 Dutch locations (~45 profiles); medium dbt and analytics-engineering tag feeds; and about 6 web searches for Dutch data newsletters and writers.",
+      "Lesson: company blog feeds gave the best leads, because the byline names the author and the employer is already on file.",
+      "Lesson: medium blocks WebFetch with a 403, but the publication feed carries the full post text, so read bylines and co-authors from the feed.",
+      "Lesson: the dev.to users api throttles after a few dozen calls, so a 5-second gap and a retry pass are needed to read most profiles.",
+      "Lesson: github location search finds many Amsterdam analytics engineers, but almost none link a blog with data posts.",
+      "Lesson: a few github profiles look machine-made (login unrelated to the name, blog field pointing at a dead pages site), so skip them.",
+      "Lesson: Nimbus Intelligence's own site lists only Milan and Madrid offices, so the Amsterdam city on file for it should be checked.",
+      "Lesson: several good dbt writers at Dutch firms not on file (Vandebron, bol, Dataworkz, other DDBM staff) state no city, so they fail the region rule."
     ],
     "field_definitions": {
       "metadata.region": "the meetup chapter this dataset serves",
@@ -63,51 +86,59 @@
       "The web search budget for the session ran out after ~20 searches, so Coalesce 2024/2025 agendas, Big Data Expo and company engineering blogs (Booking, Adyen, bol, Mollie) were not searched.",
       "Job titles are left empty where the source page did not state one.",
       "LinkedIn: 8 of 99 people have a profile url, taken word for word from search results. 91 were never searched (linkedin_confidence 'not_searched'); the 2026-10-01 pass searched the best-ranked leads with no known location first.",
-      "Speakers from women-in-data community events are recorded by where they spoke (sourced_via women_in_data_community). No one's gender is recorded or inferred."
+      "Speakers from women-in-data community events are recorded by where they spoke (sourced_via women_in_data_community). No one's gender is recorded or inferred.",
+      "Post text was not read: titles, dates and descriptions come from search result titles and snippets, so confidence is medium; read each post before outreach.",
+      "Titles, employers and cities come from the Amsterdam dataset and the people's own pages; verify before outreach.",
+      "Only posts from 2024-01-01 on data topics are recorded.",
+      "Titles, employers and cities come from public pages; verify before outreach.",
+      "People with an employer-only tie have based_in_region null."
     ],
     "counts": {
-      "companies": 67,
-      "people": 116,
+      "companies": 71,
+      "people": 128,
       "job_postings": 12,
       "companies_with_job_postings": 9,
-      "speaker_evidence_items": 106,
-      "unique_content_items": 91,
-      "people_with_linkedin": 81,
-      "people_with_contact": 101,
-      "people_who_spoke_at_this_chapter": 33,
-      "internal_vinted": 0,
+      "speaker_evidence_items": 143,
+      "unique_content_items": 128,
+      "people_with_linkedin": 82,
+      "people_with_contact": 102,
+      "people_who_spoke_at_this_chapter": 36,
+      "internal_vinted": 1,
       "level": {
-        "working": 99,
+        "working": 111,
         "leadership": 17
       },
       "speaker_potential": {
-        "high": 60,
-        "medium": 56
+        "high": 71,
+        "medium": 57
       },
       "attendee_potential": {
-        "high": 49,
-        "medium": 60,
-        "low": 7
+        "high": 52,
+        "medium": 66,
+        "low": 10
       },
       "priority_tier": {
-        "1": 43,
+        "1": 54,
         "2": 39,
         "3": 22,
-        "connector": 12
+        "connector": 12,
+        "backup": 1
       },
-      "watchlist_companies": 42,
-      "past_meetups": 16,
+      "watchlist_companies": 45,
+      "past_meetups": 17,
       "lead_type": {
-        "proven_speaker": 97,
-        "emerging_voice": 11,
-        "no_public_content": 8
+        "proven_speaker": 100,
+        "emerging_voice": 21,
+        "no_public_content": 7
       },
       "people_with_self_stated_pronouns": 0,
       "sourced_via": {
         "conference_or_meetup_agenda": 54,
         "company_blog_scan": 19,
-        "chapter_meetup_history": 28,
-        "women_in_data_community": 30
+        "chapter_meetup_history": 31,
+        "women_in_data_community": 30,
+        "newsletter_or_blog": 19,
+        "linkedin_search": 2
       }
     },
     "topic_vocabulary_source": "pipeline/enrich.py::TOPIC_VOCABULARY",
@@ -140,30 +171,30 @@
       "data warehouse & platforms"
     ],
     "topic_counts": {
-      "data warehouse & platforms": 19,
-      "genai & llm": 18,
-      "community": 14,
-      "business intelligence": 13,
-      "analytics engineering": 12,
-      "data modeling": 10,
-      "career development": 9,
-      "dbt migration & adoption": 8,
-      "data quality & testing": 8,
+      "genai & llm": 38,
+      "data warehouse & platforms": 23,
+      "business intelligence": 18,
+      "community": 15,
+      "data quality & testing": 14,
+      "analytics engineering": 13,
+      "data modeling": 13,
+      "developer workflow": 13,
+      "career development": 11,
+      "dbt migration & adoption": 11,
+      "semantic layer": 11,
+      "dbt best practices": 10,
+      "tools & ecosystem": 10,
+      "orchestration & ci/cd": 9,
+      "performance & scale": 9,
       "data mesh": 7,
-      "orchestration & ci/cd": 7,
-      "tools & ecosystem": 7,
-      "developer workflow": 7,
-      "semantic layer": 6,
-      "performance & scale": 6,
-      "dbt best practices": 5,
-      "data governance": 5,
-      "team & org design": 5,
+      "data governance": 7,
+      "dbt product features": 6,
+      "team & org design": 6,
       "data engineering": 5,
-      "project structure": 3,
-      "dbt product features": 3,
+      "project structure": 4,
+      "industry trends": 3,
+      "dbt fundamentals": 3,
       "domain-specific use cases": 3,
-      "dbt fundamentals": 2,
-      "industry trends": 1,
       "modern data stack": 1
     }
   },
@@ -1244,14 +1275,26 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "github",
+              "url": "https://github.com/ramonvermeulen",
+              "source": "github profile with his name, company Xebia, Utrecht"
+            },
+            {
+              "type": "website",
+              "url": "https://ramonvermeulen.dev/",
+              "source": "blog field of github.com/ramonvermeulen; the site says he works at Xebia"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
             "attendee_potential": "high"
           },
           "lead_type": "emerging_voice",
           "sourced_via": [
-            "company_blog_scan"
+            "company_blog_scan",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -1290,7 +1333,7 @@
           "priority_tier": 1,
           "suggested_talk_angle": "Monitoring dbt runs and tests with Elementary",
           "past_chapter_talks": [],
-          "notes": "location (high): linkedin search result: Ramon Vermeulen - Xebia, Utrecht https://www.linkedin.com/in/ramonvermeulen/"
+          "notes": "location (high): linkedin search result: Ramon Vermeulen - Xebia, Utrecht https://www.linkedin.com/in/ramonvermeulen/ | Personal site ramonvermeulen.dev, linked from his GitHub profile, which says he works at Xebia and started there as a data engineer. Its one post since 2024 is about git identities, not data work, so no post is recorded."
         },
         {
           "id": "yannick-bosch",
@@ -2091,6 +2134,62 @@
             }
           ],
           "notes": "past chapter speaker (2024)"
+        },
+        {
+          "id": "lorena-salamanca",
+          "name": "Lorena Salamanca",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Medium: Picnic Engineering",
+              "title": "Flexibility Upstream, Consistency Downstream: How We Made Changing Data Platforms a Localized Change",
+              "date": "2026-11-18",
+              "url": "https://medium.com/picnic-engineering/flexibility-upstream-consistency-downstream-how-we-made-changing-data-platforms-a-localized-ed79ec1fc716",
+              "content_id": "lorena-salamanca-flexibility-upstream-consistency-downstr",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Shows how Picnic moved product master data distribution off a middleware into Snowflake and dbt, with source-specific ingestion, canonical models and consumer-owned models so upstream changes stay local.",
+              "topics": [
+                "data modeling",
+                "project structure",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": "Canonical models in dbt as a buffer between a master data system and the backends that consume it.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://medium.com/picnic-engineering/flexibility-upstream-consistency-downstream-how-we-made-changing-data-platforms-a-localized-ed79ec1fc716",
+              "note": "blog: Flexibility Upstream, Consistency Downstream: How We Made Changing Data Platforms a Localized Change"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Using dbt on Snowflake as the layer that keeps master data contracts stable when the upstream platform changes.",
+          "past_chapter_talks": [],
+          "notes": "found in the Picnic Engineering medium feed (medium.com/feed/picnic-engineering), byline on the post. region tie is employer only: Picnic, Amsterdam, already on file. no city stated."
         }
       ],
       "notes": null
@@ -2193,6 +2292,16 @@
               "type": "github",
               "url": "https://github.com/dnedev",
               "source": "github user search, profile names @bookingcom"
+            },
+            {
+              "type": "website",
+              "url": "https://dnedev.github.io",
+              "source": "blog field of github dnedev, which is on file; the site names booking.com"
+            },
+            {
+              "type": "github",
+              "url": "https://github.com/dnedev/agentic-tools-working-notes",
+              "source": "linked from dnedev.github.io as his public notes"
             }
           ],
           "meetup_fit": {
@@ -2201,7 +2310,8 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "conference_or_meetup_agenda"
+            "conference_or_meetup_agenda",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -2224,6 +2334,42 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "article",
+              "event": "personal site",
+              "title": "Working with AI agents",
+              "date": "2026-11",
+              "url": "https://dnedev.github.io/agents.html",
+              "content_id": "dimitar-nedev-working-with-ai-agents",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Lays out his layered setup of standing instructions for coding agents and data work on Snowflake, with measured failure rates (16% of runs failed with the instructions against 37% without) and a team benchmark of agents on Snowflake work.",
+              "topics": [
+                "genai & llm",
+                "developer workflow"
+              ],
+              "suggested_talk_angle": "how to instruct and check ai agents doing analytics engineering work, with a measured before/after",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "oss",
+              "event": "GitHub",
+              "title": "agentic-tools-working-notes",
+              "date": "2026-08",
+              "url": "https://github.com/dnedev/agentic-tools-working-notes",
+              "content_id": "dimitar-nedev-agentic-tools-working-notes",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Publishes sanitized working notes, a catalog of agent failure patterns, an audit prompt and regression checks for agent instructions, released under CC BY 4.0 with booking.com's approval.",
+              "topics": [
+                "genai & llm",
+                "developer workflow"
+              ],
+              "suggested_talk_angle": "turning ai agent failures into regression checks for a data team",
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -2235,6 +2381,14 @@
             {
               "url": "https://www.linkedin.com/in/dnedev/",
               "note": "linkedin profile linked from https://www.meetup.com/pydata-nl/events/304303312/ (nearby match)"
+            },
+            {
+              "url": "https://dnedev.github.io/agents.html",
+              "note": "article: Working with AI agents"
+            },
+            {
+              "url": "https://github.com/dnedev/agentic-tools-working-notes",
+              "note": "oss: agentic-tools-working-notes"
             }
           ],
           "confidence": "Medium",
@@ -2242,7 +2396,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": "Building a really scalable analytics platform on Snowflake at Booking.com",
           "past_chapter_talks": [],
-          "notes": "title not stated on the event page"
+          "notes": "title not stated on the event page | His own site at dnedev.github.io, linked from the github profile on file, describes his work as principal data engineer at booking.com, including making dbt the way teams transform data. The site has no dated blog; its long-form page on ai agents and the linked notes repo are his substantive writing since 2024."
         },
         {
           "id": "ipek-ozlem",
@@ -2306,6 +2460,177 @@
           "suggested_talk_angle": "Building a really scalable analytics platform on Snowflake at Booking.com",
           "past_chapter_talks": [],
           "notes": "title not stated on the event page"
+        },
+        {
+          "id": "dennis-abrazhevich",
+          "name": "Dennis Abrazhevich",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Medium: Booking.com Engineering",
+              "title": "How We Migrated Europe’s Largest Data Lake: On Time and Without Turning the Lights Off",
+              "date": "2026-10-09",
+              "url": "https://medium.com/booking-com-development/how-we-migrated-europes-largest-data-lake-on-time-and-without-turning-the-lights-off-61ee8a07db76",
+              "content_id": "dennis-abrazhevich-how-we-migrated-europe-s-largest-data-la",
+              "co_authors": [
+                "Koen van Berge Henegouwen"
+              ],
+              "mentions_dbt": true,
+              "description": "Tells how Booking.com moved about 80-90 PB, with thousands of tables, transformation workflows and workbooks, from on-prem Hadoop to its cloud lakehouse, and retired about 200 PB on the way.",
+              "topics": [
+                "dbt migration & adoption",
+                "data warehouse & platforms",
+                "performance & scale"
+              ],
+              "suggested_talk_angle": "Running a company-wide data platform migration: planning, training and cut-over.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://medium.com/booking-com-development/how-we-migrated-europes-largest-data-lake-on-time-and-without-turning-the-lights-off-61ee8a07db76",
+              "note": "blog: How We Migrated Europe’s Largest Data Lake: On Time and Without Turning the Lights Off"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Migrating thousands of tables and transformation workflows from on-prem Hadoop to a cloud lakehouse on a fixed deadline.",
+          "past_chapter_talks": [],
+          "notes": "found via Data Engineering Weekly (late 2026 issue linked the post), then the Booking.com Engineering medium feed. the post states it was written by Dennis Abrazhevich and Koen van Berge Henegouwen. region tie is employer only: Booking.com, Amsterdam, already on file; Booking.com has offices outside the netherlands and no city is stated, so check before inviting."
+        },
+        {
+          "id": "koen-van-berge-henegouwen",
+          "name": "Koen van Berge Henegouwen",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Medium: Booking.com Engineering",
+              "title": "How We Migrated Europe’s Largest Data Lake: On Time and Without Turning the Lights Off",
+              "date": "2026-10-09",
+              "url": "https://medium.com/booking-com-development/how-we-migrated-europes-largest-data-lake-on-time-and-without-turning-the-lights-off-61ee8a07db76",
+              "content_id": "koen-van-berge-henegouwen-how-we-migrated-europe-s-largest-data-la",
+              "co_authors": [
+                "Dennis Abrazhevich"
+              ],
+              "mentions_dbt": true,
+              "description": "Co-wrote the account of moving 80-90 PB from on-prem Hadoop to Booking.com's cloud lakehouse, including his own reflections on the programme.",
+              "topics": [
+                "dbt migration & adoption",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": "Running a company-wide data platform migration.",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://medium.com/booking-com-development/how-we-migrated-europes-largest-data-lake-on-time-and-without-turning-the-lights-off-61ee8a07db76",
+              "note": "blog: How We Migrated Europe’s Largest Data Lake: On Time and Without Turning the Lights Off"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Lessons from a start-to-finish data lake migration programme.",
+          "past_chapter_talks": [],
+          "notes": "named co-author of the Booking.com data lake migration post (stated in the post's first line). region tie is employer only: Booking.com, Amsterdam, already on file. no other writing found; a web search returned nothing for the name."
+        },
+        {
+          "id": "kostiantyn-okhrimenko",
+          "name": "Kostiantyn Okhrimenko",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Medium: Booking.com Engineering",
+              "title": "Beyond the Dashboard: Accelerating Real-Time Intelligence in the Age of AI",
+              "date": "2026-08-27",
+              "url": "https://medium.com/booking-com-development/beyond-the-dashboard-accelerating-real-time-intelligence-in-the-age-of-ai-6f1f0f9c123f",
+              "content_id": "kostiantyn-okhrimenko-beyond-the-dashboard-accelerating-real-t",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that urgent one-off dashboard requests should be replaced by natural-language questions over Snowflake semantic views and agents, with verified queries and a GitLab workflow guarding production.",
+              "topics": [
+                "semantic layer",
+                "genai & llm",
+                "business intelligence"
+              ],
+              "suggested_talk_angle": "From dashboard requests to governed natural-language analytics.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://medium.com/booking-com-development/beyond-the-dashboard-accelerating-real-time-intelligence-in-the-age-of-ai-6f1f0f9c123f",
+              "note": "blog: Beyond the Dashboard: Accelerating Real-Time Intelligence in the Age of AI"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Talk-to-your-data on Snowflake semantic views with verified queries and a git workflow, as the governed replacement for ad hoc dashboards.",
+          "past_chapter_talks": [],
+          "notes": "found in the Booking.com Engineering medium feed; byline on the post. region tie is employer only: Booking.com, Amsterdam, already on file; no city stated, so check before inviting."
         }
       ],
       "notes": null
@@ -3819,20 +4144,37 @@
           "name": "Alex Litvinov",
           "pronouns": null,
           "title": null,
-          "city": null,
-          "based_in_region": null,
+          "city": "Barcelona, Spain",
+          "based_in_region": false,
           "level": "working",
           "linkedin_urls": [],
           "has_linkedin": false,
           "linkedin_confidence": "low",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "github",
+              "url": "https://github.com/aaalexlit",
+              "source": "linked from his datatalks.club speaker page, which names manychat; github company is @manychat"
+            },
+            {
+              "type": "medium",
+              "url": "https://medium.com/@aaalex.lit",
+              "source": "blog field of github aaalexlit"
+            },
+            {
+              "type": "website",
+              "url": "https://datatalks.club/people/aaalexlit.html",
+              "source": "datatalks.club speaker page, states data engineer at manychat"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "medium",
-            "attendee_potential": "medium"
+            "attendee_potential": "low"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "conference_or_meetup_agenda"
+            "conference_or_meetup_agenda",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -3853,6 +4195,25 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "Medium: Manychat Engineering",
+              "title": "Answers you can question: how we built an analytics agent you can verify",
+              "date": "2026-08-06",
+              "url": "https://medium.com/manychat-engineering/answers-you-can-question-how-we-built-an-analytics-agent-you-can-verify-f34c1bbd6fd4",
+              "content_id": "alex-litvinov-answers-you-can-question-how-we-built-an",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how manychat put a context-injecting, logged layer between a Claude Code plugin and Snowflake so an analytics agent gives answers people can check, starting from a bot-attack example where a raw-table answer was wrong.",
+              "topics": [
+                "genai & llm",
+                "semantic layer",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "building an analytics agent people can verify: context, read-only access and logging over the warehouse",
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -3860,6 +4221,14 @@
             {
               "url": "https://www.meetup.com/pydata-nl/events/315200707/",
               "note": "talk: Answers You Can Question: Building a Trustworthy Self-Service Analytics Agent"
+            },
+            {
+              "url": "https://medium.com/manychat-engineering/answers-you-can-question-how-we-built-an-analytics-agent-you-can-verify-f34c1bbd6fd4",
+              "note": "blog: Answers you can question: how we built an analytics agent you can verify"
+            },
+            {
+              "url": "https://github.com/aaalexlit",
+              "note": "location (high): github profile location: Barcelona, Spain (company @manychat) https://github.com/aaalexlit"
             }
           ],
           "confidence": "Medium",
@@ -3867,7 +4236,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": "Building a trustworthy self-service analytics agent on curated metric definitions",
           "past_chapter_talks": [],
-          "notes": "title not stated"
+          "notes": "title not stated | His medium account is the blog field of github aaalexlit, whose company is manychat, and the post introduces him as a data engineer at manychat. Github gives his location as barcelona, so he may not be based in the netherlands. | location (high): github profile location: Barcelona, Spain (company @manychat) https://github.com/aaalexlit"
         }
       ],
       "notes": "hosted the PyData Amsterdam meetup of 2026-06-25"
@@ -4474,6 +4843,11 @@
               "type": "github",
               "url": "https://github.com/daanalytics",
               "source": "github user search, profile names Daanalytics"
+            },
+            {
+              "type": "website",
+              "url": "https://www.daanalytics.nl/",
+              "source": "blog field of github.com/daanalytics; the feed credits Daan Bakboord and covers the Dutch Snowflake User Group"
             }
           ],
           "meetup_fit": {
@@ -4482,7 +4856,8 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "conference_or_meetup_agenda"
+            "conference_or_meetup_agenda",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -4502,6 +4877,78 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "DaAnalytics blog",
+              "title": "Same table, different revenue",
+              "date": "2026-11-03",
+              "url": "https://www.daanalytics.nl/apache-ossie-semantic-layer/",
+              "content_id": "daan-bakboord-same-table-different-revenue",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Uses a demo to show two tools returning different revenue from one orders table, and how a semantic view settles it.",
+              "topics": [
+                "semantic layer",
+                "data modeling"
+              ],
+              "suggested_talk_angle": "Same table, different revenue: why metric definitions belong in a semantic layer",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "DaAnalytics blog",
+              "title": "Context Before Agents: What Snowflake’s Semantic Layer Means in Practice",
+              "date": "2026-09-02",
+              "url": "https://www.daanalytics.nl/context-before-agents-what-snowflakes-semantic-layer-means-in-practice/",
+              "content_id": "daan-bakboord-context-before-agents-what-snowflake-s-s",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that governed business context, not the agents themselves, decides whether AI analytics can be trusted.",
+              "topics": [
+                "semantic layer",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "Context before agents: what a semantic layer has to hold before AI can answer questions",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "DaAnalytics blog",
+              "title": "From prompt to dashboard, without leaving Snowflake",
+              "date": "2026-12-02",
+              "url": "https://www.daanalytics.nl/snowflake-dashboards-cortex-code-semantic-layer/",
+              "content_id": "daan-bakboord-from-prompt-to-dashboard-without-leaving",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Builds a retail dashboard from prompts with Snowflake Dashboards and Cortex Code, and checks the totals against reference SQL.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "How far a prompt gets you in building a dashboard, and what still needs checking by hand",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "DaAnalytics blog",
+              "title": "From Ticket to Deployment with Snowflake Cortex Code and MCP",
+              "date": "2026-12-07",
+              "url": "https://www.daanalytics.nl/snowflake-cortex-code-mcp/",
+              "content_id": "daan-bakboord-from-ticket-to-deployment-with-snowflake",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Connects Snowflake Cortex Code to Jira and other tools through MCP to go from a ticket to reviewed SQL.",
+              "topics": [
+                "developer workflow",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "From ticket to reviewed SQL: wiring an AI coding agent into the data team's tools",
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -4513,6 +4960,22 @@
             {
               "url": "https://linkedin.com/in/daanbakboord",
               "note": "linkedin profile linked from github.com/daanalytics social accounts"
+            },
+            {
+              "url": "https://www.daanalytics.nl/apache-ossie-semantic-layer/",
+              "note": "blog: Same table, different revenue"
+            },
+            {
+              "url": "https://www.daanalytics.nl/context-before-agents-what-snowflakes-semantic-layer-means-in-practice/",
+              "note": "blog: Context Before Agents: What Snowflake’s Semantic Layer Means in Practice"
+            },
+            {
+              "url": "https://www.daanalytics.nl/snowflake-dashboards-cortex-code-semantic-layer/",
+              "note": "blog: From prompt to dashboard, without leaving Snowflake"
+            },
+            {
+              "url": "https://www.daanalytics.nl/snowflake-cortex-code-mcp/",
+              "note": "blog: From Ticket to Deployment with Snowflake Cortex Code and MCP"
             }
           ],
           "confidence": "Medium",
@@ -4520,7 +4983,7 @@
           "priority_tier": "connector",
           "suggested_talk_angle": "Co-host or cross-promote a joint Snowflake x dbt evening",
           "past_chapter_talks": [],
-          "notes": null
+          "notes": "DaAnalytics blog, linked from his github profile and credited to Daan Bakboord, posting several times a month about Snowflake, semantics and the Dutch Snowflake User Group he leads. dbt appears only in passing, so a talk would lean on semantic layers rather than dbt itself."
         }
       ],
       "notes": null
@@ -4636,6 +5099,16 @@
               "type": "meetup",
               "url": "https://www.meetup.com/members/72048502/",
               "source": "https://www.meetup.com/events/314658808/ (host or RSVP)"
+            },
+            {
+              "type": "github",
+              "url": "https://github.com/dumkydewilde",
+              "source": "github profile with his name and company MotherDuck"
+            },
+            {
+              "type": "website",
+              "url": "https://www.dumky.net/",
+              "source": "blog field of github.com/dumkydewilde; the site's bio names MotherDuck"
             }
           ],
           "meetup_fit": {
@@ -4645,7 +5118,9 @@
           "lead_type": "proven_speaker",
           "sourced_via": [
             "conference_or_meetup_agenda",
-            "company_blog_scan"
+            "company_blog_scan",
+            "linkedin_search",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -4684,6 +5159,96 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Jev from TypeSafe AI is a totally new type of AI model that changes the way you approach asking questions about a text",
+              "date": "2026-09-22",
+              "url": "https://www.linkedin.com/posts/dumkydewilde_jev-from-typesafe-ai-is-a-totally-new-type-activity-7508081070538440704-hgZ-",
+              "content_id": "dumky-de-wilde-jev-from-typesafe-ai-is-a-totally-new-ty",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "He shows a typed text model that classifies and extracts fields from free text, run with sql inside MotherDuck.",
+              "topics": [
+                "genai & llm",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": "classifying and extracting fields from free text inside the warehouse, next to dbt models",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Microbatch: how to supercharge dbt-duckdb with the right incremental model",
+              "date": "2026-02-02",
+              "url": "https://www.dumky.net/posts/microbatch-how-to-supercharge-dbt-duckdb-with-the-right-incremental-model/",
+              "content_id": "dumky-de-wilde-microbatch-how-to-supercharge-dbt-duckdb",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Shows when to use dbt's microbatch incremental strategy for large time-based tables on DuckDB.",
+              "topics": [
+                "dbt product features",
+                "performance & scale"
+              ],
+              "suggested_talk_angle": "Microbatch incrementals in dbt-duckdb: when they beat merge, and how to set them up",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Beyond Tables and Views: Building a Custom dbt Materialization to Deploy Streamlit Apps on Snowflake",
+              "date": "2025-08-27",
+              "url": "https://www.dumky.net/posts/beyond-tables-and-views-building-a-custom-dbt-materialization-to-deploy-streamlit-apps-on-snowflake/",
+              "content_id": "dumky-de-wilde-beyond-tables-and-views-building-a-custo",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Walks through writing a custom dbt materialization that deploys Streamlit apps on Snowflake.",
+              "topics": [
+                "dbt best practices",
+                "data warehouse & platforms"
+              ],
+              "suggested_talk_angle": "Writing your own dbt materialization: deploying apps from a dbt project",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Optimizing Snowflake Costs with dbt Query Tags",
+              "date": "2025-07-19",
+              "url": "https://www.dumky.net/posts/optimizing-snowflake-costs-with-dbt-query-tags/",
+              "content_id": "dumky-de-wilde-optimizing-snowflake-costs-with-dbt-quer",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Shows how to tag dbt queries so Snowflake spend can be traced back to models.",
+              "topics": [
+                "performance & scale",
+                "dbt best practices"
+              ],
+              "suggested_talk_angle": "Tracing warehouse cost to dbt models with query tags",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Unit Testing dbt Macros: A workaround for dbt's unit testing limitations",
+              "date": "2025-03-10",
+              "url": "https://www.dumky.net/posts/unit-testing-dbt-macros-a-workaround-for-dbts-unit-testing-limitations/",
+              "content_id": "dumky-de-wilde-unit-testing-dbt-macros-a-workaround-for",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Shows a workaround for unit testing dbt macros, which dbt's built-in unit tests do not cover.",
+              "topics": [
+                "data quality & testing",
+                "dbt product features"
+              ],
+              "suggested_talk_angle": "Testing the macros that dbt unit tests can't reach",
+              "url_precision": "direct",
+              "confidence": "high"
             }
           ],
           "attendee_signal": null,
@@ -4699,6 +5264,26 @@
             {
               "url": "https://www.linkedin.com/in/dumkydewilde/",
               "note": "linkedin profile linked from https://xebia.com/blog/test-driven-development-tdd-with-dbt/ (name match)"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/dumkydewilde_jev-from-typesafe-ai-is-a-totally-new-type-activity-7508081070538440704-hgZ-",
+              "note": "linkedin_post: Jev from TypeSafe AI is a totally new type of AI model that changes the way you approach asking questions about a text"
+            },
+            {
+              "url": "https://www.dumky.net/posts/microbatch-how-to-supercharge-dbt-duckdb-with-the-right-incremental-model/",
+              "note": "blog: Microbatch: how to supercharge dbt-duckdb with the right incremental model"
+            },
+            {
+              "url": "https://www.dumky.net/posts/beyond-tables-and-views-building-a-custom-dbt-materialization-to-deploy-streamlit-apps-on-snowflake/",
+              "note": "blog: Beyond Tables and Views: Building a Custom dbt Materialization to Deploy Streamlit Apps on Snowflake"
+            },
+            {
+              "url": "https://www.dumky.net/posts/optimizing-snowflake-costs-with-dbt-query-tags/",
+              "note": "blog: Optimizing Snowflake Costs with dbt Query Tags"
+            },
+            {
+              "url": "https://www.dumky.net/posts/unit-testing-dbt-macros-a-workaround-for-dbts-unit-testing-limitations/",
+              "note": "blog: Unit Testing dbt Macros: A workaround for dbt's unit testing limitations"
             }
           ],
           "confidence": "High",
@@ -4715,7 +5300,7 @@
               ]
             }
           ],
-          "notes": "past chapter speaker (2026); wrote the TDD post while at Xebia"
+          "notes": "past chapter speaker (2026); wrote the TDD post while at Xebia | he works at motherduck, so many posts demo his employer's product; result summaries also credit him with the dbt-duckdb microbatch deep dive, but no post url for it came up. | Personal blog at dumky.net, linked from his github profile, with many dbt and DuckDB posts since 2024. The site's bio names him as a developer and agent experience engineer at MotherDuck, matching the record."
         },
         {
           "id": "leonardo-vida",
@@ -4819,6 +5404,16 @@
               "type": "meetup",
               "url": "https://www.meetup.com/members/256044887/",
               "source": "only member named Lasse Benninga among hosts and RSVPs of this city's meetup events"
+            },
+            {
+              "type": "website",
+              "url": "https://lasse.be/",
+              "source": "linked from labenniconsulting.nl, the blog field of github.com/lassebenni; about page names him"
+            },
+            {
+              "type": "medium",
+              "url": "https://medium.com/@lassebenninga",
+              "source": "linked from the about page of lasse.be"
             }
           ],
           "meetup_fit": {
@@ -4827,7 +5422,8 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "company_blog_scan"
+            "company_blog_scan",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -4848,6 +5444,42 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Automatically fix Github Actions failures with Copilot coding agent [GitHub Copilot Pro]",
+              "date": "2025-08-18",
+              "url": "https://lasse.be/posts/copilot-auto-issues/",
+              "content_id": "lasse-benninga-automatically-fix-github-actions-failure",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how to have failed GitHub Actions runs open an issue that Copilot's coding agent then tries to fix.",
+              "topics": [
+                "orchestration & ci/cd",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "Letting an AI agent pick up failed dbt CI runs: setup, limits and risks",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "A short list of invaluable tools for the (independent) data/IT consultant",
+              "date": "2025-12-19",
+              "url": "https://lasse.be/posts/consultant-tools/",
+              "content_id": "lasse-benninga-a-short-list-of-invaluable-tools-for-the",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Lists the tools he uses to build a knowledge base of a client's data setup before advising on a migration.",
+              "topics": [
+                "career development",
+                "developer workflow"
+              ],
+              "suggested_talk_angle": "Onboarding onto a client's data platform fast: the consultant's context toolkit",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -4855,6 +5487,14 @@
             {
               "url": "https://xebia.com/blog/10-tips-for-migrating-from-sas-vyja-to-snowflake-and-dbt/",
               "note": "blog: 10 tips for migrating from SAS Viya to Snowflake + dbt"
+            },
+            {
+              "url": "https://lasse.be/posts/copilot-auto-issues/",
+              "note": "blog: Automatically fix Github Actions failures with Copilot coding agent [GitHub Copilot Pro]"
+            },
+            {
+              "url": "https://lasse.be/posts/consultant-tools/",
+              "note": "blog: A short list of invaluable tools for the (independent) data/IT consultant"
             }
           ],
           "confidence": "Medium",
@@ -4871,7 +5511,7 @@
               ]
             }
           ],
-          "notes": "past chapter speaker (2025)"
+          "notes": "past chapter speaker (2025) | Personal blog lasse.be, mirrored on Medium, linked from his consulting site and github profile; the about page says he is a data and analytics engineer in the Netherlands and co-author of Fundamentals of Analytics Engineering. His SAS Viya to Snowflake and dbt post is the same article as the Xebia post already on file, so it is not re-recorded."
         }
       ],
       "notes": null
@@ -5620,23 +6260,35 @@
           "name": "Valery Calderón Briz",
           "pronouns": null,
           "title": null,
-          "city": null,
-          "based_in_region": null,
+          "city": "Madrid, Spain",
+          "based_in_region": false,
           "level": "working",
           "linkedin_urls": [
             "https://www.linkedin.com/in/valerybriz/"
           ],
           "has_linkedin": true,
           "linkedin_confidence": "medium",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "devto",
+              "url": "https://dev.to/valerybriz",
+              "source": "web search; same handle as her linkedin on file, and the dev.to and github bios name pyladies (her recorded talk was at pyladies amsterdam)"
+            },
+            {
+              "type": "github",
+              "url": "https://github.com/valerybriz",
+              "source": "linked from dev.to valerybriz; bio 'Sr. Data engineer, Python Guatemala Co-founder, Pyladies Madrid Co-organizer'"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "medium",
-            "attendee_potential": "medium"
+            "attendee_potential": "low"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
             "conference_or_meetup_agenda",
-            "women_in_data_community"
+            "women_in_data_community",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -5668,6 +6320,10 @@
             {
               "url": "https://www.linkedin.com/in/valerybriz/",
               "note": "linkedin profile linked from https://www.meetup.com/pyladiesams/events/311303956/"
+            },
+            {
+              "url": "https://github.com/valerybriz",
+              "note": "location (high): github profile location: Madrid, Spain; bio names PyLadies Madrid https://github.com/valerybriz"
             }
           ],
           "confidence": "Medium",
@@ -5675,7 +6331,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": "Lightweight analytics at scale with DuckDB, and where dbt fits",
           "past_chapter_talks": [],
-          "notes": null
+          "notes": "Her dev.to account shares the handle of her linkedin on file and its bio names pyladies, but her latest post is from june 2023, so nothing qualifies. Github and dev.to both give madrid as her location. | location (high): github profile location: Madrid, Spain; bio names PyLadies Madrid https://github.com/valerybriz"
         },
         {
           "id": "jessica-eggen",
@@ -6353,22 +7009,34 @@
           "name": "Marjolein Opsteegh",
           "pronouns": null,
           "title": "Microsoft Data Platform MVP, Power BI consultant",
-          "city": null,
-          "based_in_region": null,
+          "city": "Papendrecht",
+          "based_in_region": true,
           "level": "working",
           "linkedin_urls": [
             "https://www.linkedin.com/in/marjoleinopsteegh/"
           ],
           "has_linkedin": true,
           "linkedin_confidence": "medium",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "sessionize",
+              "url": "https://sessionize.com/Marjolein-Opsteegh",
+              "source": "web search; links her linkedin on file"
+            },
+            {
+              "type": "website",
+              "url": "https://www.youtube.com/@marjoleinopsteegh",
+              "source": "youtube channel linked from her sessionize page"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "medium",
             "attendee_potential": "medium"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "women_in_data_community"
+            "women_in_data_community",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -6388,6 +7056,41 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "YouTube (@marjoleinopsteegh)",
+              "title": "Re-design and update your dashboard together with Claude",
+              "date": "2026-11-05",
+              "url": "https://www.youtube.com/watch?v=bIjfi0ZVu14",
+              "content_id": "marjolein-opsteegh-re-design-and-update-your-dashboard-toge",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how she redesigns and updates a Power BI dashboard with an ai assistant.",
+              "topics": [
+                "business intelligence",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "using ai to redesign dashboards on top of dbt models",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "blog",
+              "event": "YouTube (@marjoleinopsteegh)",
+              "title": "Designing intuitive designs",
+              "date": "2026-01-28",
+              "url": "https://www.youtube.com/watch?v=nj9D8ptzY3E",
+              "content_id": "marjolein-opsteegh-designing-intuitive-designs",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows design principles for making Power BI reports easy to read.",
+              "topics": [
+                "business intelligence"
+              ],
+              "suggested_talk_angle": "the last mile: dashboard design that gets dbt models used",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -6399,6 +7102,18 @@
             {
               "url": "https://www.linkedin.com/in/marjoleinopsteegh/",
               "note": "linkedin profile linked from https://www.meetup.com/dutch-women-in-tech/events/311120452/"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=bIjfi0ZVu14",
+              "note": "blog: Re-design and update your dashboard together with Claude"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=nj9D8ptzY3E",
+              "note": "blog: Designing intuitive designs"
+            },
+            {
+              "url": "https://sessionize.com/Marjolein-Opsteegh",
+              "note": "location (high): sessionize speaker page states Papendrecht and links ilionx https://sessionize.com/Marjolein-Opsteegh"
             }
           ],
           "confidence": "High",
@@ -6406,7 +7121,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": "Designing BI dashboards people actually use, on top of dbt models",
           "past_chapter_talks": [],
-          "notes": "Employer not stated on the event page; speaks regularly on Power BI design."
+          "notes": "Employer not stated on the event page; speaks regularly on Power BI design. | Her sessionize page links her linkedin on file and her youtube channel (youtube.com/@marjoleinopsteegh), where she posts Power BI tutorials about monthly; she has no written blog that could be found. Her sessionize page states papendrecht and links ilionx as her company. | location (high): sessionize speaker page states Papendrecht and links ilionx https://sessionize.com/Marjolein-Opsteegh"
         },
         {
           "id": "felicity-fan",
@@ -6727,22 +7442,34 @@
           "name": "Femke Cornelissen",
           "pronouns": null,
           "title": "Organiser, Dutch Women in Tech",
-          "city": null,
-          "based_in_region": null,
+          "city": "Gorinchem",
+          "based_in_region": true,
           "level": "working",
           "linkedin_urls": [
             "https://www.linkedin.com/in/femcornelissen/"
           ],
           "has_linkedin": true,
           "linkedin_confidence": "medium",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://femkecornelissen.com",
+              "source": "blog field of github FemkeCornelissen; site author description says community manager #DutchWomeninTech and Chief Copilot at Wortell"
+            },
+            {
+              "type": "github",
+              "url": "https://github.com/FemkeCornelissen",
+              "source": "github full-name search; blog field is femkecornelissen.com"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "medium",
             "attendee_potential": "medium"
           },
-          "lead_type": "no_public_content",
+          "lead_type": "emerging_voice",
           "sourced_via": [
-            "women_in_data_community"
+            "women_in_data_community",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -6762,6 +7489,78 @@
               "suggested_talk_angle": null,
               "url_precision": "overview_page",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Microsoft IQ, Layer by Layer: Why Context Is the New Competitive Advantage",
+              "date": "2026-12-19",
+              "url": "https://femkecornelissen.com/2026/12/19/microsoft-iq-enterprise-intelligence-architecture/",
+              "content_id": "femke-cornelissen-microsoft-iq-layer-by-layer-why-context",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Argues that Microsoft IQ is an architecture choice that gives every agent one shared understanding of the business, explained layer by layer across Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
+              "topics": [
+                "genai & llm",
+                "semantic layer"
+              ],
+              "suggested_talk_angle": "why ai agents need one shared business definition, and where that context should live",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Your Teams Transcript Is Not a Notebook. It Is a Data Asset.",
+              "date": "2026-09-22",
+              "url": "https://femkecornelissen.com/2026/09/22/your-teams-transcript-is-not-a-notebook-it-is-a-data-asset/",
+              "content_id": "femke-cornelissen-your-teams-transcript-is-not-a-notebook",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Argues that meeting transcripts are stored company data with governance consequences, not private notes people can ask to keep off the record.",
+              "topics": [
+                "data governance",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "treating ai-generated meeting data as governed company data",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "From Token Maxing to Token Minimising",
+              "date": "2026-11-03",
+              "url": "https://femkecornelissen.com/2026/11/03/from-token-maxing-to-token-minimising/",
+              "content_id": "femke-cornelissen-from-token-maxing-to-token-minimising",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Argues that organisations get most value from ai by redesigning workflows to need fewer tokens, rather than measuring success by usage.",
+              "topics": [
+                "genai & llm",
+                "industry trends"
+              ],
+              "suggested_talk_angle": "designing ai workflows for cost: workflows first, agents second",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "AI now has a meter attached to it. Here’s how to see what Copilot Cowork actually costs.",
+              "date": "2026-09-29",
+              "url": "https://femkecornelissen.com/2026/09/29/ai-now-has-a-meter-attached-to-it-heres-how-to-see-what-copilot-cowork-actually-costs/",
+              "content_id": "femke-cornelissen-ai-now-has-a-meter-attached-to-it-here-s",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how to read the credit consumption of Copilot Cowork tasks and argues that ai work is becoming measurable consumption.",
+              "topics": [
+                "genai & llm",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": "measuring what ai work costs before it reaches the bill",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -6773,6 +7572,26 @@
             {
               "url": "https://www.linkedin.com/in/femcornelissen/",
               "note": "linkedin search result: Femke Cornelissen - Wortell (snippet: founder of Dutch Women in Tech)"
+            },
+            {
+              "url": "https://femkecornelissen.com/2026/12/19/microsoft-iq-enterprise-intelligence-architecture/",
+              "note": "blog: Microsoft IQ, Layer by Layer: Why Context Is the New Competitive Advantage"
+            },
+            {
+              "url": "https://femkecornelissen.com/2026/09/22/your-teams-transcript-is-not-a-notebook-it-is-a-data-asset/",
+              "note": "blog: Your Teams Transcript Is Not a Notebook. It Is a Data Asset."
+            },
+            {
+              "url": "https://femkecornelissen.com/2026/11/03/from-token-maxing-to-token-minimising/",
+              "note": "blog: From Token Maxing to Token Minimising"
+            },
+            {
+              "url": "https://femkecornelissen.com/2026/09/29/ai-now-has-a-meter-attached-to-it-heres-how-to-see-what-copilot-cowork-actually-costs/",
+              "note": "blog: AI now has a meter attached to it. Here’s how to see what Copilot Cowork actually costs."
+            },
+            {
+              "url": "https://github.com/FemkeCornelissen",
+              "note": "location (high): github profile location: Gorinchem https://github.com/FemkeCornelissen"
             }
           ],
           "confidence": "High",
@@ -6780,7 +7599,7 @@
           "priority_tier": "connector",
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
-          "notes": null
+          "notes": "Her wordpress blog femkecornelissen.com is the blog field of the github account under her name, and its author description names her as community manager of Dutch Women in Tech, the recorded role. She writes several times a month on Microsoft Copilot and ai at work, not on dbt; she would suit an ai or governance angle rather than a dbt talk. | location (high): github profile location: Gorinchem https://github.com/FemkeCornelissen"
         },
         {
           "id": "iris-van-trooijen",
@@ -7270,7 +8089,199 @@
       "stack_signals": [],
       "job_postings": [],
       "other_evidence": [],
-      "people": [],
+      "people": [
+        {
+          "id": "stan-verwer",
+          "name": "Stan Verwer",
+          "pronouns": null,
+          "title": null,
+          "city": "Amsterdam",
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "chapter_meetup_history"
+          ],
+          "mentions_dbt": null,
+          "speaker_evidence": [],
+          "attendee_signal": null,
+          "evidence": [],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [
+            {
+              "date": "2026-10-13",
+              "talk_title": "A data platform that fits in a git repo",
+              "topics": [
+                "modern data stack",
+                "tools & ecosystem",
+                "orchestration & ci/cd"
+              ]
+            }
+          ],
+          "notes": null
+        },
+        {
+          "id": "abhisek-sahu",
+          "name": "Abhisek Sahu",
+          "pronouns": null,
+          "title": "Senior Data, Cloud & AI Engineer",
+          "city": "Amsterdam",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "substack",
+              "url": "https://amsterdamdataletter.substack.com/about",
+              "source": "his own newsletter's about page, which names him and states Amsterdam"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "high"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "newsletter",
+              "event": "Substack: The Amsterdam Data Letter",
+              "title": "10 dbt Projects Every Data Engineer Should Build",
+              "date": "2026-12-26",
+              "url": "https://amsterdamdataletter.substack.com/p/10-dbt-projects-every-data-engineer",
+              "content_id": "abhisek-sahu-10-dbt-projects-every-data-engineer-shou",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Lays out ten dbt projects on one Snowflake dataset, from a basic elt pipeline to tests, incremental loads, snapshots and ci/cd, with his own design advice such as deciding the grain before writing sql.",
+              "topics": [
+                "dbt fundamentals",
+                "dbt best practices",
+                "career development"
+              ],
+              "suggested_talk_angle": "How to learn dbt by building, in ten steps.",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://amsterdamdataletter.substack.com/p/10-dbt-projects-every-data-engineer",
+              "note": "newsletter: 10 dbt Projects Every Data Engineer Should Build"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "A learning path for dbt: ten projects from one raw table to a tested pipeline with ci/cd.",
+          "past_chapter_talks": [],
+          "notes": "found through a web search for Amsterdam data newsletters. runs The Amsterdam Data Letter on substack; the about page says he is based in Amsterdam and has a large linkedin following. most posts are career roadmaps and listicles, which do not count; the dbt projects post is his own guidance. no employer named. treat as a reach-and-promotion contact more than a practitioner case study."
+        },
+        {
+          "id": "borys-generalov",
+          "name": "Borys Generalov",
+          "pronouns": null,
+          "title": "Software engineer",
+          "city": "Amsterdam",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "devto",
+              "url": "https://dev.to/bgener",
+              "source": "dev.to profile, location Amsterdam, found through the dbt tag"
+            },
+            {
+              "type": "website",
+              "url": "https://blog.bgener.nl",
+              "source": "website field on his dev.to profile; same posts and byline"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "high"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "dev.to",
+              "title": "SQLMesh for dbt users: the migration path, not just the feature list",
+              "date": "2026-05-14",
+              "url": "https://dev.to/bgener/sqlmesh-for-dbt-users-the-migration-path-not-just-the-feature-list-1jn3",
+              "content_id": "borys-generalov-sqlmesh-for-dbt-users-the-migration-path",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that SQLMesh's parsing of sql improves on dbt's templating, giving change previews, column-level lineage and cheap dev environments, and sets out a practical path to migrate a dbt project.",
+              "topics": [
+                "tools & ecosystem",
+                "dbt migration & adoption"
+              ],
+              "suggested_talk_angle": "dbt vs SQLMesh from someone who migrated.",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog",
+              "title": "Build a Self-Healing Modern Data Pipeline",
+              "date": "2026-04-19",
+              "url": "https://blog.bgener.nl/blog/self-healing-data-pipeline-dbt-airflow-ai/",
+              "content_id": "borys-generalov-build-a-self-healing-modern-data-pipelin",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Shows layered automatic repair for infrastructure, orchestration and dbt failures, with an ai agent opening draft pull requests for a human to review.",
+              "topics": [
+                "orchestration & ci/cd",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "Letting an agent propose fixes to failing dbt runs, safely.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://dev.to/bgener/sqlmesh-for-dbt-users-the-migration-path-not-just-the-feature-list-1jn3",
+              "note": "blog: SQLMesh for dbt users: the migration path, not just the feature list"
+            },
+            {
+              "url": "https://blog.bgener.nl/blog/self-healing-data-pipeline-dbt-airflow-ai/",
+              "note": "blog: Build a Self-Healing Modern Data Pipeline"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "SQLMesh for dbt users: what moving actually takes, and what a self-healing pipeline looks like.",
+          "past_chapter_talks": [],
+          "notes": "found through the dev.to dbt tag, then his dev.to profile (location: Amsterdam). describes himself as a software engineer writing about cloud data, ai, .net and developer experience; no employer stated. a mixed writer, so only two of his posts are data posts."
+        }
+      ],
       "notes": "employer of a past Netherlands dbt Meetup speaker"
     },
     {
@@ -7529,6 +8540,152 @@
             }
           ],
           "notes": null
+        },
+        {
+          "id": "tamara-de-heij",
+          "name": "Tamara de Heij",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://i-spark.nl/author/tamara/",
+              "source": "i-spark author page, linked from her post bylines"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "i-spark blog",
+              "title": "Waarom leveren je dbt-modellen in verschillende omgevingen uiteenlopende cijfers op?",
+              "date": "2026-10-29",
+              "url": "https://i-spark.nl/blog/waarom-leveren-je-dbt-modellen-in-verschillende-omgevingen-uiteenlopende-cijfers-op/",
+              "content_id": "tamara-de-heij-waarom-leveren-je-dbt-modellen-in-versch",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Explains why dbt models give different results across environments, naming input data, code version, run timing and non-deterministic sql, with non-unique ordering in deduplication as the most common cause.",
+              "topics": [
+                "data quality & testing",
+                "dbt best practices",
+                "developer workflow"
+              ],
+              "suggested_talk_angle": "Hunting non-determinism in dbt models across environments.",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "i-spark blog",
+              "title": "Hoe je Claude Code aan dbt koppelt en hoe een correcte configuratie eruitziet",
+              "date": "2026-07-20",
+              "url": "https://i-spark.nl/blog/hoe-je-claude-code-aan-dbt-koppelt-en-hoe-een-correcte-configuratie-eruitziet/",
+              "content_id": "tamara-de-heij-hoe-je-claude-code-aan-dbt-koppelt-en-ho",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "A practical guide to connecting Claude Code to a dbt project and configuring it so it speeds up yaml, tests and model work.",
+              "topics": [
+                "genai & llm",
+                "developer workflow",
+                "dbt best practices"
+              ],
+              "suggested_talk_angle": "Setting up an AI coding assistant on a dbt project without losing control.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://i-spark.nl/blog/waarom-leveren-je-dbt-modellen-in-verschillende-omgevingen-uiteenlopende-cijfers-op/",
+              "note": "blog: Waarom leveren je dbt-modellen in verschillende omgevingen uiteenlopende cijfers op?"
+            },
+            {
+              "url": "https://i-spark.nl/blog/hoe-je-claude-code-aan-dbt-koppelt-en-hoe-een-correcte-configuratie-eruitziet/",
+              "note": "blog: Hoe je Claude Code aan dbt koppelt en hoe een correcte configuratie eruitziet"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Why the same dbt model gives different numbers in dev and prod, and how to make results deterministic.",
+          "past_chapter_talks": [],
+          "notes": "found in the i-spark blog feed (i-spark.nl/blog/feed); byline and author page on i-spark.nl. writes in dutch, several dbt posts in 2025-26. region tie is employer only: i-spark, Amsterdam, already on file."
+        },
+        {
+          "id": "elena-mateva",
+          "name": "Elena Mateva",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://i-spark.nl/author/elena/",
+              "source": "i-spark author page, linked from her post bylines"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "i-spark blog",
+              "title": "Claude Code en Power BI instellen: wat deze koppeling mogelijk maakt en hoe je deze correct instelt",
+              "date": "2026-07-27",
+              "url": "https://i-spark.nl/blog/claude-code-en-power-bi-instellen-wat-deze-koppeling-mogelijk-maakt-en-hoe-je-deze-correct-instelt/",
+              "content_id": "elena-mateva-claude-code-en-power-bi-instellen-wat-de",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "A practical guide to connecting Claude Code to Power BI, covering what the connection makes possible and how to configure it correctly.",
+              "topics": [
+                "genai & llm",
+                "business intelligence"
+              ],
+              "suggested_talk_angle": "AI assistants on the BI layer: setup and limits.",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://i-spark.nl/blog/claude-code-en-power-bi-instellen-wat-deze-koppeling-mogelijk-maakt-en-hoe-je-deze-correct-instelt/",
+              "note": "blog: Claude Code en Power BI instellen: wat deze koppeling mogelijk maakt en hoe je deze correct instelt"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Connecting an AI assistant to Power BI on top of a dbt-built model: what it can and cannot do.",
+          "past_chapter_talks": [],
+          "notes": "found in the i-spark blog feed; byline on the posts. also edits i-spark's monthly 'let's debrief: data & ai' newsletter, which is curation and not counted as evidence. region tie is employer only: i-spark, Amsterdam, already on file. only one substantive post found."
         }
       ],
       "notes": "employer of a past Netherlands dbt Meetup speaker"
@@ -8026,6 +9183,15 @@
                 "data warehouse & platforms",
                 "modern data stack"
               ]
+            },
+            {
+              "date": "2026-10-13",
+              "talk_title": "A data platform that fits in a git repo",
+              "topics": [
+                "modern data stack",
+                "tools & ecosystem",
+                "orchestration & ci/cd"
+              ]
             }
           ],
           "notes": "location (medium): spoke in person at the chapter meetup in Amsterdam, 2024-11-21; Schiphol is in the Netherlands https://www.meetup.com/amsterdam-dbt-meetup/events/304285910/"
@@ -8061,22 +9227,139 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "medium",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "substack",
+              "url": "https://mikkeldengsoe.substack.com/",
+              "source": "web search; posts are bylined Mikkel Dengsøe and name Synq as the company he started"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
             "attendee_potential": "medium"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "linkedin_search",
+            "newsletter_or_blog"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Measuring data quality: bringing theory into practice",
+              "date": "2024-01-17",
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "content_id": "mikkel-dengse-measuring-data-quality-bringing-theory-i",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "He argues that data teams should measure data quality with concrete metrics and dimensions, and links an article on how to act on them.",
+              "topics": [
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "turning dbt test results into a data quality score that stakeholders read",
+              "url_precision": "direct",
+              "confidence": "medium"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Inside Data",
+              "title": "Using AI for Data Modeling in dbt",
+              "date": "2025-07-04",
+              "url": "https://mikkeldengsoe.substack.com/p/using-ai-for-data-modeling-in-dbt",
+              "content_id": "mikkel-dengse-using-ai-for-data-modeling-in-dbt",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Tries building dbt models from raw data up to a semantic layer with Cursor and dbt's Fusion engine.",
+              "topics": [
+                "genai & llm",
+                "data modeling"
+              ],
+              "suggested_talk_angle": "How far AI coding tools get you in modelling a dbt project end to end",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Inside Data",
+              "title": "Using AI to build a robust testing framework",
+              "date": "2025-07-11",
+              "url": "https://mikkeldengsoe.substack.com/p/using-ai-to-build-a-robust-testing",
+              "content_id": "mikkel-dengse-using-ai-to-build-a-robust-testing-frame",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Adds tests and monitors to a dbt project using Cursor, Claude and dbt's MCP server.",
+              "topics": [
+                "data quality & testing",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "Using AI to decide which dbt tests a project actually needs",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Inside Data",
+              "title": "The State of Data Testing in 2024: Why We Still Have Broken Windows",
+              "date": "2024-11-18",
+              "url": "https://mikkeldengsoe.substack.com/p/the-state-of-data-testing-in-2024",
+              "content_id": "mikkel-dengse-the-state-of-data-testing-in-2024-why-we",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that most data teams still run too many low-value tests and explains why failing tests get ignored.",
+              "topics": [
+                "data quality & testing",
+                "industry trends"
+              ],
+              "suggested_talk_angle": "Broken windows in dbt testing: why teams stop reading failing tests",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Inside Data",
+              "title": "How top data teams are structured",
+              "date": "2024-07-29",
+              "url": "https://mikkeldengsoe.substack.com/p/how-top-data-teams-are-structured",
+              "content_id": "mikkel-dengse-how-top-data-teams-are-structured",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Compares the mix of insight, data engineering and machine learning roles across top data teams.",
+              "topics": [
+                "team & org design"
+              ],
+              "suggested_talk_angle": "What the role mix of top data teams says about where analytics engineers fit",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
           "attendee_signal": null,
           "evidence": [
             {
               "url": "https://www.linkedin.com/in/mikkeldengsoe/",
               "note": "linkedin search result: same person as Mikkel Dengsøe (SYNQ) in copenhagen, whose record holds this profile"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "note": "linkedin_post: Measuring data quality: bringing theory into practice"
+            },
+            {
+              "url": "https://mikkeldengsoe.substack.com/p/using-ai-for-data-modeling-in-dbt",
+              "note": "newsletter: Using AI for Data Modeling in dbt"
+            },
+            {
+              "url": "https://mikkeldengsoe.substack.com/p/using-ai-to-build-a-robust-testing",
+              "note": "newsletter: Using AI to build a robust testing framework"
+            },
+            {
+              "url": "https://mikkeldengsoe.substack.com/p/the-state-of-data-testing-in-2024",
+              "note": "newsletter: The State of Data Testing in 2024: Why We Still Have Broken Windows"
+            },
+            {
+              "url": "https://mikkeldengsoe.substack.com/p/how-top-data-teams-are-structured",
+              "note": "newsletter: How top data teams are structured"
             }
           ],
           "confidence": "High",
@@ -8092,7 +9375,7 @@
               ]
             }
           ],
-          "notes": null
+          "notes": "most indexed posts are from 2021-2023; this is the only one from 2024 onwards. | Inside Data is his own Substack, bylined Mikkel Dengsøe, and several posts refer to Synq as the company he started. It is active through 2025 with hands-on dbt and data quality posts."
         }
       ],
       "notes": "employer of a past Netherlands dbt Meetup speaker"
@@ -8956,6 +10239,278 @@
       "other_evidence": [],
       "people": [],
       "notes": "battery storage operator active in the Netherlands, Belgium, Germany and Spain; the ads are remote"
+    },
+    {
+      "id": "eraneos",
+      "name": "Eraneos",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Amsterdam"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "strong",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "jasper-stoop",
+          "name": "Jasper Stoop",
+          "pronouns": null,
+          "title": "Eraneos",
+          "city": "Amsterdam",
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "chapter_meetup_history"
+          ],
+          "mentions_dbt": null,
+          "speaker_evidence": [],
+          "attendee_signal": null,
+          "evidence": [],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [
+            {
+              "date": "2026-10-13",
+              "talk_title": "Closing the gap between business context and warehouse engineering with DIMO",
+              "topics": [
+                "data modeling",
+                "genai & llm",
+                "analytics engineering"
+              ]
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "notes": "employer of a past Netherlands dbt Meetup speaker"
+    },
+    {
+      "id": "dbt-labs-fivetran",
+      "name": "dbt Labs + Fivetran",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Amsterdam"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "strong",
+      "stack_signals": [],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "sean-mcintyre",
+          "name": "Sean McIntyre",
+          "pronouns": null,
+          "title": "Solutions Architect, dbt Labs + Fivetran",
+          "city": "Vienna, Austria",
+          "based_in_region": false,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/boxysean/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "medium",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "low"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "chapter_meetup_history"
+          ],
+          "mentions_dbt": null,
+          "speaker_evidence": [],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/in/boxysean/",
+              "note": "linkedin search result: same name and employer as the record in contacts/bratislava"
+            },
+            {
+              "url": "https://www.linkedin.com/in/boxysean/",
+              "note": "location (high): linkedin search result recorded in the bratislava file: Sean McIntyre - dbt Labs; Vienna, Austria https://www.linkedin.com/in/boxysean/"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": null,
+          "past_chapter_talks": [
+            {
+              "date": "2026-10-13",
+              "talk_title": "Congratulations! You're a context engineer",
+              "topics": [
+                "genai & llm",
+                "data governance",
+                "data engineering"
+              ]
+            }
+          ],
+          "notes": "location (high): linkedin search result recorded in the bratislava file: Sean McIntyre - dbt Labs; Vienna, Austria https://www.linkedin.com/in/boxysean/"
+        }
+      ],
+      "notes": "employer of a past Netherlands dbt Meetup speaker"
+    },
+    {
+      "id": "vinted",
+      "name": "Vinted",
+      "type": "employer",
+      "watchlist": true,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Amsterdam"
+      ],
+      "local_presence": "not_confirmed",
+      "dbt_signal": "strong",
+      "stack_signals": [
+        "dbt"
+      ],
+      "job_postings": [],
+      "other_evidence": [],
+      "people": [
+        {
+          "id": "darko-monzio-compagnoni",
+          "name": "Darko Monzio Compagnoni",
+          "pronouns": null,
+          "title": "Analytics Engineer",
+          "city": "Amsterdam",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "github",
+              "url": "https://github.com/darko-ddbm",
+              "source": "github account named for DDBM, location Amsterdam, bio 'analytics engineer'"
+            },
+            {
+              "type": "github",
+              "url": "https://github.com/DarkoMonzioCompagnoni",
+              "source": "personal github, same name, location Amsterdam, company Vinted"
+            },
+            {
+              "type": "website",
+              "url": "https://darkomonziocompagnoni.com/",
+              "source": "blog field of his personal github, which says analytics engineer @ Vinted"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "high"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "DDBM blog",
+              "title": "Notes from the 15th dbt Meetup in Amsterdam",
+              "date": "2026-04-01",
+              "url": "https://www.ddbm.com/en/blog/notes-from-the-15th-dbt-meetup-in-amsterdam",
+              "content_id": "darko-monzio-compagnoni-notes-from-the-15th-dbt-meetup-in-amster",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "A first-person recap of three meetup talks on ai agents and Claude Code automating data work, with his own view that automation frees time for judgment and what he will change as a result.",
+              "topics": [
+                "genai & llm",
+                "community",
+                "analytics engineering"
+              ],
+              "suggested_talk_angle": "What changed after adopting ai agents in a dbt workflow.",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "DDBM blog",
+              "title": "About dbt's Column-level lineage feature",
+              "date": "2024-08-29",
+              "url": "https://www.ddbm.com/en/blog/about-dbts-column-level-lineage-feature",
+              "content_id": "darko-monzio-compagnoni-about-dbt-s-column-level-lineage-feature",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Explains dbt's column-level lineage feature and what it shows that model-level lineage does not.",
+              "topics": [
+                "dbt product features",
+                "data governance"
+              ],
+              "suggested_talk_angle": "Using column-level lineage to judge the impact of a change.",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.ddbm.com/en/blog/notes-from-the-15th-dbt-meetup-in-amsterdam",
+              "note": "blog: Notes from the 15th dbt Meetup in Amsterdam"
+            },
+            {
+              "url": "https://www.ddbm.com/en/blog/about-dbts-column-level-lineage-feature",
+              "note": "blog: About dbt's Column-level lineage feature"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": true,
+          "priority_tier": "backup",
+          "suggested_talk_angle": "From marketing to analytics engineering, and what dbt's column-level lineage changes in day-to-day work.",
+          "past_chapter_talks": [],
+          "notes": "Vinted colleague: his personal GitHub (DarkoMonzioCompagnoni, updated 2026-10) says \"Analytics engineer @ Vinted\", Amsterdam. His posts below were written at DDBM, an Amsterdam consultancy; his work GitHub darko-ddbm names Nimbus Intelligence."
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ddbm",
+      "name": "DDBM",
+      "type": "consultancy",
+      "watchlist": false,
+      "excluded_from_outreach": false,
+      "cities": [
+        "Amsterdam"
+      ],
+      "local_presence": "confirmed",
+      "dbt_signal": "strong",
+      "stack_signals": [
+        "dbt",
+        "Snowflake",
+        "Sigma",
+        "Tableau",
+        "Power BI"
+      ],
+      "job_postings": [],
+      "other_evidence": [
+        {
+          "type": "blog_scanned",
+          "url": "https://www.ddbm.com/en/blog",
+          "note": "a dozen dbt posts by staff since 2023, including notes from the 15th Amsterdam dbt meetup (2026-04)"
+        }
+      ],
+      "people": [],
+      "notes": "bi and analytics engineering consultancy; blog footer gives the office at Nieuwezijds Voorburgwal 162, Amsterdam. a dozen dbt posts by staff since 2023, including a recap of the 15th Amsterdam dbt meetup. other 2024+ dbt authors (Atzmon Ben Binyamin, Jules van den Boogaard, Daan Verkerk) were not added because no page of theirs states a city."
     }
   ],
   "sources": {
@@ -9159,6 +10714,324 @@
         "url": "https://www.shelovesdata.com/events",
         "yielded": false,
         "note": "No European events listed."
+      },
+      {
+        "name": "web search restricted to linkedin.com (posts and pulse)",
+        "url": "https://www.linkedin.com/posts/",
+        "yielded": true,
+        "note": "55 people searched, 2 with an accepted post; slug rule rejected 41 post urls"
+      },
+      {
+        "name": "github users api (blog field)",
+        "url": "https://api.github.com/users/<login>",
+        "yielded": true,
+        "note": "4 profiles on file plus 2 found by login; gave dumky.net, daanalytics.nl, lasse.be (via labenniconsulting.nl) and ramonvermeulen.dev"
+      },
+      {
+        "name": "web search (name + medium/substack/blog/dev.to + employer)",
+        "url": "https://www.bing.com/",
+        "yielded": true,
+        "note": "43 searches; only one hit (Mikkel Dengsøe's Substack), the rest returned same-name strangers or company pages"
+      },
+      {
+        "name": "personal site feeds",
+        "url": "https://www.dumky.net/posts/index.xml",
+        "yielded": true,
+        "note": "hugo index.xml and ghost /blog/feed gave full post lists with dates"
+      },
+      {
+        "name": "substack feed",
+        "url": "https://mikkeldengsoe.substack.com/feed",
+        "yielded": true,
+        "note": "feed gave titles, dates and bylines in one call"
+      },
+      {
+        "name": "medium author feed",
+        "url": "https://medium.com/feed/@lassebenninga",
+        "yielded": true,
+        "note": "mirrors the personal blog, nothing new"
+      },
+      {
+        "name": "github profile blog field",
+        "url": "https://api.github.com/users/<login>",
+        "yielded": true,
+        "note": "gave Dimitar Nedev's site and Alex Litvinov's medium; two others were placeholders or a travel product"
+      },
+      {
+        "name": "github full-name user search",
+        "url": "https://api.github.com/search/users?q=fullname:\"<name>\"",
+        "yielded": true,
+        "note": "run for the 39 people without github on file; found Femke Cornelissen's blog, the rest had empty blog fields"
+      },
+      {
+        "name": "web search (one per person)",
+        "url": "n/a",
+        "yielded": true,
+        "note": "42 searches; mostly misses with off-target ghost, dev.to and substack pages; useful only for datatalks.club, sessionize and dev.to hits"
+      },
+      {
+        "name": "datatalks.club speaker pages",
+        "url": "https://datatalks.club/people/",
+        "yielded": true,
+        "note": "named employer and linked github, which led to Alex Litvinov's medium"
+      },
+      {
+        "name": "sessionize speaker pages",
+        "url": "https://sessionize.com/<name>",
+        "yielded": true,
+        "note": "links linkedin, so it settles identity; led to Marjolein Opsteegh's youtube"
+      },
+      {
+        "name": "youtube channel rss",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=<id>",
+        "yielded": true,
+        "note": "gives exact titles and dates without the page"
+      },
+      {
+        "name": "dev.to articles api",
+        "url": "https://dev.to/api/articles?username=<user>",
+        "yielded": false,
+        "note": "throttled on first call; worked after a 20 second pause, but the one account had nothing after 2023"
+      },
+      {
+        "name": "Data Engineering Weekly",
+        "url": "https://www.dataengineeringweekly.com/feed",
+        "yielded": true,
+        "note": "20 issues sep-dec 2026; only Dutch-company links were two Booking.com posts"
+      },
+      {
+        "name": "Analytics Engineering Roundup",
+        "url": "https://roundup.getdbt.com/feed",
+        "yielded": false,
+        "note": "20 issues may-oct 2026; mostly us authors and ai topics, no Dutch company or author links"
+      },
+      {
+        "name": "Booking.com data science (booking.ai)",
+        "url": "https://medium.com/feed/booking-com-data-science",
+        "yielded": false,
+        "note": "experimentation and ml posts, none on analytics engineering"
+      },
+      {
+        "name": "i-spark blog",
+        "url": "https://i-spark.nl/blog/feed",
+        "yielded": true,
+        "note": "two named authors writing on dbt and ai in dutch; monthly data & ai newsletter"
+      },
+      {
+        "name": "The Amsterdam Data Letter (substack)",
+        "url": "https://amsterdamdataletter.substack.com/api/v1/archive?sort=new&limit=12",
+        "yielded": true,
+        "note": "Amsterdam-based newsletter; one author, mostly career listicles"
+      },
+      {
+        "name": "i-spark 'let's debrief: data & ai' monthly newsletter",
+        "url": "https://i-spark.nl/blog/feed",
+        "yielded": true,
+        "note": "Dutch monthly data newsletter; curated, its editor Elena Mateva recorded for her own post"
+      },
+      {
+        "name": "dev.to tag api: dbt (pages 1-6), dataengineering (pages 1-3), analyticsengineering",
+        "url": "https://dev.to/api/articles?tag=dbt&per_page=100",
+        "yielded": true,
+        "note": "277 authors with 2024+ posts; 245 profiles read after slow retries (the users api throttles hard); one Amsterdam author"
+      },
+      {
+        "name": "GitHub user search by Dutch location",
+        "url": "https://api.github.com/search/users?q=location:Amsterdam+dbt",
+        "yielded": false,
+        "note": "~45 profiles across Amsterdam, Utrecht, Rotterdam, The Hague, Netherlands with dbt or analytics engineer; almost none link a blog with data posts"
+      },
+      {
+        "name": "medium tag feeds dbt and analytics-engineering",
+        "url": "https://medium.com/feed/tag/dbt",
+        "yielded": false,
+        "note": "only the latest ~10 posts each, no location data; no usable leads"
+      },
+      {
+        "name": "Vandebron tech blog",
+        "url": "https://blog.vandebron.tech/feed",
+        "yielded": false,
+        "note": "one 2024 dbt + lightdash post by Mats Stijlaart; his github says only 'Netherlands' and Vandebron is not on file, so not added"
+      },
+      {
+        "name": "bol techlab",
+        "url": "https://techlab.bol.com/feed",
+        "yielded": false,
+        "note": "one 2024 data engineering post by Robin van Schaik (data scientist, bol); bol not on file and no city stated, so not added"
+      },
+      {
+        "name": "DataChef blog",
+        "url": "https://datachef.co/blog/feed",
+        "yielded": false,
+        "note": "mostly ai and governance; one lineage post by Thanos Giannakopoulos with no dbt; not added"
+      },
+      {
+        "name": "Nimbus Intelligence blog",
+        "url": "https://www.nimbusintelligence.com/feed",
+        "yielded": false,
+        "note": "many 2024 trainee posts on dbt and snowflake, but the site lists offices in Milan and Madrid only, so no Dutch tie"
+      },
+      {
+        "name": "Mollie (medium: mollie-payments)",
+        "url": "https://medium.com/feed/mollie-payments",
+        "yielded": false,
+        "note": "data posts are from 2022-23 only"
+      },
+      {
+        "name": "DDBM blog",
+        "url": "https://www.ddbm.com/en/blog/rss.xml",
+        "yielded": true,
+        "note": "found via a web search for an Amsterdam dbt meetup recap"
+      },
+      {
+        "name": "web search: Amsterdam analytics engineers and dutch dbt articles",
+        "url": "web search tool (no single url)",
+        "yielded": true,
+        "note": "several queries; led to the Amsterdam Data Letter and the DDBM blog; dutch-language queries returned only dbt labs pages"
+      },
+      {
+        "name": "Albert Heijn, Ahold Delhaize, Schiphol, Otrium medium publications",
+        "url": "https://medium.com/feed/albert-heijn-tech",
+        "yielded": false,
+        "note": "no such publications found; empty feeds"
+      },
+      {
+        "name": "Datasense",
+        "url": "https://www.datasense.nl/feed",
+        "yielded": false,
+        "note": "dbt posts exist but the blog is datasense.be, a belgian firm"
+      },
+      {
+        "name": "Booking.com blog",
+        "url": "https://medium.com/feed/booking-com-data-science",
+        "yielded": true,
+        "note": "10 latest posts; experimentation and ml, nothing on analytics engineering"
+      },
+      {
+        "name": "i-spark blog",
+        "url": "https://i-spark.nl/blog/feed",
+        "yielded": true,
+        "note": "two named authors on dbt and ai, in dutch; monthly data & ai newsletter"
+      },
+      {
+        "name": "DDBM blog",
+        "url": "https://www.ddbm.com/en/blog/rss.xml",
+        "yielded": true,
+        "note": "feed plus sitemap; about a dozen dbt posts 2023-2026 by staff, city stated only for Darko Monzio Compagnoni"
+      },
+      {
+        "name": "ING blog",
+        "url": "https://medium.com/feed/ing-blog",
+        "yielded": true,
+        "note": "2026 posts on delivery pipelines and synthetic test data, nothing on analytics"
+      },
+      {
+        "name": "ABN AMRO blog",
+        "url": "https://medium.com/feed/abn-amro-developer",
+        "yielded": true,
+        "note": "posts signed by the company account only"
+      },
+      {
+        "name": "Adyen blog",
+        "url": "https://medium.com/feed/adyen",
+        "yielded": true,
+        "note": "posts signed by the company account only"
+      },
+      {
+        "name": "Miro blog",
+        "url": "https://medium.com/feed/miro-engineering",
+        "yielded": true,
+        "note": "latest post july 2024, no data posts"
+      },
+      {
+        "name": "Just Eat Takeaway blog",
+        "url": "https://medium.com/feed/justeattakeaway-tech",
+        "yielded": true,
+        "note": "ai, ios and platform posts; no data or dbt posts"
+      },
+      {
+        "name": "Catawiki blog",
+        "url": "https://medium.com/feed/catawiki-engineering",
+        "yielded": true,
+        "note": "latest post january 2024, no data posts"
+      },
+      {
+        "name": "bol blog",
+        "url": "https://techlab.bol.com/feed",
+        "yielded": true,
+        "note": "mostly podcasts; one 2024 data engineering post by Robin van Schaik, no city stated"
+      },
+      {
+        "name": "Mollie blog",
+        "url": "https://medium.com/feed/mollie-payments",
+        "yielded": true,
+        "note": "data posts only from 2022-23"
+      },
+      {
+        "name": "Vandebron blog",
+        "url": "https://blog.vandebron.tech/feed",
+        "yielded": true,
+        "note": "one feb 2024 dbt + lightdash post by Mats Stijlaart; not added, see sources"
+      },
+      {
+        "name": "DataChef blog",
+        "url": "https://datachef.co/blog/feed",
+        "yielded": true,
+        "note": "ai and governance posts; no dbt"
+      },
+      {
+        "name": "Nimbus Intelligence blog",
+        "url": "https://www.nimbusintelligence.com/feed",
+        "yielded": true,
+        "note": "2024 trainee posts on dbt and snowflake; site lists only Milan and Madrid offices"
+      },
+      {
+        "name": "Xebia blog",
+        "url": "https://xebia.com/blog/feed/",
+        "yielded": true,
+        "note": "feed is comments only and the wordpress api is blocked; Xebia already has 22 people on file, so not pursued"
+      },
+      {
+        "name": "Xomnia blog",
+        "url": "https://www.xomnia.com/blog/",
+        "yielded": true,
+        "note": "403 to automated fetches"
+      },
+      {
+        "name": "TicketSwap blog",
+        "url": "https://www.ticketswap.com/blog",
+        "yielded": true,
+        "note": "403 to automated fetches"
+      },
+      {
+        "name": "Coolblue blog",
+        "url": "https://www.coolblue.nl/en/techblog",
+        "yielded": true,
+        "note": "403; devblog.coolblue.nl has no feed"
+      },
+      {
+        "name": "Albert Heijn / Ahold Delhaize blog",
+        "url": "https://medium.com/feed/albert-heijn-tech",
+        "yielded": true,
+        "note": "no publication found; web search only turned up job posts"
+      },
+      {
+        "name": "Rockfeather blog",
+        "url": "https://www.rockfeather.com/feed",
+        "yielded": true,
+        "note": "webinar promotions only"
+      },
+      {
+        "name": "Dataworkz blog",
+        "url": "https://www.dataworkz.nl/feed",
+        "yielded": true,
+        "note": "one 2025 data post (mcp servers, Bert Wassink); not on file and no city stated"
+      },
+      {
+        "name": "TomTom blog",
+        "url": "https://engineering.tomtom.com/feed.xml",
+        "yielded": true,
+        "note": "no data posts since 2024"
       }
     ]
   },
@@ -9730,6 +11603,49 @@
           "topics": [
             "dbt migration & adoption",
             "data modeling"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NL dbt meetup: 17th Edition",
+      "date": "2026-10-13",
+      "venue": "Eraneos Amsterdam, De Passage 126-136, Amsterdam",
+      "url": "https://www.meetup.com/amsterdam-dbt-meetup/events/316469676/",
+      "organisers": [
+        "Thomas in't Veld",
+        "Hassan Dibani"
+      ],
+      "attendees": 72,
+      "talks": [
+        {
+          "speaker": "Jasper Stoop",
+          "company": "Eraneos",
+          "title": "Closing the gap between business context and warehouse engineering with DIMO",
+          "topics": [
+            "data modeling",
+            "genai & llm",
+            "analytics engineering"
+          ]
+        },
+        {
+          "speaker": "Sean McIntyre",
+          "company": "Solutions Architect, dbt Labs + Fivetran",
+          "title": "Congratulations! You're a context engineer",
+          "topics": [
+            "genai & llm",
+            "data governance",
+            "data engineering"
+          ]
+        },
+        {
+          "speaker": "Eva van Kalmthout & Stan Verwer",
+          "company": null,
+          "title": "A data platform that fits in a git repo",
+          "topics": [
+            "modern data stack",
+            "tools & ecosystem",
+            "orchestration & ci/cd"
           ]
         }
       ]
