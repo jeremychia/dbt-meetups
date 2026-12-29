@@ -38,7 +38,7 @@ def companies_block(d):
         lines += [source_line(x) for x in checked] + ["", "</details>", ""]
     return "\n".join(lines).rstrip()
 
-for doc in sorted(glob.glob("*/SEARCH_METHOD.md")):
+for doc in sorted(glob.glob("contacts/*/SEARCH_METHOD.md")):
     text = open(doc).read()
     if START not in text and CO_START not in text:
         continue

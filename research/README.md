@@ -381,7 +381,7 @@ companies and dbt roles, people who have moved, and any topic trends.
 
 ### Sources that worked
 
-- **Meetup's `gql2` endpoint** answers a plain `curl` POST. It returns past events with full descriptions, whether each event was in person, the venue, and the hosts and RSVPs with their profile city. `groupSearch` with a latitude and longitude lists a city's data groups in one call.
+- **Meetup's `gql2` endpoint** answers a `curl` POST that sends the header `apollographql-client-name: nextjs-web`. Without it, Meetup returns an empty 403. The scripts send it through [meetup_gql.py](meetup_gql.py). It returns past events with full descriptions, whether each event was in person, the venue, and the hosts and RSVPs with their profile city. `groupSearch` with a latitude and longitude lists a city's data groups in one call.
 - **LinkedIn search results** show a person's location next to their name and employer. No other source does this as reliably. They also confirm a profile URL and current role without logging in.
 - **GitHub profiles** have a location field. The unauthenticated API allows about 60 calls an hour, shared by every parallel run. The HTML profile page still shows the location after that.
 - **Sessionize speaker pages** often state a city.

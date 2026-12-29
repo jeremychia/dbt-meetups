@@ -9,21 +9,21 @@ This file holds what is specific to Berlin. The method, scoring rules, schema an
 - **Reference file:** this file's `metadata.field_definitions` is the reference copy for every city ([§4](../../research/README.md#4-shared-schema-version-3)).
 
 <!-- at-a-glance:start -->
-**At a glance** (version 8, 2026-10-01)
+**At a glance** (version 11, 2026-12-28)
 
 | | Count |
 |---|---|
-| Companies | 168 |
-| People | 165 |
-| Tier 1 leads | 11 |
-| First-time speakers (publish, no talk yet) | 16 |
-| Proven speakers | 132 |
-| Spoke at this chapter before | 10 |
-| Based in the region | 108 |
-| Based elsewhere | 15 |
-| Location unknown | 42 |
-| With a LinkedIn profile | 144 |
-| Job ads mentioning dbt | 128 |
+| Companies | 235 |
+| People | 253 |
+| Tier 1 leads | 30 |
+| First-time speakers (publish, no talk yet) | 30 |
+| Proven speakers | 201 |
+| Spoke at this chapter before | 28 |
+| Based in the region | 143 |
+| Based elsewhere | 19 |
+| Location unknown | 91 |
+| With a LinkedIn profile | 196 |
+| Job ads mentioning dbt | 203 |
 | Past chapter meetups | 15 |
 <!-- at-a-glance:end -->
 
@@ -50,11 +50,18 @@ Data Berlin is Berlin's largest general data meetup and job board, run by France
 
 ### Companies and job ads
 
+- **Data Berlin job board (2026-12-28):** it listed 88 roles at 68 companies. 74 were new, from 40 companies not yet in the file. Reading 22 role pages made 13 of those companies strong, among them Tourlane, think-cell, KoRo, Rabot Energy and Project A Ventures. Finn was raised to strong.
 - **Data Berlin job board (2026-10-01):** [databerlin.net/skills/dbt](https://databerlin.net/skills/dbt) listed 77 roles. 5 came from companies not yet in the file. Reading 14 role pages raised 6 companies to strong, because their ads require dbt.
 - **Company job boards:** the open Greenhouse, Lever and Ashby job APIs (`boards-api.greenhouse.io/v1/boards/<slug>/jobs?content=true`, `api.lever.co/v0/postings/<slug>?mode=json`, `api.ashbyhq.com/posting-api/job-board/<slug>`) return the full ad text, so one call per company checks for the whole word dbt and the location. About 30 of 70 Berlin employers tried have a board. Superchat, Yazio, Taktile, GetYourGuide, Enpal, Doctolib, Solaris and Zenjob have Berlin ads that mention dbt.
 - **[arbeitnow.com API](https://www.arbeitnow.com/api/job-board-api):** `?page=N` returns German job ads with full text. 14 pages (1,851 ads) were read before it returned HTTP 429. It added Good Hood (nebenan.de) and Real Digital.
 - **HN Who is hiring:** the Algolia search for "dbt berlin" gave 4 companies with Berlin roles and dbt in the stack: Seen Finance, dotplay.games, WAY and Return.
 - **[applydata data engineering meetup](https://www.meetup.com/applydata-berlin/events/?type=past):** its line-ups at the diconium office name dbt talks. They raised Ratepay and diconium to strong.
+- **Company job boards (2026-12-28):** 31 boards were found from 51 slugs. Taktile added one Berlin role with dbt as a plus. The dbt roles at GetYourGuide, Solaris, SumUp, Almedia and ClickHouse were the same roles as on the Data Berlin board. None of the older ATS ads in the file are still listed.
+
+### Other Berlin data meetups
+
+- **Groups with line-ups since September 2026:** [PyData Berlin](https://www.meetup.com/pydata-berlin/), the [Berlin Apache Airflow meetup](https://www.meetup.com/berlin-apache-airflow-meetup-group/), [BEADS](https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/), [Microsoft Data & AI Berlin](https://www.meetup.com/microsoft-data-ai-berlin/), the [Berlin Apache Kafka meetup](https://www.meetup.com/berlin-apache-kafka-meetup-by-confluent/), [Analytics Pioneers Berlin](https://www.meetup.com/analytics-pioneers-berlin/) (online trainings) and [DataTalks.Club](https://www.meetup.com/berlin-datatalks-club/) (online sessions). Give their talks a `content_id` of `<community>-<date>-<slug>`.
+- **Hosts are the best location source:** Meetup event hosts show their member city, which placed the Microsoft Data & AI Berlin organisers.
 
 ### Women-in-data communities
 
@@ -94,6 +101,8 @@ Data Berlin is Berlin's largest general data meetup and job board, run by France
 - **dbt Slack #local-berlin:** can't be searched from outside Slack.
 - **Quiet scale-up blogs:** N26, SumUp, Babbel, Omio, Solaris, Auto1, SoundCloud and Urban Sports Club engineering have been quiet since 2023.
 - **Women-in-data groups with no active Berlin chapter or speaker lists for 2023–26:** [R-Ladies Berlin](https://www.meetup.com/rladies-berlin/) (last event November 2020), Women in Data, WiDS, She Loves Data, Women in AI, Girls in Tech and Ladies of Code.
+- **Inactive as of 2026-12:** the Databricks Berlin user group last met on 9 September 2026, Tableau Berlin in 2019, and the Women on Snowflake Meetup group is inactive. Women Techmakers Berlin and GDG/DevFest had no data talks.
+- **Blocked (HTTP 403):** the Delivery Hero blog and the Snowflake World Tour agenda.
 - **Inactive or paused since the last run:** [Berlin WiMLDS](https://www.meetup.com/Berlin-Women-in-Machine-Learning-and-Data-Science/) last met in November 2023. The [Women+ in Data/AI Festival](https://women-in-data-ai.tech/) is paused in 2025.
 - **Women-in-tech groups with no data talks:** [Women Techmakers Berlin](https://www.meetup.com/wtm-berlin/) in 2025–26 (roundtables, IWD, AI and careers), [Empowered in Tech](https://www.meetup.com/empowered-in-tech/), [IT_Frauen Berlin](https://www.meetup.com/it_frauen-berlin/) and AI for Women Berlin (no events).
 - **Data Berlin talks as dbt evidence:** none of the 78 talk descriptions mentioned dbt. The programme has been heavy on AI and agents since 2025.
@@ -110,17 +119,17 @@ Data Berlin is Berlin's largest general data meetup and job board, run by France
 - **Roles based elsewhere:** some roles on the Berlin board are remote or outside Berlin, such as Fivetran's Costa Rica role and Grafana's Sweden and Spain roles.
 
 <!-- companies:start -->
-167 companies and communities were looked at. A company is local when it has people or roles in the region.
+234 companies and communities were looked at. A company is local when it has people or roles in the region.
 
-<details><summary><b>Strong dbt use</b> (35)</summary>
+<details><summary><b>Strong dbt use</b> (53)</summary>
 
-Alpaca, Bolt (local presence not confirmed), Choco, Contentful, Cosuno, dbt Labs (Berlin staff), Delivery Hero, diconium, dltHub, Ecosia, Enpal, Flinn, FlixMobility, Gemma Analytics, GetYourGuide, Good Hood GmbH (nebenan.de), HelloFresh, Kestra (local presence not confirmed), Kleinanzeigen (ex-eBay Kleinanzeigen / Adevinta), Lightdash, MotherDuck (local presence not confirmed), N26, Octopus Energy Group, PERGOLUX, Personio, Ratepay, SumUp, Superchat, SYNQ (acquired by Coalesce) (local presence not confirmed), Tasman Analytics (local presence not confirmed), Taxfix, TIER (now Dott), Vinted, Y42, Yazio
+Alpaca, Bolt (local presence not confirmed), Choco, Contentful, Cosuno, dbt Labs (Berlin staff), Deepnote (local presence not confirmed), Delivery Hero, diconium, dltHub, Ecosia, Enpal, Euno (local presence not confirmed), Eye Security, Finn, Flinn, FlixMobility, FTAPI (local presence not confirmed), Funke Mediengruppe, Gemma Analytics, GetYourGuide, Good Hood GmbH (nebenan.de), Harvey (local presence not confirmed), HelloFresh, Hiflylabs (local presence not confirmed), Kestra (local presence not confirmed), Kleinanzeigen (ex-eBay Kleinanzeigen / Adevinta), KoRo, Lightdash, MotherDuck (local presence not confirmed), N26, Nimbus Intelligence (local presence not confirmed), Octopus Energy Group, Peec.ai, PERGOLUX, Personio, PMI (local presence not confirmed), Project A Ventures, Rabot Energy, Ratepay, SumUp, Superchat, SYNQ (acquired by Coalesce) (local presence not confirmed), Tasman Analytics (local presence not confirmed), Taxfix, think-cell, TIER (now Dott), Tourlane, Vinted, voize, Wooga, Y42, Yazio
 
 </details>
 
-<details><summary><b>Some dbt signal</b> (76)</summary>
+<details><summary><b>Some dbt signal</b> (103)</summary>
 
-1Global, 1KOMMA5°, About You, aconium GmbH, adsquare, Almedia, AutoStore, Babbel, Bettermile, Bikeleasing Gruppe, Billie, Blinkist, CarOnSale, celebrate company GmbH, ClickHouse, Correlation One, Cursor, Dataciders, DataTalks.Club, Doctolib, dotplay.games, Eberlein Kunz, Europace AG, Eventim, EY, finanzen.net GmbH, Finn, Fivetran, Forto, getolo, Gigs, GLS/NXT, Grafana Labs, HubSpot, ista, Jupus, Just Eat Takeaway / Lieferando (local presence not confirmed), Kaufland e-commerce, Kolibri Games, Leadfeeder, Liqid, Moonfare, n8n, Nansen, neuefische, Omio, OneFootball, Planet, Qonto, Qualifyze, Raisin, Redcare Pharmacy, Return, RSG Group GmbH, Scalable Capital, Seen Finance, Shine, Shopware, Smartbroker, Snowflake, Solaris Bank, StackFuel, Statista, Taktile, Team Passerelle, The Pioneer, Tierarzt Plus Partner, Trade Republic, Trawa, Urban Sports Club, Vestiaire Collective, WAY, Wikimedia Foundation, Wolt, Zendesk, Zenjob
+1Global, 1KOMMA5°, About You, aconium GmbH, adsquare, Almedia, AroundHome, Arsipa GmbH (local presence not confirmed), AutoScout24 (local presence not confirmed), AutoStore, Babbel, Bettermile, Bikeleasing Gruppe, Billie, Blinkist, Cara Care, CarOnSale, celebrate company GmbH, Christ & Company, ClickHouse, Correlation One, CoW DAO (local presence not confirmed), Cursor, Dataciders, DataTalks.Club, Digital Charging Solutions (local presence not confirmed), Doctolib, Doodle (local presence not confirmed), dotplay.games, Eberlein Kunz, Enfuce, Europace AG, Eventim, EY, finanzen.net GmbH, Fivetran, Forto, getolo, Gigs, GlassDollar, GLS/NXT, Grafana Labs, Hack The Box (local presence not confirmed), HubSpot, ista, Jupus, Just Eat Takeaway / Lieferando (local presence not confirmed), Kaufland e-commerce, Knowunity, Kolibri Games, Leadfeeder, Liqid, mobile.de, Moonfare, n8n, Nansen, neuefische, Omio, OneFootball, Ostrom, Packmatic, Pennylane (local presence not confirmed), Phantom (local presence not confirmed), Planet, Qonto, Qualifyze, Raisin, rebuy, ReCare Solutions (local presence not confirmed), Redcare Pharmacy, Return, Riverty, RoomPriceGenie (local presence not confirmed), RSG Group GmbH, Scalable Capital, Seen Finance, Seqana GmbH, Shine, Shopware, Smartbroker, Smoobu, Snowflake, Solaris Bank, SoundCloud (local presence not confirmed), Springer Nature, StackFuel, Statista, Supabase (local presence not confirmed), Taktile, Team Passerelle, The Pioneer, Tierarzt Plus Partner, Trade Nation (local presence not confirmed), Trade Republic, Trawa, Urban Sports Club, Veeva Systems, Vestiaire Collective, WAY, Wikimedia Foundation, Wolt, Zendesk, Zenjob
 
 </details>
 
@@ -130,9 +139,9 @@ Real Digital
 
 </details>
 
-<details><summary><b>Not verified</b> (50)</summary>
+<details><summary><b>Not verified</b> (72)</summary>
 
-Alligator Company (local presence not confirmed), Altinity (local presence not confirmed), AstraZeneca (local presence not confirmed), Astronomer (local presence not confirmed), Bayer (local presence not confirmed), Bayerischer Rundfunk (local presence not confirmed), Bruin, Cognee, Databricks (local presence not confirmed), Decodable (local presence not confirmed), Deloitte (local presence not confirmed), DHL (local presence not confirmed), Digital Pills (local presence not confirmed), DocMorris, Dremio (local presence not confirmed), EDB (local presence not confirmed), EQOM Group (local presence not confirmed), Exasol (local presence not confirmed), Exxeta (local presence not confirmed), FGS Global, Flink, GlassFlow, GROPYUS, HelloPrint (local presence not confirmed), JustWatch, Keboola (local presence not confirmed), Kertos (local presence not confirmed), Lessmore (local presence not confirmed), Look Beyond Solutions (local presence not confirmed), Metabase (local presence not confirmed), METRO.digital, MILES Mobility, Miro (local presence not confirmed), nao Labs, Neugelb Studios (Commerzbank), Picnic Technologies (local presence not confirmed), RisingWave (local presence not confirmed), Schüttflix (local presence not confirmed), Scout24, ScramDB (local presence not confirmed), SirDash (local presence not confirmed), Snap (local presence not confirmed), StepStone (local presence not confirmed), thermondo, Tower.dev, TUI (local presence not confirmed), Vakamo (local presence not confirmed), Wandernary (local presence not confirmed), Zattoo, zerobang (local presence not confirmed)
+29FORWARD (local presence not confirmed), Alligator Company (local presence not confirmed), Altinity (local presence not confirmed), Amazon (local presence not confirmed), Amazon Web Services, Apheris (local presence not confirmed), AstraZeneca (local presence not confirmed), Astronomer (local presence not confirmed), Bayer (local presence not confirmed), Bayerischer Rundfunk (local presence not confirmed), BIFOLD, Bonial, Bruin, Cognee, Confluent (local presence not confirmed), Databricks (local presence not confirmed), Decodable (local presence not confirmed), Deloitte (local presence not confirmed), DEMICON (local presence not confirmed), DHL (local presence not confirmed), Digital Pills (local presence not confirmed), DocMorris, Dremio (local presence not confirmed), EDB (local presence not confirmed), EQOM Group (local presence not confirmed), Equal Experts (local presence not confirmed), Exasol (local presence not confirmed), Exxeta (local presence not confirmed), FGS Global, Flink, GlassFlow, Glow25 GmbH (local presence not confirmed), GROPYUS, Hasso Plattner Institute, HelloPrint (local presence not confirmed), Impact Operations (local presence not confirmed), JustWatch, Keboola (local presence not confirmed), Kertos (local presence not confirmed), Langfuse (local presence not confirmed), Lessmore (local presence not confirmed), Look Beyond Solutions (local presence not confirmed), Manychat (local presence not confirmed), Mathemalytics (local presence not confirmed), Metabase (local presence not confirmed), METRO.digital, MILES Mobility, Miro (local presence not confirmed), nao Labs, Natsana GmbH (local presence not confirmed), Neugelb Studios (Commerzbank), Neuralk (local presence not confirmed), Picnic Technologies (local presence not confirmed), RisingWave (local presence not confirmed), SAP, Schüttflix (local presence not confirmed), Scout24, ScramDB (local presence not confirmed), Siemens Healthineers (local presence not confirmed), SirDash (local presence not confirmed), Snap (local presence not confirmed), Southbridge AI (local presence not confirmed), Squad Helios (local presence not confirmed), StepStone (local presence not confirmed), thermondo, Tower.dev, TUI (local presence not confirmed), Twelve Labs (local presence not confirmed), Vakamo (local presence not confirmed), Wandernary (local presence not confirmed), Zattoo, zerobang (local presence not confirmed)
 
 </details>
 
@@ -171,7 +180,7 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
 
 </details>
 
-<details><summary><b>Other sources checked</b> (11)</summary>
+<details><summary><b>Other sources checked</b> (75)</summary>
 
 - [Meetup gql2 groupSearch near Berlin (women-in-data queries)](https://www.meetup.com/gql2#groupSearch-berlin-wid)
 - [PyLadies Berlin 2025-2026 events (Meetup gql2)](https://www.meetup.com/pyladies-berlin/events/?type=past)
@@ -184,6 +193,70 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
 - [R-Ladies Berlin (Meetup gql2)](https://www.meetup.com/rladies-berlin/) (nothing useful)
 - [Berlin WiMLDS (Meetup gql2)](https://www.meetup.com/Berlin-Women-in-Machine-Learning-and-Data-Science/) (nothing useful)
 - [IT_Frauen Berlin and AI for Women Berlin (Meetup gql2)](https://www.meetup.com/it_frauen-berlin/) (nothing useful)
+- [Data Berlin job board, dbt skill page](https://databerlin.net/skills/dbt)
+- [Greenhouse API: superchat](https://boards-api.greenhouse.io/v1/boards/superchat/jobs?content=true) (nothing useful)
+- [Ashby API: yazio](https://api.ashbyhq.com/posting-api/job-board/yazio) (nothing useful)
+- [Ashby API: taktile](https://api.ashbyhq.com/posting-api/job-board/taktile)
+- [Ashby API: GetYourGuide](https://api.ashbyhq.com/posting-api/job-board/getyourguide)
+- [Ashby API: enpal](https://api.ashbyhq.com/posting-api/job-board/enpal) (nothing useful)
+- [Ashby API: doctolib](https://api.ashbyhq.com/posting-api/job-board/doctolib) (nothing useful)
+- [Greenhouse API: solarisbank](https://boards-api.greenhouse.io/v1/boards/solarisbank/jobs?content=true)
+- [Ashby API: zenjob](https://api.ashbyhq.com/posting-api/job-board/zenjob) (nothing useful)
+- [Greenhouse API: sumup](https://boards-api.greenhouse.io/v1/boards/sumup/jobs?content=true)
+- [Ashby API: cosuno](https://api.ashbyhq.com/posting-api/job-board/cosuno)
+- [Ashby API: almedia](https://api.ashbyhq.com/posting-api/job-board/almedia)
+- [Ashby API: clickhouse](https://api.ashbyhq.com/posting-api/job-board/clickhouse)
+- [Other ATS boards with no Berlin dbt role](https://boards-api.greenhouse.io/v1/boards/<slug>/jobs?content=true) (nothing useful)
+- [ATS slugs with no board found](https://api.ashbyhq.com/posting-api/job-board/<slug>) (nothing useful)
+- [Data Berlin past events (Meetup gql2)](https://www.meetup.com/data-berlin/events/?type=past)
+- [Data Berlin Luma calendar](https://lu.ma/data-berlin)
+- [applydata Berlin (Meetup gql2)](https://www.meetup.com/applydata-berlin/events/?type=past)
+- [PyData Berlin (Meetup gql2 and Luma)](https://www.meetup.com/pydata-berlin/events/?type=past)
+- [Berlin Apache Airflow Meetup (Meetup gql2)](https://www.meetup.com/berlin-apache-airflow-meetup-group/events/?type=past)
+- [BEADS (Meetup gql2)](https://www.meetup.com/beads-berlin-ecosystem-for-analytics-and-data-systems/)
+- [Microsoft Data & AI Berlin (Meetup gql2)](https://www.meetup.com/microsoft-data-ai-berlin/)
+- [Analytics Pioneers Berlin (Meetup gql2)](https://www.meetup.com/analytics-pioneers-berlin/)
+- [Berlin DataTalksClub Group (Meetup gql2)](https://www.meetup.com/berlin-datatalks-club/)
+- [Berlin Apache Kafka Meetup by Confluent (Meetup gql2)](https://www.meetup.com/berlin-apache-kafka-meetup-by-confluent/)
+- [Snowflake Berlin User Group (Bevy chapter 141)](https://usergroups.snowflake.com/berlin/)
+- [Databricks Berlin User Group (Bevy chapter 40)](https://usergroups.databricks.com/berlin-databricks-user-group/) (nothing useful)
+- [Tableau Berlin User Group (Bevy chapter 135)](https://usergroups.tableau.com/berlin-tableau-user-group/) (nothing useful)
+- [GDG Berlin and GDG Cloud Berlin (Bevy 1037, 606; Meetup)](https://gdg.community.dev/gdg-berlin/) (nothing useful)
+- [Berlin Microsoft Fabric User Group (Meetup gql2)](https://www.meetup.com/berlin-power-bi-user-group/) (nothing useful)
+- [Other Berlin groups from groupSearch (Meetup gql2)](https://www.meetup.com/gql2#groupSearch-berlin-data) (nothing useful)
+- [Team Taxfix (Medium feed)](https://medium.com/feed/taxfix)
+- [idealo Tech Blog (Medium feed)](https://medium.com/feed/idealo-tech-blog)
+- [Berlin Tech Blog, Kleinanzeigen & mobile.de (Medium feed)](https://medium.com/feed/berlin-tech-blog) (nothing useful)
+- [Berlin Tech Blog (dev.to API)](https://dev.to/api/articles?username=berlin-tech-blog) (nothing useful)
+- [Inside SumUp (Medium feed)](https://medium.com/feed/inside-sumup) (nothing useful)
+- [InsideN26 (Medium feed)](https://medium.com/feed/insiden26) (nothing useful)
+- [Just Eat Takeaway tech (Medium feed)](https://medium.com/feed/justeattakeaway-tech) (nothing useful)
+- [Omio engineering (Medium feed)](https://medium.com/feed/omio-engineering) (nothing useful)
+- [OneFootball Locker Room (Medium feed)](https://medium.com/feed/onefootball-locker-room) (nothing useful)
+- [Urban Sports Club engineering (Medium feed)](https://engineering.urbansportsclub.com/feed) (nothing useful)
+- [HelloFresh engineering (Medium feed)](https://engineering.hellofresh.com/feed) (nothing useful)
+- [GetYourGuide careers blog](https://www.getyourguide.careers/blog)
+- [dltHub blog (Atom feed)](https://dlthub.com/blog/rss.xml)
+- [Tasman News & Views](https://www.tasman.ai/news)
+- [Kestra blog](https://kestra.io/blogs)
+- [Vinted Engineering](https://vinted.engineering/) (nothing useful)
+- [Wolt tech blog](https://careers.wolt.com/en/blog/tech) (nothing useful)
+- [Y42 blog](https://www.y42.com/blog) (nothing useful)
+- [Choco stories](https://choco.com/us/stories) (nothing useful)
+- [Bolt blog](https://bolt.eu/en/blog/) (nothing useful)
+- [Kaufland e-commerce blog](https://kaufland-ecommerce.com/en/blog/) (nothing useful)
+- [Trade Republic engineering (Substack feed)](https://traderepublic.substack.com/feed) (nothing useful)
+- [Data Berlin newsletter (Substack feed)](https://databerlin.substack.com/feed) (nothing useful)
+- [Delivery Hero careers blog](https://deliveryhero.jobs/blog/) (nothing useful)
+- [dbt Labs case studies (getdbt.com sitemap)](https://www.getdbt.com/sitemap-0.xml) (nothing useful)
+- [dbt Labs blog: Delivery Hero write-up](https://www.getdbt.com/blog/delivery-hero-dbt-platform-modernization)
+- [dbt Summit 2026 sessions and speakers (text dump)](https://www.getdbt.com/llms-full-dbt-summit.txt)
+- [PyCon DE & PyData 2026 schedule (pretalx export)](https://pretalx.com/pyconde-pydata-2026/schedule/export/schedule.json) (nothing useful)
+- [Berlin Buzzwords 2026 schedule (pretalx export)](https://program.berlinbuzzwords.de/bbuzz26/schedule/export/schedule.json) (nothing useful)
+- [Big Data & AI World Frankfurt (web search)](https://www.techshowfrankfurt.de/big-data-ai-world) (nothing useful)
+- [Data Council and other 2027 agendas (web search)](https://www.datacouncil.ai/) (nothing useful)
+- [Snowflake World Tour Berlin 2026 agenda](https://www.snowflake.com/en/world-tour/berlin/agenda/) (nothing useful)
+- [Databricks Data + AI Summit 2026](https://www.databricks.com/dataaisummit) (nothing useful)
 
 </details>
 <!-- companies:end -->
@@ -195,6 +268,11 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
   - **David Förster and Max Rieger (idealo):** data contracts.
   - **Nélson Rangel (OneFootball):** dbt models for engineering release metrics.
   - **Hiba Jamal (dltHub):** dlt with dbt's semantic layer.
+- **New first-time speakers (2026-12, tier 1):**
+  - **Dinara Assylkhanova and Marianna Melo Dobal (GetYourGuide):** [conversational analytics](https://www.getyourguide.careers/posts/ask-a-data-question-trust-the-answer-how-getyourguide-built-conversational-analytics).
+  - **Anna Barnett, Ashwith Kottary and Pablo Benavides (Taxfix):** [AI data agents built on the dbt docs](https://medium.com/taxfix/from-one-data-agent-to-a-team-of-specialists-the-story-of-ava-9c90e2c29ae2).
+  - **Martin-Pierre Roset (Kestra):** [dbt artifacts in Kestra](https://kestra.io/blogs/usage-billing-dbt-duckdb-artifacts).
+  - **dltHub:** Matthaus Krzykowski, Elisabeth Reitmayr, Thierry Jean and Roshni Melwani, on the [dbt Core on dltHub launch](https://dlthub.com/blog) and AI data platforms.
 - **First-time speakers (tier 2, older or undated posts):** Fabian Bücheler and Shaurya Sood (GetYourGuide) on Cosmos and dbt on Databricks; Akash Ganguly (HelloFresh); Dolf ter Hofsté (Taxfix); Breno Costa and Steven Xu (Delivery Hero).
 - **Anchor speakers:**
   - **Giovanni Corsetti Silva (GetYourGuide)**
@@ -222,7 +300,11 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
 - [ ] **Check same-name people** against company or role. There are several people called Steven Xu, and 2 Breno Costas at Delivery Hero.
 - [ ] **Normalise name variants** when matching, for example "Francesco 'mucio' Mucio" vs "Francesco Mucio".
 - [ ] **Check stale roles:** Max Rieger moved to 7NXT and Nuno Capeta to Kariisma. Alexander Novikov's headline no longer says Enpal. Angelita Frozza Sanches is now Head of Core Data Platform at Scout24.
-- [ ] **Remember who lives elsewhere:** Silja Märdla (Tallinn), Aman Gupta (Mumbai), Faysal Rehmat (New York), Torsten Glunde (Hannover region) and Emanuele Celoria (Turin) spoke at Berlin events.
+- [ ] **Check the 2026-12 job moves:** Lucas Silbernagel is now at dbt Labs, Sana Shah at DEMICON, and Anastasiia Stefanska is Team Lead Data at TUI.
+- [ ] **Check the dltHub leads for earlier talks.** Matthaus Krzykowski and Elisabeth Reitmayr lead dltHub, so they may have spoken before. No talk is on record yet.
+- [ ] **Decide on two unmatched profiles.** "Roshni M. - dltHub" shows only an initial. Daniel Schmidt's mohrstade profile is in `rejected_matches.json` for the Düsseldorf file, although his Analytics Pioneers talk now ties it to him.
+- [ ] **Lukas Rieder, founder of Parlant,** may be the freelance data engineer of the same name on file. Nothing ties them, so his Parlant evidence is not in the file.
+- [ ] **Remember who lives elsewhere:** Silja Märdla (Tallinn), Aman Gupta (Mumbai), Faysal Rehmat (New York), Torsten Glunde (Hannover region) and Emanuele Celoria (Turin) spoke at Berlin events. Michal Vilimek and Jakub Zitny (Prague), Patrick Oliver Mohr (Munich) and Hrishi Olickel (San Francisco / Singapore) are elsewhere too. A search result puts Juan Manuel Perafan in Utrecht, unverified.
 - [ ] **Check tier-1 first-time speakers raised by the rule,** in case a post doesn't mention dbt.
 - [ ] **Treat Vinted people as backup speakers.** They are flagged `internal_vinted: true`.
 - [ ] **Note labelled dbt Labs and Fivetran staff** in the cockpit.
@@ -238,7 +320,7 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
   - **Women-in-data events:** new PyLadies Berlin, Women in Big Data Berlin and AWS Women's User Group Berlin events, and the Women on Snowflake past events, which need a browser to load more than four. Check whether the Women+ in Data/AI Festival returns in 2026.
   - **Links:** replace `overview_page` links with direct links.
 - **People to locate:**
-  - **Unknown locations:** 51 people. Work in tier order, with past chapter speakers first within a tier.
+  - **Unknown locations:** 91 people, 52 of them in tier 1, tier 2 or connector. Work in tier order, with past chapter speakers first within a tier.
   - **LinkedIn:** search tier 1–2 people with `linkedin_confidence` of not_searched or low, and re-check medium ones.
   - **Notes:** re-check people with notes like "verify" or "may have left".
 - **Prompt:** use the [central replication prompt](../../research/README.md#9-replication-prompt) with folder `berlin_planning`, chapter "Berlin dbt Meetup", enriched file `enriched/berlin-dbt-meetup.json` and region "Berlin metro, including commuter towns within about an hour such as Potsdam". Add: "Fetch databerlin.net/skills/dbt with source 'Data Berlin job board'; check Data Berlin on Luma and meetup.com; check Berlin Buzzwords, PyCon DE & PyData and applydata."
@@ -255,3 +337,6 @@ d-fine, Data Berlin (newsletter & meetup), idealo, Thoughtworks, Zalando
 | 2026-10-01 | 6 | Location pass and LinkedIn pass, by the evidence rules in `../research/README.md`. Public pages placed 38 people: Meetup host and RSVP lists tied to the person, and recent in-person talks at Data Berlin and other Berlin events by people whose employer has a Berlin office. LinkedIn search results placed 9 more. Of the 47 placed, 42 are in Berlin and 5 elsewhere. 53 people are still unknown. |
 | 2026-10-01 | 7 | Women-in-data pass from Meetup data and the Women on Snowflake user group page. 13 people added: 7 speakers from PyLadies Berlin, Women in Big Data Berlin and AWS Women's User Group Berlin, plus 6 organisers as connectors. Anastasiia Stefanska gained a talk. R-Ladies Berlin and Berlin WiMLDS are inactive, and the Women+ in Data/AI Festival is paused in 2025. |
 | 2026-10-01 | 8 | Company pass from Data Berlin, open job boards (Greenhouse, Lever, Ashby, arbeitnow), HN Who is hiring, dbt Labs case studies and meetup line-ups. 11 companies added, for 168. 4 of them have a strong dbt signal: Superchat, Yazio, Flinn and Good Hood (nebenan.de). 8 companies raised to strong: SumUp, diconium, FlixMobility, Alpaca, PERGOLUX, Cosuno, Octopus Energy Group and Ratepay. People are unchanged. |
+| 2026-12-28 | 9 | Job ad pass: 74 new roles from the Data Berlin board and 1 from Taktile's board, 40 new companies (13 strong), Finn raised to strong, and `last_seen` set on 14 roles still listed. This was the first assembler run on the hand-built file, so it added the 18 past chapter speakers who were not yet people. |
+| 2026-12-28 | 10 | Meetup line-ups from 15 September to 28 December 2026: Data Berlin, applydata, PyData, Airflow, BEADS, Microsoft Data & AI, Kafka, Analytics Pioneers, DataTalks.Club and 4 women-in-data communities. 57 new people, 7 new connectors, and new talks for 6 people on file. |
+| 2026-12-28 | 11 | Blog and conference pass: the 24 recorded blogs re-scanned (6 had new posts) and dbt Summit 2026, giving 14 new first-time speakers. Profile passes: 7 Meetup profiles, 7 links from event and speaker pages, 10 GitHub profiles, 3 profiles copied from other cities and 23 LinkedIn profiles from search. 11 locations placed. **Lesson:** Meetup's `gql2` now needs the header `apollographql-client-name: nextjs-web`. Without it the research scripts silently found nobody. |
