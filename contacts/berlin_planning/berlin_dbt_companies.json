@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Berlin dbt companies and people for the Berlin dbt Meetup",
-    "generated_at": "2026-12-28",
+    "generated_at": "2026-12-29",
     "prepared_for": "Jeremy Chia (Berlin dbt Meetup)",
     "purpose": "Find Berlin companies using dbt, and people who could speak at or attend the Berlin dbt Meetup.",
-    "version": 11,
+    "version": 14,
     "schema_version": 4,
     "region": "Berlin",
     "method": [
@@ -42,7 +42,29 @@
       "Lesson: eight Medium feeds fetched by curl 20 seconds apart returned no HTTP 429.",
       "Lesson: the Kestra blog listing embeds each post's title, date and author in the page JSON, so one fetch lists every recent post.",
       "Lesson: deliveryhero.jobs (blog and feeds) and the Snowflake World Tour Berlin agenda answer 403 to both curl and WebFetch.",
-      "v11 (2026-12-28): profile passes for the new people: derive_profiles, match_meetup_members (event and city pool), harvest_profiles, find_github_profiles and copy_across_cities, then a contact search of the 46 tier 1, tier 2 and connector people with no profile (22 found, plus 1 checked by hand) and a fetch-only location pass (9 placed)."
+      "v11 (2026-12-28): profile passes for the new people: derive_profiles, match_meetup_members (event and city pool), harvest_profiles, find_github_profiles and copy_across_cities, then a contact search of the 46 tier 1, tier 2 and connector people with no profile (22 found, plus 1 checked by hand) and a fetch-only location pass (9 placed).",
+      "v12 (2026-12-29): own-channel sweep of 129 Berlin target people: gh api blog fields for 11 GitHub logins, 3 Medium author feeds, 4 Substack archives via the JSON API, 2 personal sites, and about 100 single web searches (name + medium/substack/blog/dev.to + employer) for tier 1, connectors and Berlin-placed tier 2; LinkedIn not searched",
+      "Lesson: the Substack archive API answered every live newsletter, but only with limit 12 or less and no offset.",
+      "Lesson: Medium author feeds returned 200 for three calls spaced 20+ seconds apart, with no 429.",
+      "Lesson: GitHub blog fields were mostly empty or pointed at LinkedIn; only one of 11 led to a writing channel.",
+      "Lesson: the name + platform + employer search rarely found own channels; it found 2 of the 6, and most results were same-name strangers.",
+      "Lesson: personal sites were the richest source, because their about page names the employer and they carry the most opinionated writing.",
+      "Lesson: many Berlin data people publish only on company blogs (dltHub, Kestra, Langfuse, GetYourGuide, Taxfix) and not on a channel of their own.",
+      "v13 (2026-12-29): linkedin post search from result titles and snippets only (no linkedin fetch): 98 people with a recorded linkedin profile, 196 web searches restricted to linkedin.com, accepting only linkedin.com/posts/<recorded slug>_ urls or pulse articles bylined with the person and employer, dated 2024 or later.",
+      "Lesson: logged-out search returns linkedin.com/posts/<slug>_ urls for only a minority of people, and for most of them the urls are from 2021-2023; posts from 2024 onwards were surfaced for 3 of 98 people.",
+      "Lesson: the search summariser often quotes recent posts (agentic analytics, semantic layers, context catalogs) but attaches only the profile url, so the post itself cannot be recorded under the identity rule.",
+      "Lesson: the most useful recent material came secondhand, from colleagues' and organisers' posts about Data Berlin and Agentic Analytics Builders' Night talks; a talk-recap search would recover more than a person-by-person post search.",
+      "Lesson: LinkedIn activity ids decode to a post date (id >> 22 is milliseconds since 1970), which dates posts whose snippet shows none.",
+      "Lesson: the search tool sometimes drops the quoted name for privacy (Aydan Rende, Shaleena Ann Thomas, Angela Jones, Taha Jirjees, Breno Costa); the second query recovered some of these.",
+      "Lesson: several people have a second profile slug in results (Anna Barnett, Jake Mongaya, Christian Hiroz, Annabell Schäfer, Alexander Friedenberger, Eva Schreyer); check which slug is current before outreach.",
+      "v14 (2026-12-29): Individual-writer sweep for Berlin, 2026-12-29: dbt Developer Blog authors file, dev.to tag APIs (dbt, analyticsengineering, dataengineering, duckdb) plus author profiles, GitHub user search (11 Berlin/Potsdam queries) and blog feeds, Medium tag feeds, Substack archive APIs, about 12 web searches including LinkedIn, and 2025-26 issues of the Analytics Engineering Roundup, Data Engineering Weekly and Data Berlin; new authors were followed to the Zalando engineering, Scout24, Bolt Labs, Bruin and Cognee blogs.",
+      "Lesson: the dbt Developer Blog authors file (website/blog/authors.yml in dbt-labs/docs.getdbt.com) lists no author at a Berlin company outside dbt Labs, and the community spotlight pages are retired.",
+      "Lesson: dev.to's articles API is easy, but the users API rate-limits hard ('Retry later'); after slow retries, 1 of 332 authors with 2024+ posts stated Berlin (Christian Richter).",
+      "Lesson: GitHub location search finds many Berlin data people, but their blog fields mostly point to LinkedIn or portfolio sites; none had a 2024+ dbt post.",
+      "Lesson: Medium tag feeds give only the latest ~10 posts with no location, and Medium profile pages return 403, so Medium alone cannot place an author in Berlin.",
+      "Lesson: Substack archive APIs (/api/v1/archive, cursor paging, no offset) work, but none of the data Substacks checked states a Berlin author; Hands-On Data's Tim Hiebenthal is already on file.",
+      "Lesson: LinkedIn searches for Berlin dbt posts return mostly job ads and old posts; they gave one new person (Katerina Arsh) and confirm names but not post text.",
+      "Lesson: curated newsletters worked best: Data Engineering Weekly led to the Zalando engineering blog (not previously scanned post by post), and Data Berlin's reading section led to Scout24's data agent post."
     ],
     "field_definitions": {
       "metadata.region": "the meetup chapter this dataset serves",
@@ -92,36 +114,45 @@
       "People whose employer the event page does not state sit under 'Independent / no company' with a note; that does not mean they are freelance.",
       "Online-only talks (DataTalks.Club, Analytics Pioneers) give no location evidence.",
       "Titles, employers and cities come from public pages; verify before outreach.",
-      "New first-time speakers have no stated city; based_in_region is null for them."
+      "New first-time speakers have no stated city; based_in_region is null for them.",
+      "Titles, employers and cities come from the Berlin dataset and the people's own pages; verify before outreach.",
+      "Only posts from 2024-01-01 on data topics are recorded; channels with only older posts are kept as profile links with a note.",
+      "Data Berlin newsletter issues are mostly event and job roundups; one free issue is recorded as representative.",
+      "Post text was not read: titles, dates and descriptions come from search result titles and snippets, so confidence is medium; read each post before outreach.",
+      "Dates come from the snippet or the post's activity id; verify before relying on them.",
+      "Profiles where results suggest a move or a non-Berlin base (from snippets, unverified): andre-wagner: snippet on another person's page says he built a claude plugin with snowflake semantic views and a business context layer; no post url under his slug; max-rieger: snippets say he left idealo for 7NXT Health Group as staff data engineer; data contracts series with david foerster; no post url; caro-boeri-dollberg: profile shows london location; francesco-mucio: only post url is an event promo (data berlin, feb 2024); views on data contracts and semantic layer seen only as summaries; profile now lists Untitled Data Company; sana-shah: one post url under her slug, an aws user group vienna event video (feb 2024), event promo so skipped; linda-mohamed: snippets place her in vienna; has a linkedin author page but no article url in results; sofia-pierini: post url uses slug sofia-pierini-b44787177, recorded slug is sofia-pierini; it was a user group event post; snippets place her in milan; michael-gabriel: snippets describe snowflake world tour berlin talk on cortex agents with semantic views version-controlled in dbt, 750+ users; seen on other people's pages, no post url under his slug; akash-ganguly: profile now lists Trade Republic; nuno-capeta: profile title now lists Kariisma; david-castro-gavino: profile now lists AstraZeneca; has a linkedin author page but no article url surfaced; marielle-dado: colleagues' posts credit her with agentic analytics on snowflake semantic views and cortex, secoda at 265 chats a week; no post url under her slug; timna-aversa: profile now lists A11; a post on an ai analyst and semantic layer seen only as summary; divya-bokaria: profile now lists Deutsche Telekom; 3 post urls under her slug, all 2022-2023; douglas-zickuhr: profile lists ireland; reposts only; christian-hiroz: results show slug christian-hiroz-8a8aa2106 (tiller, montpellier), recorded slug is christian-hiroz; no posts; tereza-iofciu: 2 post urls under her slug, 2020 and 2023; snippets suggest hamburg (pyladies hamburg organiser); isabella-renzetti: one post url under her slug, a 2023 snowflake data superhero announcement; snippets place her in italy; vitalija-bartuseviciute: post url uses slug vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b, recorded slug is vitalijabart; it was a 2023 job post; snippets place her in norway (capgemini invent, databricks mvp); alexander-klein: recorded profile describes a freiburg-based freelance bi consultant; posts compare databricks and microsoft fabric, seen only as summary; beatrix-stade: profile places her in the munich area at mohrstade; saman-arefi: one post url under his slug, a 2022 data days post; snippets say he is now director data & ai at A11; andras-zimmer: one post url under his slug (awesome-dbt, march 2023); snippets place him in hungary; newer posts on semantic layers for ai agents seen only as summaries",
+      "Titles, employers and cities come from public pages and search snippets; verify before outreach.",
+      "Four of seven new people have a Berlin tie through their employer only (based_in_region null). Zalando and Scout24 both have staff outside Berlin.",
+      "Zalando engineering blog posts are company-blog content; the authors are individuals found through a newsletter."
     ],
     "counts": {
       "companies": 235,
-      "people": 253,
+      "people": 259,
       "job_postings": 203,
       "companies_with_job_postings": 132,
-      "speaker_evidence_items": 295,
-      "unique_content_items": 244,
-      "people_with_linkedin": 196,
-      "people_with_contact": 212,
+      "speaker_evidence_items": 315,
+      "unique_content_items": 264,
+      "people_with_linkedin": 197,
+      "people_with_contact": 213,
       "people_who_spoke_at_this_chapter": 28,
       "internal_vinted": 6,
       "level": {
-        "working": 177,
+        "working": 183,
         "leadership": 76
       },
       "speaker_potential": {
-        "high": 75,
-        "medium": 176,
+        "high": 80,
+        "medium": 177,
         "low": 2
       },
       "attendee_potential": {
-        "high": 51,
-        "medium": 183,
-        "low": 19
+        "high": 54,
+        "medium": 185,
+        "low": 20
       },
       "priority_tier": {
-        "1": 30,
-        "2": 95,
+        "1": 35,
+        "2": 96,
         "3": 108,
         "organiser": 1,
         "backup": 3,
@@ -130,8 +161,8 @@
       "watchlist_companies": 102,
       "past_meetups": 15,
       "lead_type": {
-        "proven_speaker": 201,
-        "emerging_voice": 30,
+        "proven_speaker": 202,
+        "emerging_voice": 35,
         "featured": 9,
         "no_public_content": 13
       },
@@ -141,11 +172,11 @@
         "conference_or_meetup_agenda": 48,
         "chapter_meetup_history": 28,
         "data_berlin_meetup": 94,
+        "newsletter_or_blog": 14,
         "case_study": 5,
         "women_in_data_community": 56,
         "github": 1,
-        "linkedin_search": 1,
-        "newsletter_or_blog": 4,
+        "linkedin_search": 5,
         "podcast": 1
       }
     },
@@ -179,30 +210,30 @@
       "data warehouse & platforms"
     ],
     "topic_counts": {
-      "genai & llm": 102,
-      "domain-specific use cases": 45,
-      "data engineering": 45,
-      "data warehouse & platforms": 44,
-      "business intelligence": 33,
-      "data governance": 31,
-      "performance & scale": 29,
-      "community": 28,
-      "team & org design": 25,
-      "analytics engineering": 24,
-      "career development": 23,
-      "tools & ecosystem": 22,
+      "genai & llm": 107,
+      "data engineering": 51,
+      "domain-specific use cases": 46,
+      "data warehouse & platforms": 45,
+      "data governance": 36,
+      "business intelligence": 35,
+      "team & org design": 31,
+      "performance & scale": 30,
+      "community": 29,
+      "analytics engineering": 26,
+      "tools & ecosystem": 25,
+      "career development": 25,
+      "data quality & testing": 24,
+      "semantic layer": 21,
       "orchestration & ci/cd": 20,
-      "semantic layer": 20,
-      "data quality & testing": 19,
-      "industry trends": 18,
+      "industry trends": 20,
       "dbt migration & adoption": 12,
-      "data modeling": 10,
-      "developer workflow": 8,
-      "data mesh": 8,
-      "dbt best practices": 7,
-      "modern data stack": 7,
+      "data modeling": 11,
+      "developer workflow": 9,
+      "data mesh": 9,
+      "dbt best practices": 8,
+      "modern data stack": 8,
+      "dbt fundamentals": 5,
       "dbt product features": 3,
-      "dbt fundamentals": 3,
       "project structure": 2
     }
   },
@@ -1398,22 +1429,29 @@
           "name": "M. Waqas Shahid",
           "pronouns": null,
           "title": "Principal Data Platform Engineer",
-          "city": null,
-          "based_in_region": null,
+          "city": "Zürich, Switzerland",
+          "based_in_region": false,
           "level": "working",
           "linkedin_urls": [
             "https://pk.linkedin.com/in/waqas-shahid-de"
           ],
           "has_linkedin": true,
           "linkedin_confidence": "medium",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "sessionize",
+              "url": "https://sessionize.com/m-waqas-shahid",
+              "source": "speaker page names him Principal Data Platform Engineer at Delivery Hero"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
-            "attendee_potential": "medium"
+            "attendee_potential": "low"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "conference_or_meetup_agenda"
+            "conference_or_meetup_agenda",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -1465,6 +1503,10 @@
             {
               "url": "https://www.getdbt.com/blog/delivery-hero-dbt-platform-modernization",
               "note": "article: How customer pressure pushed dbt past a cautious platform team at Delivery Hero"
+            },
+            {
+              "url": "https://sessionize.com/m-waqas-shahid",
+              "note": "location (high): sessionize speaker page: M. Waqas Shahid, Delivery Hero, Principal Data Platform Engineer, Zürich, Switzerland https://sessionize.com/m-waqas-shahid"
             }
           ],
           "confidence": "High",
@@ -1472,7 +1514,7 @@
           "priority_tier": 1,
           "suggested_talk_angle": "Reprise the dbt Summit platform-vs-domain dialogue.",
           "past_chapter_talks": [],
-          "notes": "Berlin residence unverified (LinkedIn on Pakistan subdomain)."
+          "notes": "Berlin residence unverified (LinkedIn on Pakistan subdomain). | sessionize page gives Zurich as his base; check location before outreach. Talk on record: 'Airflow at Delivery Hero: running a data mesh with ~500 Airflow instances' (Airflow Summit 2026) | location (high): sessionize speaker page: M. Waqas Shahid, Delivery Hero, Principal Data Platform Engineer, Zürich, Switzerland https://sessionize.com/m-waqas-shahid"
         },
         {
           "id": "uttpesh-vyas",
@@ -2673,7 +2715,18 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://wagand.github.io",
+              "source": "site names him Director of Data Analytics at Taxfix and links his LinkedIn andre-wagner"
+            },
+            {
+              "type": "medium",
+              "url": "https://andre-wagner.medium.com",
+              "source": "linked from his personal site wagand.github.io"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
             "attendee_potential": "high"
@@ -2743,6 +2796,24 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "Medium (@andre-wagner)",
+              "title": "8 Books That Shaped My Management Style (and Why I Keep Recommending Them)",
+              "date": "2025-03-31",
+              "url": "https://andre-wagner.medium.com/8-books-that-shaped-my-management-style-and-why-i-keep-recommending-them-a8aca91cf889",
+              "content_id": "andre-wagner-8-books-that-shaped-my-management-style",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Walks through the management books that shaped how he moved from SQL and dashboards to leading analytics teams, such as treating 1:1s and hiring as managerial leverage and giving direct feedback.",
+              "topics": [
+                "team & org design",
+                "career development"
+              ],
+              "suggested_talk_angle": "From analyst to director: what it takes to lead an analytics engineering and BI group",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -2750,6 +2821,10 @@
             {
               "url": "https://de.linkedin.com/in/andre-wagner",
               "note": "LinkedIn match (high): Director of Data Analytics @ Taxfix; current role: Director of Data Analytics, Taxfix"
+            },
+            {
+              "url": "https://andre-wagner.medium.com/8-books-that-shaped-my-management-style-and-why-i-keep-recommending-them-a8aca91cf889",
+              "note": "blog: 8 Books That Shaped My Management Style (and Why I Keep Recommending Them)"
             }
           ],
           "confidence": "High",
@@ -5328,16 +5403,23 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "website",
+              "url": "https://jakemongaya.com",
+              "source": "about page says he is an Engineering Manager turned IC at SumUp and lives in Berlin; links linkedin.com/in/jakemongaya"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "medium",
-            "attendee_potential": "medium"
+            "attendee_potential": "high"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "data_berlin_meetup"
+            "data_berlin_meetup",
+            "newsletter_or_blog"
           ],
-          "mentions_dbt": null,
+          "mentions_dbt": true,
           "speaker_evidence": [
             {
               "type": "talk",
@@ -5358,6 +5440,79 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog (jakemongaya.com)",
+              "title": "When Data Mesh become as mess",
+              "date": "2025-08-24",
+              "url": "https://jakemongaya.com/when-data-mesh-become-as-mess/",
+              "content_id": "jake-robert-mongaya-data-mesh-mess",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Follows up a trivago meetup talk on SumUp's data mesh: the platform team hired toward software engineering, invested in developer experience and borrowed SRE incident practice, and audience questions showed governance, data contracts and metric definitions are the hard part.",
+              "topics": [
+                "data mesh",
+                "data governance",
+                "team & org design"
+              ],
+              "suggested_talk_angle": "SumUp's data mesh from the platform team's side: why governance, not tooling, decides whether it works",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog (jakemongaya.com)",
+              "title": "My take on building a data culture",
+              "date": "2025-09-29",
+              "url": "https://jakemongaya.com/my-take-on-building-a-data-culture/",
+              "content_id": "jake-robert-mongaya-data-culture",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Answers a meetup question about how SumUp built its data culture: bring the business in early and have the team practise data quality and dbt conventions rather than copy best practices from blogs.",
+              "topics": [
+                "team & org design",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "Data culture is people who walk the talk: what actually changed behaviour at SumUp",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog (jakemongaya.com)",
+              "title": "The Many Data Problem: Is Your Company Struggling with too much Data?",
+              "date": "2025-07-23",
+              "url": "https://jakemongaya.com/the-many-data-problem-is-your-company-struggling-with-too-much-data/",
+              "content_id": "jake-robert-mongaya-many-data-problem",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that big data is solved but 'many data' is not: dbt-style tools and GenAI make creating datasets so easy that companies drown in overlapping tables, which is a governance problem.",
+              "topics": [
+                "data governance",
+                "industry trends"
+              ],
+              "suggested_talk_angle": "The many-data problem: when dbt makes models cheap, how do you stop the sprawl?",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "blog",
+              "event": "personal blog (jakemongaya.com)",
+              "title": "A Week of Incident, Learning, and Relief",
+              "date": "2025-09-06",
+              "url": "https://jakemongaya.com/a-week-of-incident-learning-and-relief/",
+              "content_id": "jake-robert-mongaya-week-of-incident",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Recounts a costly data platform incident from the engineering manager's seat, and argues for asking for help early and writing blameless postmortems.",
+              "topics": [
+                "team & org design",
+                "data engineering"
+              ],
+              "suggested_talk_angle": "Postmortems for data teams: what an expensive incident taught a platform manager",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -5369,6 +5524,22 @@
             {
               "url": "https://de.linkedin.com/in/jakerobertmongaya",
               "note": "LinkedIn match (high): Jake Mongaya – Data @ SumUp; Engineering Manager; current role: Engineering Manager, Data, SumUp"
+            },
+            {
+              "url": "https://jakemongaya.com/when-data-mesh-become-as-mess/",
+              "note": "blog: When Data Mesh become as mess"
+            },
+            {
+              "url": "https://jakemongaya.com/my-take-on-building-a-data-culture/",
+              "note": "blog: My take on building a data culture"
+            },
+            {
+              "url": "https://jakemongaya.com/the-many-data-problem-is-your-company-struggling-with-too-much-data/",
+              "note": "blog: The Many Data Problem: Is Your Company Struggling with too much Data?"
+            },
+            {
+              "url": "https://jakemongaya.com/a-week-of-incident-learning-and-relief/",
+              "note": "blog: A Week of Incident, Learning, and Relief"
             }
           ],
           "confidence": "High",
@@ -5376,7 +5547,7 @@
           "priority_tier": 2,
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
-          "notes": "Found via Data Berlin meetup line-ups (2026-09-23)."
+          "notes": "Found via Data Berlin meetup line-ups (2026-09-23). | site says he also has an older Medium blog (not linked by URL); one 2025 post is a 2022 Medium post republished"
         },
         {
           "id": "elisabeth-kant",
@@ -6669,7 +6840,8 @@
           "lead_type": "proven_speaker",
           "sourced_via": [
             "company_blog_scan",
-            "data_berlin_meetup"
+            "data_berlin_meetup",
+            "linkedin_search"
           ],
           "mentions_dbt": true,
           "speaker_evidence": [
@@ -6805,6 +6977,24 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Are you enriching your events data? The URL Parser Enrichment helps is…",
+              "date": "2024-01-26",
+              "url": "https://www.linkedin.com/posts/data-team_are-you-enriching-your-events-data-the-activity-7156626400941064193-Wq91",
+              "content_id": "adrian-brudaru-li-url-parser-enrichment",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Brudaru promotes a dlt enrichment that parses urls in event data during loading. The snippet shows only the opening line.",
+              "topics": [
+                "data engineering",
+                "tools & ecosystem"
+              ],
+              "suggested_talk_angle": "enriching event data in the load step versus in dbt models",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -6828,6 +7018,10 @@
             {
               "url": "https://dlthub.com/blog/ai-in-data-engineering",
               "note": "article: What's in the Kool-Aid: field notes from data engineers already drinking it"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/data-team_are-you-enriching-your-events-data-the-activity-7156626400941064193-Wq91",
+              "note": "linkedin_post: Are you enriching your events data? The URL Parser Enrichment helps is…"
             }
           ],
           "confidence": "High",
@@ -7405,6 +7599,11 @@
               "type": "github",
               "url": "https://github.com/lis365b",
               "source": "github user search, profile names dltHub"
+            },
+            {
+              "type": "medium",
+              "url": "https://medium.com/@elisabeth.reitmayr",
+              "source": "author page whose posts are about data work at ResearchGate, where her GitHub bio (lis365b) says she was Director of Data"
             }
           ],
           "meetup_fit": {
@@ -7413,7 +7612,8 @@
           },
           "lead_type": "emerging_voice",
           "sourced_via": [
-            "company_blog_scan"
+            "company_blog_scan",
+            "newsletter_or_blog"
           ],
           "mentions_dbt": false,
           "speaker_evidence": [
@@ -7501,7 +7701,7 @@
           "priority_tier": 1,
           "suggested_talk_angle": "An autonomy ladder for data platforms: which pipeline faults agents may fix alone",
           "past_chapter_talks": [],
-          "notes": "Vendor staff; author box gives title only. | Leads dltHub, so may have spoken before even though no talk is on record; check before inviting as a first-time speaker. | location (high): github profile location: Berlin (company dltHub, bio Director of Engineering @ dltHub) https://github.com/lis365b"
+          "notes": "Vendor staff; author box gives title only. | Leads dltHub, so may have spoken before even though no talk is on record; check before inviting as a first-time speaker. | location (high): github profile location: Berlin (company dltHub, bio Director of Engineering @ dltHub) https://github.com/lis365b | medium posts on experiment design and embedded data teams are all 2020-2021; nothing from 2024 on"
         },
         {
           "id": "thierry-jean",
@@ -7682,6 +7882,11 @@
               "type": "github",
               "url": "https://github.com/Victoriapm",
               "source": "github user search, profile names Organidata"
+            },
+            {
+              "type": "medium",
+              "url": "https://medium.com/@victoriapm",
+              "source": "blog field of her GitHub profile github.com/Victoriapm"
             }
           ],
           "meetup_fit": {
@@ -7690,10 +7895,50 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "newsletter_or_blog",
+            "linkedin_search"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Medium (@victoriapm)",
+              "title": "5 tips to start documenting your dbt projects",
+              "date": "2024-01-22",
+              "url": "https://medium.com/@victoriapm/5-tips-to-start-documenting-your-dbt-projects-1f6ea6e55a54",
+              "content_id": "victoria-perez-mola-5-tips-to-start-documenting-your-dbt-pro",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Gives five habits for documenting a dbt project: start one model at a time, enforce documentation in CI with dbt_meta_testing, write descriptions that say more than the column name, and use codegen and doc blocks.",
+              "topics": [
+                "dbt best practices",
+                "developer workflow"
+              ],
+              "suggested_talk_angle": "Minimum viable documentation: how to make dbt docs a CI-enforced habit rather than an afterthought",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Serverless, free-tier data stack with dlt + dbt core.",
+              "date": "2024-01-15",
+              "url": "https://www.linkedin.com/posts/victoriaperezmola_serverless-free-tier-data-stack-with-dlt-activity-7152623878236712960-kINO",
+              "content_id": "victoria-perez-mola-li-serverless-dlt-dbt-core",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Perez Mola shares a write-up of a serverless, free-tier data stack that pairs dlt for loading with dbt core for transformation. Only the title is visible.",
+              "topics": [
+                "modern data stack",
+                "tools & ecosystem",
+                "dbt fundamentals"
+              ],
+              "suggested_talk_angle": "running dbt core on a free-tier serverless stack with dlt",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
           "attendee_signal": null,
           "evidence": [
             {
@@ -7703,6 +7948,14 @@
             {
               "url": "https://github.com/Victoriapm",
               "note": "location (high): github profile location: Berlin https://github.com/Victoriapm"
+            },
+            {
+              "url": "https://medium.com/@victoriapm/5-tips-to-start-documenting-your-dbt-projects-1f6ea6e55a54",
+              "note": "blog: 5 tips to start documenting your dbt projects"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/victoriaperezmola_serverless-free-tier-data-stack-with-dlt-activity-7152623878236712960-kINO",
+              "note": "linkedin_post: Serverless, free-tier data stack with dlt + dbt core."
             }
           ],
           "confidence": "High",
@@ -7941,6 +8194,64 @@
             }
           ],
           "notes": "Berlin dbt Meetup host and speaker (2024-2026). The dbt Summit speaker page calls Berlin his hometown, which is not location evidence by the rules. | Now at dbt Labs, per the dbt Summit 2026 speaker page; the 2024 chapter events list him as a co-organiser."
+        },
+        {
+          "id": "katerina-arsh",
+          "name": "Katerina Arsh",
+          "pronouns": null,
+          "title": null,
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [
+            "https://www.linkedin.com/in/katerina-arsh-911064144/"
+          ],
+          "has_linkedin": true,
+          "linkedin_confidence": "high",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "medium",
+            "attendee_potential": "high"
+          },
+          "lead_type": "proven_speaker",
+          "sourced_via": [
+            "linkedin_search"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "workshop",
+              "event": "TU Berlin Summer and Winter School",
+              "title": "Business Intelligence and Data Analytics Foundations",
+              "date": "2026-07",
+              "url": "https://www.summerschoolsineurope.eu/?p=70440",
+              "content_id": "katerina-arsh-tu-berlin-bi-course",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "A 6-credit, 4-week on-site course (20 July to 14 August 2026) on analytics engineering workflows with a strong dbt focus: pipelines, testing, documentation, orchestration and a BI capstone.",
+              "topics": [
+                "dbt fundamentals",
+                "analytics engineering",
+                "career development"
+              ],
+              "suggested_talk_angle": "Lessons from teaching dbt to graduate students in Berlin.",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://www.summerschoolsineurope.eu/?p=70440",
+              "note": "workshop: Business Intelligence and Data Analytics Foundations"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 2,
+          "suggested_talk_angle": "Teaching analytics engineering from zero: what a 4-week dbt course shows about where newcomers get stuck.",
+          "past_chapter_talks": [],
+          "notes": "LinkedIn search result titles her \"Katerina Arsh - dbt Labs\"; the search summary said the profile lists Berlin, which was not visible word for word. Location set from leading an in-person 4-week course at TU Berlin (medium evidence). No authored post found."
         }
       ],
       "notes": "Regular product-update speakers; hosts rather than new voices."
@@ -8452,16 +8763,23 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "substack",
+              "url": "https://databerlin.substack.com",
+              "source": "every issue's byline is 'mucio', matching his LinkedIn slug; already on file as known content"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
             "attendee_potential": "medium"
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "data_berlin_meetup"
+            "data_berlin_meetup",
+            "newsletter_or_blog"
           ],
-          "mentions_dbt": null,
+          "mentions_dbt": false,
           "speaker_evidence": [
             {
               "type": "talk",
@@ -8517,6 +8835,25 @@
               "suggested_talk_angle": null,
               "url_precision": "direct",
               "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Data Berlin",
+              "title": "Data Berlin #56",
+              "date": "2026-10-12",
+              "url": "https://databerlin.substack.com/p/data-berlin-56",
+              "content_id": "francesco-mucio-data-berlin-56",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Weekly Berlin data newsletter: an opening note argues that AI assistants that query the warehouse are coming for analysts' dashboard work, then annotated links on agent context layers, a data-lake migration and Spark cost tuning, plus Berlin events and jobs.",
+              "topics": [
+                "industry trends",
+                "genai & llm",
+                "community"
+              ],
+              "suggested_talk_angle": "What a year of curating Berlin data writing says about where analytics engineering is heading",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -8524,6 +8861,10 @@
             {
               "url": "https://www.linkedin.com/in/mucio/",
               "note": "LinkedIn match (high): Francesco Mucio - Untitled Data Company (Berlin); current role: Data consultant, Untitled Data Company"
+            },
+            {
+              "url": "https://databerlin.substack.com/p/data-berlin-56",
+              "note": "newsletter: Data Berlin #56"
             }
           ],
           "confidence": "High",
@@ -8552,7 +8893,13 @@
         "Unity Catalog"
       ],
       "job_postings": [],
-      "other_evidence": [],
+      "other_evidence": [
+        {
+          "type": "blog_scanned",
+          "url": "https://engineering.zalando.com/",
+          "note": "scanned 2026-12-29: 2025-26 data posts by named authors, none on dbt"
+        }
+      ],
       "people": [
         {
           "id": "fabian-halkivaha",
@@ -8732,6 +9079,234 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "GitHub owner of the workshop repo linked from the event page."
+        },
+        {
+          "id": "maryna-kryvko",
+          "name": "Maryna Kryvko",
+          "pronouns": null,
+          "title": "Software Developer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "github",
+              "url": "https://github.com/mchernyavskaya",
+              "source": "GitHub profile: name, Zalando and Berlin stated"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Zalando Engineering Blog",
+              "title": "Why We Ditched Flink Table API Joins: Cutting State by 75% with DataStream Unions",
+              "date": "2026-03-04",
+              "url": "https://engineering.zalando.com/posts/2026/03/why-we-ditched-flink-table-api-joins-cutting-state.html",
+              "content_id": "maryna-kryvko-flink-table-api-joins",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how Flink SQL joins accumulated state in a product offer enrichment pipeline, and how a rewrite to DataStream unions with a custom join processor cut state from 240GB to 56GB.",
+              "topics": [
+                "data engineering",
+                "performance & scale"
+              ],
+              "suggested_talk_angle": "Streaming joins at scale: when the declarative layer costs too much.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://engineering.zalando.com/posts/2026/03/why-we-ditched-flink-table-api-joins-cutting-state.html",
+              "note": "blog: Why We Ditched Flink Table API Joins: Cutting State by 75% with DataStream Unions"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Why Flink SQL state grows and when to drop to the DataStream API: a 75% state cut on a production enrichment pipeline.",
+          "past_chapter_talks": [],
+          "notes": "Location from her own GitHub profile (mchernyavskaya: \"Zalando, ex-Elastic\", Berlin, Germany). Post found via Data Engineering Weekly. Also publishes as Maryna Cherniavska. | The post is about Flink streaming joins, not dbt; check fit before inviting."
+        },
+        {
+          "id": "lokeshbabu-radhakrishnan",
+          "name": "Lokeshbabu Radhakrishnan",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Zalando Engineering Blog",
+              "title": "Direct Data Sharing using Delta Sharing - Introduction: Our Journey to Empower Partners at Zalando",
+              "date": "2025-07-08",
+              "url": "https://engineering.zalando.com/posts/2025/07/direct-data-sharing-using-delta-sharing.html",
+              "content_id": "lokeshbabu-radhakrishnan-delta-sharing",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Describes why partners across wholesale, partner program and connected retail struggled to get usable data, and how the Partner Tech team moved to direct data sharing with Delta Sharing.",
+              "topics": [
+                "data warehouse & platforms",
+                "data governance",
+                "data engineering"
+              ],
+              "suggested_talk_angle": "Data products for external partners: replacing reports and exports with direct sharing.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://engineering.zalando.com/posts/2025/07/direct-data-sharing-using-delta-sharing.html",
+              "note": "blog: Direct Data Sharing using Delta Sharing - Introduction: Our Journey to Empower Partners at Zalando"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Sharing warehouse data with external partners through Delta Sharing: design, governance and what partners actually use.",
+          "past_chapter_talks": [],
+          "notes": "Berlin tie is the employer only (Zalando, Partner Tech in the Data Foundation pillar). Zalando also has hubs outside Berlin; confirm location before outreach. Post found via Data Engineering Weekly."
+        },
+        {
+          "id": "tushar-gupta",
+          "name": "Tushar Gupta",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Zalando Engineering Blog",
+              "title": "Automating Data Ingestion with a RAG Flywheel",
+              "date": "2026-10-12",
+              "url": "https://engineering.zalando.com/posts/2026/10/structure-automating-data-ingestion-with-a-rag-flywheel.html",
+              "content_id": "tushar-gupta-rag-flywheel-ingestion",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows how the team replaced rule-based and fuzzy matching of supplier spreadsheet columns to a 55-column target schema with a retrieval-augmented LLM that learns from specialists' corrections.",
+              "topics": [
+                "genai & llm",
+                "data engineering",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "An LLM flywheel for ingestion: mapping hundreds of supplier schemas to one model.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://engineering.zalando.com/posts/2026/10/structure-automating-data-ingestion-with-a-rag-flywheel.html",
+              "note": "blog: Automating Data Ingestion with a RAG Flywheel"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Using retrieval plus human corrections to automate schema mapping for messy supplier files.",
+          "past_chapter_talks": [],
+          "notes": "Berlin tie is the employer only (Zalando, Supply Operations). Common name: check the person against the post before outreach. Post found via Data Engineering Weekly."
+        },
+        {
+          "id": "stefano-restelli",
+          "name": "Stefano Restelli",
+          "pronouns": null,
+          "title": null,
+          "city": null,
+          "based_in_region": null,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "medium"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "Zalando Engineering Blog",
+              "title": "Scaling Reliable Experimentation in a Two-Sided AdTech Marketplace: ZMS Budget Split",
+              "date": "2026-09-01",
+              "url": "https://engineering.zalando.com/posts/2026/09/scaling-reliable-experimentation-in-two-sided-adtech-marketplace.html",
+              "content_id": "stefano-restelli-zms-budget-split",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Explains how shared advertiser budgets break the independence assumption of user-level A/B tests, and how budget split and orthogonal concurrency fixed this in the ZMS experimentation framework from 2023 to 2025.",
+              "topics": [
+                "domain-specific use cases",
+                "data quality & testing"
+              ],
+              "suggested_talk_angle": "Experiment design when control and treatment compete for the same budget.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://engineering.zalando.com/posts/2026/09/scaling-reliable-experimentation-in-two-sided-adtech-marketplace.html",
+              "note": "blog: Scaling Reliable Experimentation in a Two-Sided AdTech Marketplace: ZMS Budget Split"
+            }
+          ],
+          "confidence": "Medium",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Running valid A/B tests in a two-sided ad marketplace where variants share budgets.",
+          "past_chapter_talks": [],
+          "notes": "Berlin tie is the employer only (Zalando Marketing Services). Confirm location before outreach. Experimentation rather than dbt content. | The post is about ad-budget experiments, not dbt; check fit before inviting."
         }
       ],
       "notes": "Databricks Metric Views rather than dbt; contrast talk."
@@ -9052,15 +9627,39 @@
           },
           "lead_type": "proven_speaker",
           "sourced_via": [
-            "chapter_meetup_history"
+            "chapter_meetup_history",
+            "linkedin_search"
           ],
-          "mentions_dbt": null,
-          "speaker_evidence": [],
+          "mentions_dbt": false,
+          "speaker_evidence": [
+            {
+              "type": "linkedin_post",
+              "event": "LinkedIn",
+              "title": "Measuring data quality: bringing theory into practice",
+              "date": "2024-01-17",
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "content_id": "mikkel-dengse-li-measuring-data-quality",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Dengsøe shares a piece on how to measure data quality in practice. The result shows only the title.",
+              "topics": [
+                "data quality & testing",
+                "analytics engineering"
+              ],
+              "suggested_talk_angle": "turning data quality theory into a score teams track",
+              "url_precision": "direct",
+              "confidence": "medium"
+            }
+          ],
           "attendee_signal": null,
           "evidence": [
             {
               "url": "https://www.linkedin.com/in/mikkeldengsoe/",
               "note": "linkedin search result: same name and employer as the record in contacts/oslo"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/mikkeldengsoe_measuring-data-quality-bringing-theory-into-activity-7153314322260099073-CCr-",
+              "note": "linkedin_post: Measuring data quality: bringing theory into practice"
             }
           ],
           "confidence": "High",
@@ -9146,7 +9745,13 @@
           ],
           "has_linkedin": true,
           "linkedin_confidence": "high",
-          "profile_urls": [],
+          "profile_urls": [
+            {
+              "type": "substack",
+              "url": "https://jimmypang.substack.com",
+              "source": "his newsletter Data Biz, already on file as known content (dbt in 2025)"
+            }
+          ],
           "meetup_fit": {
             "speaker_potential": "high",
             "attendee_potential": "high"
@@ -9175,6 +9780,81 @@
               "suggested_talk_angle": "dbt as a data leader's strategic choice.",
               "url_precision": "direct",
               "confidence": "medium"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Data Biz",
+              "title": "We need to talk more about Vibe Analytics",
+              "date": "2026-05-13",
+              "url": "https://jimmypang.substack.com/p/we-need-to-talk-more-about-vibe-analytics",
+              "content_id": "jimmy-pang-vibe-analytics",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Argues that conversational AI analysis, grounded in a governed semantic layer, should replace much of the dashboard maintenance teams pay for, keeping only answers worth making permanent; contrasts it with earlier text-to-SQL tools that guessed joins.",
+              "topics": [
+                "genai & llm",
+                "business intelligence",
+                "semantic layer"
+              ],
+              "suggested_talk_angle": "Vibe analytics vs. the dashboard graveyard: what a dbt project needs before an AI can answer business questions",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Data Biz",
+              "title": "Stop calling everything P0: How to define priority for Data Assets that Executives actually respect",
+              "date": "2026-01-06",
+              "url": "https://jimmypang.substack.com/p/stop-calling-everything-p0-how-to",
+              "content_id": "jimmy-pang-p0-data-assets",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Shows a value-stream mapping method for cutting thousands of 'critical' data assets down to a small set of true P0s with owners and alerts, using a stale ranking table that cost revenue as the worked case; two follow-ups add SLAs and templates.",
+              "topics": [
+                "data governance",
+                "data quality & testing",
+                "team & org design"
+              ],
+              "suggested_talk_angle": "From 2,500 critical assets to the 10 that matter: tiering dbt models by business value",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Data Biz",
+              "title": "KPI Trees: How Data Leaders Make Metrics Matter to Execs",
+              "date": "2026-03-10",
+              "url": "https://jimmypang.substack.com/p/kpi-trees-how-data-leaders-make-metrics",
+              "content_id": "jimmy-pang-kpi-trees",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Explains how to break a business goal into drivers and owned metrics as a KPI tree, using order fail-rate at Delivery Hero as the example of a metric that executives only acted on once its link to growth was drawn.",
+              "topics": [
+                "business intelligence",
+                "data modeling",
+                "team & org design"
+              ],
+              "suggested_talk_angle": "KPI trees as a modelling tool: linking dbt metrics to the P&L",
+              "url_precision": "direct",
+              "confidence": "high"
+            },
+            {
+              "type": "newsletter",
+              "event": "Substack: Data Biz",
+              "title": "Your AI strategy has a documentation problem",
+              "date": "2026-08-10",
+              "url": "https://jimmypang.substack.com/p/your-ai-strategy-has-a-documentation",
+              "content_id": "jimmy-pang-ai-documentation-problem",
+              "co_authors": [],
+              "mentions_dbt": false,
+              "description": "Argues companies fail AI projects both by documenting too little (context leaves with people) and too much (stale docs nobody archives), and that handovers must link domains, owners and data assets.",
+              "topics": [
+                "data governance",
+                "genai & llm"
+              ],
+              "suggested_talk_angle": "Documentation as AI context: what to keep, what to archive",
+              "url_precision": "direct",
+              "confidence": "medium"
             }
           ],
           "attendee_signal": null,
@@ -9182,6 +9862,22 @@
             {
               "url": "https://www.linkedin.com/in/jimmy-pang-hk603/",
               "note": "LinkedIn match (high): Jimmy Pang - Vestiaire Collective; Data Leader, Berlin; current role: Data Leader"
+            },
+            {
+              "url": "https://jimmypang.substack.com/p/we-need-to-talk-more-about-vibe-analytics",
+              "note": "newsletter: We need to talk more about Vibe Analytics"
+            },
+            {
+              "url": "https://jimmypang.substack.com/p/stop-calling-everything-p0-how-to",
+              "note": "newsletter: Stop calling everything P0: How to define priority for Data Assets that Executives actually respect"
+            },
+            {
+              "url": "https://jimmypang.substack.com/p/kpi-trees-how-data-leaders-make-metrics",
+              "note": "newsletter: KPI Trees: How Data Leaders Make Metrics Matter to Execs"
+            },
+            {
+              "url": "https://jimmypang.substack.com/p/your-ai-strategy-has-a-documentation",
+              "note": "newsletter: Your AI strategy has a documentation problem"
             }
           ],
           "confidence": "Medium",
@@ -11870,6 +12566,73 @@
           "suggested_talk_angle": null,
           "past_chapter_talks": [],
           "notes": "Event page gives 'Digitalization and the Common Good' as affiliation; employer not stated; the event was hosted at Bertelsmann Stiftung."
+        },
+        {
+          "id": "christian-richter",
+          "name": "Christian Richter",
+          "pronouns": null,
+          "title": "Freelance Data & AI Engineer",
+          "city": "Berlin",
+          "based_in_region": true,
+          "level": "working",
+          "linkedin_urls": [],
+          "has_linkedin": false,
+          "linkedin_confidence": "not_searched",
+          "profile_urls": [
+            {
+              "type": "devto",
+              "url": "https://dev.to/crichter",
+              "source": "dev.to profile: Berlin stated"
+            },
+            {
+              "type": "website",
+              "url": "https://www.crichter.io",
+              "source": "website field on his dev.to profile"
+            }
+          ],
+          "meetup_fit": {
+            "speaker_potential": "high",
+            "attendee_potential": "high"
+          },
+          "lead_type": "emerging_voice",
+          "sourced_via": [
+            "newsletter_or_blog"
+          ],
+          "mentions_dbt": true,
+          "speaker_evidence": [
+            {
+              "type": "blog",
+              "event": "dev.to",
+              "title": "Building an MCP Server on 31 Million Rows of Financial Data",
+              "date": "2026-07-28",
+              "url": "https://dev.to/crichter/building-an-mcp-server-on-31-million-rows-of-financial-data-1p8f",
+              "content_id": "christian-richter-mcp-31m-rows",
+              "co_authors": [],
+              "mentions_dbt": true,
+              "description": "Walks through the architecture of a Python MCP server that gives Claude SQL access to 64 years of US stock data, built on PostgreSQL, dbt, DuckDB and FastMCP.",
+              "topics": [
+                "genai & llm",
+                "tools & ecosystem",
+                "data engineering"
+              ],
+              "suggested_talk_angle": "Serving a dbt-modelled dataset to LLM agents through MCP.",
+              "url_precision": "direct",
+              "confidence": "high"
+            }
+          ],
+          "attendee_signal": null,
+          "evidence": [
+            {
+              "url": "https://dev.to/crichter/building-an-mcp-server-on-31-million-rows-of-financial-data-1p8f",
+              "note": "blog: Building an MCP Server on 31 Million Rows of Financial Data"
+            }
+          ],
+          "confidence": "High",
+          "internal_vinted": false,
+          "priority_tier": 1,
+          "suggested_talk_angle": "Putting an MCP server over a dbt-built warehouse: making company data usable by AI agents.",
+          "past_chapter_talks": [],
+          "notes": "Location from his own dev.to profile (\"Freelance Data & AI Engineer in Berlin\", location Berlin, Germany). Common name: match on the dev.to handle crichter."
         }
       ],
       "notes": "People not tied to a company in this dataset."
@@ -25182,6 +25945,114 @@
         "url": "https://www.databricks.com/dataaisummit",
         "yielded": false,
         "note": "Held June 2026, before the window; GetYourGuide and Zalando sessions already on file. Not re-searched."
+      },
+      {
+        "name": "GitHub profile blog fields (gh api users/<login>)",
+        "url": "https://api.github.com/users/",
+        "yielded": true,
+        "note": "11 logins read; one blog field led to a Medium account (Victoria Perez Mola); the rest were empty, LinkedIn, codepen or the company site"
+      },
+      {
+        "name": "Medium author feeds (medium.com/feed/@user)",
+        "url": "https://medium.com/feed/",
+        "yielded": true,
+        "note": "3 feeds read with curl, 20+ seconds apart, no 429s: @victoriapm, @andre-wagner, @elisabeth.reitmayr"
+      },
+      {
+        "name": "Substack archive API (/api/v1/archive?sort=new&limit=12)",
+        "url": "https://substack.com",
+        "yielded": true,
+        "note": "databerlin, jimmypang and nataliepis read; limit above 12 or an offset returns 400; thinkingdata.substack.com returns 404"
+      },
+      {
+        "name": "Personal site feeds",
+        "url": "https://jakemongaya.com/rss/",
+        "yielded": true,
+        "note": "jakemongaya.com (Ghost /rss/) read; wagand.github.io has no feed and links only Medium"
+      },
+      {
+        "name": "dev.to article API",
+        "url": "https://dev.to/api/articles/",
+        "yielded": false,
+        "note": "used to check the author of Aydan Rende's known post: it sits under the Kleinanzeigen company account"
+      },
+      {
+        "name": "Web search: \"<name>\" (medium OR substack OR blog OR dev.to) <employer>",
+        "url": "https://www.google.com/",
+        "yielded": true,
+        "note": "~100 searches, one at a time, for tier 1, connectors and Berlin-placed tier 2; found 2 new channels (wagand.github.io, jakemongaya.com) and 2 Medium/Substack authors; most returned same-name strangers"
+      },
+      {
+        "name": "web search restricted to linkedin.com (posts and pulse)",
+        "url": "https://www.linkedin.com/posts/",
+        "yielded": true,
+        "note": "98 people searched, 3 with an accepted post; slug rule rejected 3 post urls. slug rejects: katarzyna-stoltmann (https://www.linkedin.com/posts/katarzyna-stoltmann-6b7656116_senior-data-scientist-wmd-activity-6884488341711024128-WN-9); sofia-pierini (https://www.linkedin.com/posts/sofia-pierini-b44787177_milano-user-group-snowflake-user-groups-activity-7154075715817136129-GHdO); vitalija-bartuseviciute (https://www.linkedin.com/posts/vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b_on-the-lookout-for-junior-croux-execs-or-activity-7062036825388781568-Ge8B); none of the rejected posts was a plausible data post (job ad, event promo, job ad)."
+      },
+      {
+        "name": "per-person notes from the linkedin post search",
+        "url": "https://www.linkedin.com/",
+        "yielded": false,
+        "note": "{\"robert-bemmann\": \"profile activity shows reshares of gyg blog posts and hiring; no post url in results\", \"alexander-novikov\": \"snippet says the profile posts about data platforms, but no post url returned\", \"andre-wagner\": \"snippet on another person's page says he built a claude plugin with snowflake semantic views and a business context layer; no post url under his slug\", \"anna-barnett\": \"result profile slug anna-barnett-9ab28080 differs from recorded anna-barnett\", \"max-rieger\": \"snippets say he left idealo for 7NXT Health Group as staff data engineer; data contracts series with david foerster; no post url\", \"matthaus-krzykowski\": \"6 post urls under his slug, all activity ids from 2023 (pre-2024); 2024+ content (agents, dltHub Pro) seen only as summaries without urls\", \"elisabeth-reitmayr\": \"one post url under her slug (Building the ResearchGate Platform), activity id from 2021\", \"martinpierre-roset\": \"2 post urls under his slug, both 2023; snippet hints at a move to Smile\", \"caro-boeri-dollberg\": \"profile shows london location\", \"francesco-mucio\": \"only post url is an event promo (data berlin, feb 2024); views on data contracts and semantic layer seen only as summaries; profile now lists Untitled Data Company\", \"sana-shah\": \"one post url under her slug, an aws user group vienna event video (feb 2024), event promo so skipped\", \"linda-mohamed\": \"snippets place her in vienna; has a linkedin author page but no article url in results\", \"katarzyna-stoltmann\": \"post urls use slug katarzyna-stoltmann-6b7656116, recorded slug is katarzyna-kasia-stoltmann-6b7656116; posts were a job ad and a news reshare\", \"sofia-pierini\": \"post url uses slug sofia-pierini-b44787177, recorded slug is sofia-pierini; it was a user group event post; snippets place her in milan\", \"breno-costa\": \"snippets describe co-authored article on delivery hero global ml platform and a hiring post; no post url\", \"michael-gabriel\": \"snippets describe snowflake world tour berlin talk on cortex agents with semantic views version-controlled in dbt, 750+ users; seen on other people's pages, no post url under his slug\", \"anita-fechner\": \"profile shows dbt fundamentals cert sep 2024; no posts\", \"akash-ganguly\": \"profile now lists Trade Republic\", \"nuno-capeta\": \"profile title now lists Kariisma\", \"david-castro-gavino\": \"profile now lists AstraZeneca; has a linkedin author page but no article url surfaced\", \"aydan-rende\": \"search tool dropped the name on the first query; no results naming her\", \"fabian-marino\": \"snippets on other people's pages describe a data berlin talk with felix pitterling on llm data agents (7-dimension evaluation, aws bedrock agent core, athena); no post url under his slug\", \"felix-pitterling\": \"same data berlin talk on llm data agents seen only on other pages\", \"shaleena-ann-thomas\": \"search tool dropped the name on the first query\", \"pawel-wiszniewski\": \"search tool dropped the name on the second query; talks seen only via other people's posts\", \"artur-yatsenko\": \"5 post urls under his slug, all 2022-2023 (job ad, pr question, google maps, career framework, vds visit); none 2024+\", \"marina-ariamnova\": \"summary quotes her own post saying the hard part of agentic analytics is data quality, the semantic layer and who owns context, but no post url was returned\", \"tadej-stajner\": \"only reshared job posts\", \"jake-robert-mongaya\": \"results show profile slug jakemongaya, recorded slug is jakerobertmongaya; no posts\", \"ekaterina-khrushch\": \"one post url under her slug, a berlin dbt meetup promo from april 2023; a duckdb + dbt demo stack post seen only as summary\", \"marielle-dado\": \"colleagues' posts credit her with agentic analytics on snowflake semantic views and cortex, secoda at 265 chats a week; no post url under her slug\", \"eva-schreyer\": \"a second profile (eva-schreyer-a814b127, auxmoney) may be her; not her recorded slug\", \"ceren-saritoprak-gundogdu\": \"snippets mention her post on an 'analytics beyond dashboards' blog series and dbt semantic layer work; no post url\", \"bijan-soltani\": \"quoted in others' posts on ai tooling at gemma; no post url under his slug\", \"adrian-brudaru\": \"date from activity id; a 2024-01-31 dbdiagram.io link share skipped as it showed no commentary\", \"alena-astrakhantseva\": \"one post url under her slug, a dlt demo video share from sept 2023\", \"amy-raygada\": \"one post url under her slug, a data mesh round table event promo (march 2024), skipped; another profile amy-raygada-a8240b4b (SMG Swiss Marketplace Group) may be her\", \"jimmy-pang\": \"summaries describe posts on saas as rented leverage and dbt ai features, without urls\", \"victoria-perez-mola\": \"a data engineering zoomcamp github link post (jan 2024) skipped as a course promo\", \"timna-aversa\": \"profile now lists A11; a post on an ai analyst and semantic layer seen only as summary\", \"adedeji-rodemade\": \"name appears only as a tag on a colleague's adsquare job post\", \"andrey-pushvintsev\": \"others' posts describe his custom looker mcp (70 people outside analytics building dashboards); no post url under his slug\", \"ali-izhar-ahmed\": \"summary quotes his own post from a classifieds conference on ai-first strategy, without a url\", \"angelita-frozza-sanches\": \"summaries describe her context catalog on collate and an ai virtuous cycle; titled head of data in recent posts; no post url\", \"kiran-paduvalli-gourish\": \"others' posts describe his mcp integration giving scout24 conversational access to starburst; no post url\", \"aleksandr-zolotukhin\": \"has a linkedin author page but no article url surfaced; talk on moving from manual reporting to an agentic insights layer\", \"paula-urrialde\": \"summary quotes what looks like her own post on speaking at an agentic analytics builders' night at justwatch, without a url\", \"manil-manohar\": \"one post url under his slug, a berlin analytics leaders event promo (feb 2024), skipped\", \"divya-bokaria\": \"profile now lists Deutsche Telekom; 3 post urls under her slug, all 2022-2023\", \"michal-gancarski\": \"one post url under his slug from jan 2023 (chatgpt); posts on iceberg training repo and dbt core seen only as summaries\", \"boyan-angelov\": \"6 post urls under his slug, all 2022-2023 (data strategy, llms, data makers fest)\", \"angela-jones\": \"search tool dropped the name on the first query; no match tied to metro\", \"alena-matsiushova\": \"summary describes her posts on iceberg lakehouse maintenance pitfalls (small files, snapshots, orphaned files), without a url\", \"taha-jirjees\": \"search tool dropped the name on the first query; one post url under his slug, a 2022 dbt fundamentals badge\", \"annabell-schafer\": \"results show a second slug annabell-schaefer for the same langfuse person; recorded slug is annabell-sch%C3%A4fer-3a0304154; summaries describe her llm-as-judge blog and compliance evals guide, no post urls\", \"douglas-zickuhr\": \"profile lists ireland; reposts only\", \"christian-hiroz\": \"results show slug christian-hiroz-8a8aa2106 (tiller, montpellier), recorded slug is christian-hiroz; no posts\", \"tereza-iofciu\": \"2 post urls under her slug, 2020 and 2023; snippets suggest hamburg (pyladies hamburg organiser)\", \"isabella-renzetti\": \"one post url under her slug, a 2023 snowflake data superhero announcement; snippets place her in italy\", \"vitalija-bartuseviciute\": \"post url uses slug vitalija-bartusevi%C4%8Di%C5%ABt%C4%97-0bab1a12b, recorded slug is vitalijabart; it was a 2023 job post; snippets place her in norway (capgemini invent, databricks mvp)\", \"alexander-klein\": \"recorded profile describes a freiburg-based freelance bi consultant; posts compare databricks and microsoft fabric, seen only as summary\", \"beatrix-stade\": \"profile places her in the munich area at mohrstade\", \"saman-arefi\": \"one post url under his slug, a 2022 data days post; snippets say he is now director data & ai at A11\", \"andras-zimmer\": \"one post url under his slug (awesome-dbt, march 2023); snippets place him in hungary; newer posts on semantic layers for ai agents seen only as summaries\", \"sarah-levy\": \"3 post urls under her slug: a dec 2023 post (pre-2024), the feb 2024 euno seed round announcement (company news, skipped), and a feb 2024 post whose result title shows only '#dbt' (skipped, text not visible)\", \"nadine-keil\": \"profile mentions a past role at HelloFresh; post on dashboards without defined metrics seen only as summary\", \"alexander-friedenberger\": \"results also show slug alexander-friedenberger-ba8768156 for the same person; posts on data as the lasting ai edge seen only as summaries\", \"madhu-gurramkonda\": \"datatalks.club podcast on moving from ad-hoc sql to ai agents at amazon fuse, seen via others' posts\"}"
+      },
+      {
+        "name": "dbt Developer Blog authors and community spotlights",
+        "url": "https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/blog/authors.yml",
+        "yielded": false,
+        "note": "No non-dbt-Labs author at a Berlin company; https://docs.getdbt.com/community/spotlight now redirects to /community/join."
+      },
+      {
+        "name": "dev.to tag APIs and author profiles",
+        "url": "https://dev.to/api/articles?tag=dbt&per_page=100",
+        "yielded": true,
+        "note": "332 authors with 2024+ posts across four tags; 314 profiles read after slow retries (18 throttled). One Berlin author: crichter."
+      },
+      {
+        "name": "GitHub user search (Berlin, Potsdam) and blog feeds",
+        "url": "https://api.github.com/search/users?q=location:Berlin+dbt",
+        "yielded": true,
+        "note": "192 users; feeds read for 18 personal sites, no 2024+ dbt post. Gave the Berlin location for Maryna Kryvko (mchernyavskaya)."
+      },
+      {
+        "name": "Medium tag feeds (dbt, analytics-engineering)",
+        "url": "https://medium.com/feed/tag/dbt",
+        "yielded": false,
+        "note": "About 20 recent posts; author bios not reachable (403). Arthur Yatsenko via search is already on file as Artur Yatsenko."
+      },
+      {
+        "name": "Substack search and archive APIs",
+        "url": "https://handsondata.substack.com/api/v1/archive?sort=new&limit=20",
+        "yielded": false,
+        "note": "Checked Learn Analytics Engineering, #dbtips, Hands-On Data (Tim Hiebenthal, on file) and 21 Substacks linked from Data Berlin; no new Berlin author."
+      },
+      {
+        "name": "LinkedIn posts via web search",
+        "url": "https://www.linkedin.com/in/katerina-arsh-911064144/",
+        "yielded": true,
+        "note": "Three searches; one new person, Katerina Arsh (dbt Labs), confirmed through the TU Berlin course listing."
+      },
+      {
+        "name": "Analytics Engineering Roundup, Data Engineering Weekly, Data Berlin issues",
+        "url": "https://www.dataengineeringweekly.com/",
+        "yielded": true,
+        "note": "2025-26 issues scanned for links near Berlin company names: 4 Zalando authors, 1 Scout24 author."
+      },
+      {
+        "name": "Zalando engineering blog (Atom feed)",
+        "url": "https://engineering.zalando.com/atom.xml",
+        "yielded": true,
+        "note": "100 posts; data-relevant 2025-26 posts by Kryvko, Radhakrishnan, Gupta and Restelli. No dbt mentions."
+      },
+      {
+        "name": "Scout24 Medium feed",
+        "url": "https://scout24.medium.com/feed",
+        "yielded": true,
+        "note": "Data agent post (2026-10) names Yasir Fareed Ahmed as editor."
+      },
+      {
+        "name": "Bolt Labs, Bruin and Cognee blog feeds",
+        "url": "https://getbruin.com/rss.xml",
+        "yielded": false,
+        "note": "Bolt is recorded as Tallinn; Bruin's posts are mostly vendor listicles by authors with no stated location; Cognee's feed names no authors."
       }
     ]
   },
