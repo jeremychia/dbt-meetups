@@ -9,7 +9,7 @@ list them with:
 ## the web-search allowance for this session is used up. do not call WebSearch. use fetches:
 - the person's own evidence urls first: speaker bios on event pages, blog author boxes, sessionize speaker pages.
 - github: https://api.github.com/users/<login> has a "location" field (unauthenticated limit is about 60 calls an hour, shared with other agents; use it only when the person has a known github login, and stop if you get 403).
-- meetup.com gql2 endpoint (plain curl POST works) for speaker and organiser member profiles that show a city.
+- meetup.com gql2 endpoint (a curl POST with the header `apollographql-client-name: nextjs-web`; without it meetup returns an empty 403) for speaker and organiser member profiles that show a city.
 - zenn.dev/<handle> and qiita.com/<handle> profiles (and their APIs) for tokyo.
 - company team or author pages that name the person's office.
 - never fetch linkedin.com, and never infer a location from a person's name.
